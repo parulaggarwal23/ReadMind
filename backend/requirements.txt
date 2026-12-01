@@ -21,6 +21,6 @@ langchain-core>=0.3
 llama-index-core>=0.12
 packaging>=23.0
 # tests (also used by the DevOps "Run checks now" button)
-pytest>=8.0
+pytest>=9.2.0
 pytest-cov>=5.0
 httpx>=0.27            # FastAPI TestClient
