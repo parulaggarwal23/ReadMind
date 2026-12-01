@@ -7,10 +7,10 @@ python-dotenv>=1.0
 requests>=2.32
 numpy>=1.26
 packaging>=23.0
-httpx>=0.27            # FastAPI TestClient (API / user-journey tests)
+httpx>=0.29.0            # FastAPI TestClient (API / user-journey tests)
 # API layer (Sourcegraph helpers are unit-tested)
-fastapi==0.115.*
-pydantic>=2.7
+fastapi==0.165.*
+pydantic>=2.14.4
 # RAG frameworks (LangChain / LlamaIndex engines are tested with a stub index + mock LLM)
 langchain-core>=0.3
 llama-index-core>=0.12
