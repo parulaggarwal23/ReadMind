@@ -46,7 +46,7 @@ jobs:
       - name: Test summary
         if: always()
         run: python -m devops.test_report --summary >> "$GITHUB_STEP_SUMMARY" || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: backend-tests
@@ -82,7 +82,7 @@ jobs:
         working-directory: backend
         run: |
           python -m devops.dependency_doctor --strict | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: dependency-health
@@ -132,7 +132,7 @@ jobs:
         env:
           E2E_PYTHON: python
           GIT_SHA: ${{ github.sha }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: e2e
@@ -160,7 +160,7 @@ jobs:
       - name: Run 4-Stage Security & Vulnerability Gate
         working-directory: backend
         run: python -m devops.security_pipeline --strict --tests
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: security-gate
@@ -188,7 +188,7 @@ jobs:
             [ -d "artifacts/$d" ] && cp -r artifacts/$d/. backend/data/devops/ || true
           done
           cd backend && python -m devops.test_report --summary >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: devops-reports
           path: backend/data/devops/
