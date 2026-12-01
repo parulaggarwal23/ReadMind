@@ -14,11 +14,11 @@ numpy>=1.26
 pandas>=2.2
 scipy>=1.13
 scikit-learn>=1.5
-google-genai>=1.0
-openai>=1.40
+google-genai>=3.6.1
+openai>=3.60.0
 # RAG frameworks: ReadMind retrieval exposed through LangChain + LlamaIndex (rag/frameworks/)
-langchain-core>=0.3
-llama-index-core>=0.12
+langchain-core>=1.8.5
+llama-index-core>=0.14.26
 packaging>=23.0
 # tests (also used by the DevOps "Run checks now" button)
 pytest>=8.0

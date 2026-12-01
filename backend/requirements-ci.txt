@@ -12,5 +12,5 @@ httpx>=0.27            # FastAPI TestClient (API / user-journey tests)
 fastapi==0.115.*
 pydantic>=2.7
 # RAG frameworks (LangChain / LlamaIndex engines are tested with a stub index + mock LLM)
-langchain-core>=0.3
-llama-index-core>=0.12
+langchain-core>=1.8.5
+llama-index-core>=0.14.26
