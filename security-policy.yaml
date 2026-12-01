@@ -1,0 +1,26 @@
+# Security & Vulnerability Policy for ReadMind CI/CD Pipeline
+# Stage 1-4 Gate Configuration
+
+gate:
+  block_severities:
+    - CRITICAL
+    - HIGH
+  warn_severities:
+    - MODERATE
+    - MEDIUM
+    - LOW
+
+# Paths allowed to contain synthetic test tokens (e.g. unit test fixtures)
+secret_allowlist_paths:
+  - backend/tests/
+  - frontend/e2e/
+
+# Time-bound vulnerability waivers for transitive/dev dependencies without a non-breaking fix.
+# CI automatically re-blocks once expires_at has passed.
+waivers:
+  - id: "1116229"
+    package: vite
+    reason: "Dev-only bundler (not in production nginx container); major Vite 8 upgrade scheduled"
+    approved_by: "devops-phase2"
+    expires_at: "2026-12-31"
+

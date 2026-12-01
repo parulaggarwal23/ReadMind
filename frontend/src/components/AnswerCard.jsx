@@ -1,5 +1,6 @@
 import { CONDITIONS } from "../api";
 import AnswerText from "./AnswerText";
+import ErrorNotice from "./ErrorNotice";
 import EvidenceList from "./EvidenceList";
 
 function Metric({ label, value, tone }) {
@@ -12,23 +13,26 @@ function Metric({ label, value, tone }) {
 }
 
 export default function AnswerCard({ result, onCite, compact = false }) {
+  // fields older backends may omit get safe defaults (DEV-13)
+  result = { evidence: [], latency_ms: {}, verification: {}, ...result };
   const cond = CONDITIONS.find((c) => c.id === result.condition);
   if (result.error) {
-    let cleanError = result.error;
-    if (result.error.includes("429") || result.error.includes("RESOURCE_EXHAUSTED")) {
-      cleanError = "API Rate Limit Exceeded (429). The Gemini API free tier limits requests per minute/day. Please wait a moment and try again, or use a different API key.";
-    }
-
+    const d = result.error_detail;
     return (
       <div className="card answer-card">
         <div className="answer-head">
           <span className="cond-tag" style={{ "--c": cond?.color }}>{result.condition_label}</span>
         </div>
-        <div className="alert error" style={{ padding: '15px', lineHeight: '1.5' }}>
-          <strong>Error: </strong> {cleanError}
-        </div>
+        <ErrorNotice
+          compact
+          error={d ? { message: d.skipped ? `Skipped — ${d.message}` : d.message, code: d.code, hint: d.hint, retryAfter: d.retry_after } : { message: result.error }}
+        />
       </div>
     );
+  }
+  // DEV-13: tolerate partial / older responses instead of crashing the whole page
+  if (typeof result.answer !== "string") {
+    throw new Error("The server returned an answer without text (incompatible backend version?)");
   }
 
   // Define the pipeline steps based on the condition
@@ -99,7 +103,14 @@ export default function AnswerCard({ result, onCite, compact = false }) {
             {result.engine === "langchain" ? "🦜 LangChain" : "🦙 LlamaIndex"}
           </span>
         )}
-        <span className="muted mono">{(result.latency_ms.total / 1000).toFixed(1)} s</span>
+        {result.model && (
+          <span className="model-tag" title="Model that actually produced this answer" data-testid="answer-model">
+            {result.model}
+          </span>
+        )}
+        <span className="muted mono">
+          {result.latency_ms?.total != null ? `${(result.latency_ms.total / 1000).toFixed(1)} s` : ""}
+        </span>
       </div>
 
       {/* 🛡️ AI Guardrails & Grounding Badges */}

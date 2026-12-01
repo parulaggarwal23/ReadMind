@@ -1,0 +1,194 @@
+# ReadMind — DevOps issues a user (or developer) hits while using the site.
+# Every issue was found in this codebase, has automated tests tagged with its id
+# (pytest: @pytest.mark.issue("DEV-xx"), Playwright: annotation {type: "issue"}), and a fix.
+# The DevOps Health tab renders this file next to the latest test results.
+#
+# category: security | deployment | reliability | config-release | ci-dependencies | frontend-resilience
+
+issues:
+  - id: DEV-01
+    title: "One crafted request deletes every repository's data"
+    category: security
+    severity: critical
+    area: backend
+    user_action: "Developer or attacker calls the Delete Repo API with an encoded repo id."
+    symptom: "DELETE /api/repos/%2E%2E returns 200 {\"status\":\"deleted\"} and the whole data folder is gone — all indexes and raw history (the 23-minute ingestion) for every repository."
+    root_cause: "The slug from the URL was joined to INDEX_DIR/RAW_DIR without validation; '..' resolves to DATA_DIR."
+    fix: "Slugs must match owner__name; paths are resolved and must stay inside their directory (api/guards.py). Unknown repos return 404, running ingestions block deletion (409). All slug endpoints use the same guard."
+    files: [backend/api/guards.py, backend/api/main.py]
+
+  - id: DEV-02
+    title: "Adding a repository always ends in \"504 Gateway Timeout\""
+    category: deployment
+    severity: high
+    area: backend+frontend+infra
+    user_action: "User adds a repository in the Knowledge Base tab and waits."
+    symptom: "Ingestion takes ~23 min (ingestion.log, 1411 s) but nginx proxy_read_timeout is 300 s, so after 5 minutes the user gets a 504 while ingestion keeps running; clicking again starts a second ingestion of the same repo."
+    root_cause: "A long-running job was executed synchronously inside an HTTP request."
+    fix: "POST /api/ingest returns 202 with a job id; the job runs in the background with stage, % and log tail (api/ingest_jobs.py); one job per repo (409); the UI shows a progress card that survives page reloads."
+    files: [backend/api/ingest_jobs.py, backend/api/main.py, frontend/src/components/KnowledgeBaseView.jsx, frontend/src/components/IngestProgress.jsx]
+
+  - id: DEV-03
+    title: '"Verify repo" says valid when GitHub said no'
+    category: reliability
+    severity: high
+    area: backend
+    user_action: "User verifies a repository while the server has no/expired GITHUB_TOKEN or is rate-limited."
+    symptom: "Verification passes (valid=true) on a 403/401/5xx from GitHub; ingestion then fails ~20 minutes later with no clear reason."
+    root_cause: "Every status other than 200/404 fell through to `return {\"valid\": True}`."
+    fix: "All GitHub calls go through devops/github_client.py, which classifies rate limit / bad token / forbidden / not found / GitHub down and returns a reason and reset time. Already-indexed and currently-ingesting repos are reported."
+    files: [backend/devops/github_client.py, backend/api/main.py]
+
+  - id: DEV-04
+    title: "GitHub webhook accepts forged events"
+    category: security
+    severity: high
+    area: backend
+    user_action: "Anyone who knows the URL posts a fake push event."
+    symptom: "Every user sees a false \"New code pushed\" banner, and a sync writes the fake commit into the knowledge base."
+    root_cause: "/api/webhook/github did not check GitHub's HMAC signature."
+    fix: "Requests must carry a valid X-Hub-Signature-256 for GITHUB_WEBHOOK_SECRET (constant-time compare); the webhook is disabled (503) when no secret is configured; only push/ping events are handled."
+    files: [backend/api/guards.py, backend/api/main.py]
+
+  - id: DEV-05
+    title: "Model selector in the top bar does nothing"
+    category: config-release
+    severity: medium
+    area: frontend+backend
+    user_action: "User switches the model from Gemini to Qwen to compare answers."
+    symptom: "Answers still come from the server's default model; the dropdown even stays usable when the API is offline, and the answer card shows a model the user did not pick."
+    root_cause: "Hard-coded options in App.jsx were never sent to the backend (UI/backend config drift)."
+    fix: "GET /api/models lists the models the server really has (LLM_MODEL_OPTIONS) with availability; the choice is sent with every ask/compare and applied per request; the answer card shows the model that actually answered."
+    files: [backend/api/main.py, backend/rag/llm.py, frontend/src/components/ModelPicker.jsx, frontend/src/App.jsx]
+
+  - id: DEV-06
+    title: "LLM quota or outage → minute-long spinner, then a raw error"
+    category: reliability
+    severity: high
+    area: backend+frontend
+    user_action: "User asks a question when the Gemini free-tier quota is used up or Gemini is overloaded."
+    symptom: "Up to 3 retries × 4 fallback models × 3 attempts per question (and ×3 for Compare) burn more quota; the user finally sees 'ClientError: 429 RESOURCE_EXHAUSTED ...'. When a fallback model answered, the UI and the evaluation still labelled it with the configured model."
+    root_cause: "Nested retry loops without a time budget, retrying non-retryable errors, silent model fallback."
+    fix: "One retry budget (LLM_MAX_ATTEMPTS within LLM_DEADLINE_S), no retry on quota/auth/bad request, fallbacks only when LLM_FALLBACK_MODELS is set and always reported, typed LLMError → 429/503/504 with code, message, hint and Retry-After; Compare stops after a quota error."
+    files: [backend/rag/llm.py, backend/rag/pipeline.py, backend/api/main.py, frontend/src/components/ErrorNotice.jsx]
+
+  - id: DEV-07
+    title: "Update polling burns the GitHub API quota"
+    category: reliability
+    severity: medium
+    area: frontend+backend
+    user_action: "User leaves ReadMind open in a few tabs."
+    symptom: "Every tab polls every 12 s, even when hidden — 300 GitHub calls/hour/tab against a limit of 60/hour without a token. After a few minutes update detection silently stops and \"Verify & Add\" starts failing."
+    root_cause: "Client-driven polling with one uncached upstream call per poll."
+    fix: "Backend caches the check per repo (UPDATE_CHECK_TTL, shared by all users), revalidates with ETag (304s are free), pauses polling when quota is low; the UI polls every 60 s only while the tab is visible and backs off on errors."
+    files: [backend/api/sync_manager.py, backend/devops/github_client.py, frontend/src/App.jsx]
+
+  - id: DEV-08
+    title: "Health check says \"ok\" while every question fails"
+    category: deployment
+    severity: high
+    area: backend+infra
+    user_action: "Team deploys with a missing/placeholder GEMINI_API_KEY (k8s/secret.yaml ships \"AIzaSy...\") or a read-only volume."
+    symptom: "Kubernetes and docker compose mark the backend healthy and route traffic to it; users only find out when every question fails. The frontend container starts before the backend is up and serves 502s."
+    root_cause: "/api/health returned a constant; liveness and readiness used the same endpoint; compose depends_on had no health condition."
+    fix: "/api/health/live (process) and /api/health/ready (data volume writable, LLM key valid, vector store, warm-up, GitHub quota) with 503 when not ready; probes split in k8s; compose waits for service_healthy; the UI shows a warning banner before the user asks."
+    files: [backend/devops/runtime.py, backend/api/main.py, k8s/backend-deployment.yaml, docker-compose.yml, frontend/src/components/HealthBanner.jsx]
+
+  - id: DEV-09
+    title: "Kubernetes pods stuck Pending, and repos 404 on some requests"
+    category: deployment
+    severity: critical
+    area: infra+backend
+    user_action: "Team runs `kubectl apply -k k8s/`, then a user adds a repository while the HPA runs 2–6 replicas."
+    symptom: "Backend pods never start (PersistentVolumeClaim \"readmind-data-pvc\" not found). Once fixed, a repo added or synced via one pod stays stale or 404s on the other pods until they restart."
+    root_cause: "The data PVC was referenced but never defined; each replica cached indexes in memory forever (lru_cache)."
+    fix: "k8s/data-pvc.yaml (ReadWriteMany, added to kustomization); the index cache reloads when docs/stats/graph files change on disk (rag/index_cache.py); ingestion job state lives on the shared volume."
+    files: [k8s/data-pvc.yaml, k8s/kustomization.yaml, backend/rag/index_cache.py, backend/rag/retriever.py]
+
+  - id: DEV-10
+    title: "New pods crash-loop during autoscaling (cold start)"
+    category: deployment
+    severity: high
+    area: infra
+    user_action: "Traffic spikes, the HPA adds pods."
+    symptom: "Each new pod downloads ~1 GB of embedding/reranker models into an emptyDir on its first request; the liveness probe (20 s) kills it mid-download → CrashLoopBackOff exactly when more capacity is needed. First questions after scale-up take minutes."
+    root_cause: "Models were not in the image, no startupProbe, models loaded lazily on the first user request."
+    fix: "Models baked into the image (PRELOAD_MODELS build arg, HF_HOME=/opt/hf-cache), startupProbe allowing 5 minutes, warm-up in the background before readiness passes."
+    files: [backend/Dockerfile, k8s/backend-deployment.yaml, backend/devops/runtime.py]
+
+  - id: DEV-11
+    title: "Users keep running an old version after a deploy (version skew)"
+    category: config-release
+    severity: medium
+    area: infra+frontend
+    user_action: "Team deploys a new release; users have the site open or cached."
+    symptom: "Images are tagged :latest with imagePullPolicy IfNotPresent (nodes keep the old image), index.html is cacheable, and nothing tells a new UI it is talking to an old backend — calls to new endpoints fail with 404/blank panels."
+    root_cause: "Mutable image tags, no version endpoint, no cache headers."
+    fix: "/api/version with git SHA and feature list; the UI shows a \"new version — reload\" or \"backend is older\" banner; Docker images get GIT_SHA build args and SHA tags in CI; imagePullPolicy Always; index.html no-cache, hashed assets immutable."
+    files: [backend/devops/runtime.py, frontend/src/components/VersionBanner.jsx, frontend/nginx.conf, frontend/Dockerfile, backend/Dockerfile, k8s/backend-deployment.yaml, k8s/frontend-deployment.yaml]
+
+  - id: DEV-12
+    title: "CI is green but the production image breaks (dependency drift)"
+    category: ci-dependencies
+    severity: medium
+    area: ci
+    user_action: "Developer changes a dependency or Python version."
+    symptom: "CI installs requirements-ci.txt, the image installs requirements.txt — versions and packages differ, most specifiers are open-ended (>=), and some tools only work on specific Python versions (Qodo Cover fails on 3.13). A green pipeline does not mean a working deploy."
+    root_cause: "Two dependency lists maintained by hand, no audit, no update automation."
+    fix: "devops/dependency_doctor.py (drift, unpinned, Python-version consistency across Dockerfile/CI/README, known-incompatible tools, vulnerability audit results), a dependency-health CI job (pip-audit + npm audit) and Dependabot."
+    files: [backend/devops/dependency_doctor.py, .github/workflows/ci.yml, .github/dependabot.yml]
+
+  - id: DEV-13
+    title: "One rendering error blanks the whole app"
+    category: frontend-resilience
+    severity: medium
+    area: frontend
+    user_action: "User opens an answer from an older backend / partial response (e.g. during a rolling deploy)."
+    symptom: "A missing field throws during render and React unmounts everything — a white page, tabs gone, no way to recover except reload."
+    root_cause: "No error boundary."
+    fix: "Each tab is wrapped in an ErrorBoundary that shows what failed, a \"Try again\" button, and leaves the rest of the app usable; AnswerCard tolerates missing fields."
+    files: [frontend/src/components/ErrorBoundary.jsx, frontend/src/App.jsx, frontend/src/components/AnswerCard.jsx]
+
+  - id: DEV-14
+    title: "Fresh deployment is a dead end — you cannot add the first repository"
+    category: deployment
+    severity: high
+    area: frontend
+    user_action: "New team member deploys ReadMind with an empty data volume and opens the site."
+    symptom: "The Knowledge Base view (with \"Add your own repository\") only renders when a repo exists, so the user only sees \"edit backend/repos.yaml and run the CLI\" — impossible on Kubernetes."
+    root_cause: "The add-repository UI was nested inside `{repo && ...}`."
+    fix: "The Knowledge Base tab always renders; with zero repos it shows an onboarding card with the add-repository form."
+    files: [frontend/src/App.jsx, frontend/src/components/KnowledgeBaseView.jsx]
+
+  - id: DEV-15
+    title: "Gateway errors crash the UI with \"Unexpected token '<'\""
+    category: frontend-resilience
+    severity: medium
+    area: frontend
+    user_action: "Backend is restarting or a proxy times out while the user clicks something."
+    symptom: "nginx returns an HTML 502/504 page; the UI calls res.json() on it and shows \"Network error: Unexpected token '<', \\\"<html>...\\\" is not valid JSON\"."
+    root_cause: "Raw fetch calls assumed every response is JSON; errors were shown with alert()."
+    fix: "All calls go through api.js, which turns non-JSON and network failures into readable errors with status and hint; alerts replaced by inline notices."
+    files: [frontend/src/api.js, frontend/src/components/KnowledgeBaseView.jsx, frontend/src/components/ErrorNotice.jsx]
+
+  - id: DEV-16
+    title: "Production config allows any website to call the API (CORS *)"
+    category: security
+    severity: low
+    area: infra
+    user_action: "A user with ReadMind open visits another website."
+    symptom: "Any origin can call ReadMind's API from the browser, including delete and ingest endpoints."
+    root_cause: "k8s/configmap.yaml shipped CORS_ORIGINS \"*\"."
+    fix: "The configmap lists the real ingress origin; an infrastructure test fails CI if \"*\" returns."
+    files: [k8s/configmap.yaml]
+
+  - id: DEV-17
+    title: "Two people syncing at once corrupt or double-count the knowledge base"
+    category: reliability
+    severity: medium
+    area: backend
+    user_action: "Two teammates (or two tabs) click \"Refresh & Sync\" for the same push."
+    symptom: "The commit is written twice, commit counts go up by 2, and the non-atomic rewrite of docs.jsonl can leave it truncated if the pod dies mid-write — the repo then fails to load."
+    root_cause: "Read-modify-write of index files without a lock, idempotency check or atomic replace."
+    fix: "Per-repo write lock (thread lock + file lock for several pods), idempotent sync (skips a commit already present), atomic temp-file-and-rename writes."
+    files: [backend/api/sync_manager.py]

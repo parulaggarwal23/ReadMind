@@ -13,4 +13,11 @@ data:
   USE_RERANKER: "true"
   TOP_K_FINAL: "8"
   HISTORY_QUOTA: "0.5"
-  CORS_ORIGINS: "*"
+  CORS_ORIGINS: "http://readmind.local,https://readmind.local"   # DEV-16: the ingress host, never "*"
+  LLM_MODEL_OPTIONS: "ollama:qwen2.5-coder:7b"   # models offered in the UI model picker (DEV-05)
+  LLM_DEADLINE_S: "60"
+  LLM_MAX_ATTEMPTS: "3"
+  UPDATE_CHECK_TTL: "60"
+  WARMUP_INDEXES: "true"
+  DEVOPS_FAULTS_ENABLED: "false"   # fault lab is a dev tool
+  DEVOPS_ALLOW_RUNS: "false"

@@ -1,8 +1,10 @@
 import React from "react";
+import { api } from "../api";
+import AddRepository from "./AddRepository";
+import ErrorNotice from "./ErrorNotice";
 
-export default function KnowledgeBaseView({ currentRepo, repos, onSelectRepo }) {
-  const [repoInput, setRepoInput] = React.useState("");
-  const [isValidating, setIsValidating] = React.useState(false);
+export default function KnowledgeBaseView({ currentRepo, repos, onSelectRepo, onReposChanged }) {
+  const [kbError, setKbError] = React.useState(null);
   
   // Modal state
   const [modalData, setModalData] = React.useState(null);
@@ -34,16 +36,10 @@ export default function KnowledgeBaseView({ currentRepo, repos, onSelectRepo }) 
       setModalType(type || "");
       if (totalCount) setModalTotal(totalCount);
       
-      let url = "";
-      if (endpoint === "embeddings") {
-        url = `/api/repos/${currentRepo.slug}/sample-embeddings?skip=${page * 10}&limit=10`;
-      } else {
-        const typeParam = type && type !== "all" ? `&type=${encodeURIComponent(type)}` : "";
-        url = `/api/repos/${currentRepo.slug}/sample-chunks?skip=${page * 10}&limit=10${typeParam}`;
-      }
-      
-      const res = await fetch(url);
-      const data = await res.json();
+      const data =
+        endpoint === "embeddings"
+          ? await api.sampleEmbeddings(currentRepo.slug, page * 10, 10)
+          : await api.sampleChunks(currentRepo.slug, page * 10, 10, type && type !== "all" ? type : null);
       
       if (Array.isArray(data)) {
         setModalData(data);
@@ -56,7 +52,7 @@ export default function KnowledgeBaseView({ currentRepo, repos, onSelectRepo }) 
       }
       setModalPage(page);
     } catch (e) {
-      alert("Error: " + e.message);
+      setKbError(e);
       setModalData(null);
     } finally {
       setModalLoading(false);
@@ -96,63 +92,14 @@ export default function KnowledgeBaseView({ currentRepo, repos, onSelectRepo }) 
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [modalData, modalPage, modalLoading, modalEndpoint, modalType, modalTitle, modalIcon, modalColor, modalTotal]);
 
-  const handleVerifyRepo = async () => {
-    let trimmed = repoInput.trim();
-    if (!trimmed) {
-      alert("Please enter a repository name (e.g., facebook/react)");
-      return;
-    }
-
-    if (trimmed.includes("github.com/")) {
-      try {
-        const urlObj = new URL(trimmed.startsWith("http") ? trimmed : `https://${trimmed}`);
-        const pathParts = urlObj.pathname.split("/").filter(Boolean);
-        if (pathParts.length >= 2) {
-          trimmed = `${pathParts[0]}/${pathParts[1]}`;
-        }
-      } catch (e) {
-        trimmed = trimmed.split("github.com/")[1].split("/").slice(0, 2).join("/");
-      }
-    }
-
-    if (trimmed.endsWith(".git")) {
-      trimmed = trimmed.replace(".git", "");
-    }
-
-    setIsValidating(true);
-    try {
-      const verifyRes = await fetch(`/api/repos/verify-github?repo=${encodeURIComponent(trimmed)}`);
-      const verifyData = await verifyRes.json();
-      
-      if (!verifyData.valid) {
-        alert(verifyData.error || `❌ Repository '${trimmed}' could not be verified on GitHub.`);
-        setIsValidating(false);
-        return;
-      }
-      
-      const targetRepo = verifyData.repo || trimmed;
-      const ingestRes = await fetch("/api/ingest", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ repo: targetRepo })
-      });
-      
-      if (ingestRes.ok) {
-        const result = await ingestRes.json();
-        alert(`✅ Ingestion Complete!\n\nThe Knowledge Base has been successfully updated with the history of ${targetRepo}.\n\nThe page will now refresh to show the new stats.`);
-        window.location.reload();
-      } else {
-        const err = await ingestRes.text();
-        alert(`⚠️ Ingestion failed: ${err}`);
-        setIsValidating(false);
-      }
-    } catch (e) {
-      alert(`⚠️ Network error: ${e.message}`);
-      setIsValidating(false);
-    }
-  };
-
-  if (!currentRepo) return null;
+  // DEV-14: with an empty Knowledge Base (fresh deployment) this view used to render nothing at all.
+  if (!currentRepo) {
+    return (
+      <div className="kb-view stack">
+        <AddRepository firstRun onIngested={() => onReposChanged?.()} />
+      </div>
+    );
+  }
 
   const { counts = {}, total = 0 } = currentRepo;
   const codeDocsCount = (counts.code || 0) + (counts.doc || 0);
@@ -219,30 +166,8 @@ export default function KnowledgeBaseView({ currentRepo, repos, onSelectRepo }) 
 
   return (
     <div className="kb-view stack">
-      <div className="glass-card" style={{ padding: "24px", marginBottom: "10px", display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "20px" }}>
-        <div style={{ flex: 1, minWidth: "300px" }}>
-          <h3 style={{ margin: "0 0 8px 0", color: "var(--accent)" }}>✨ Add Your Own Repository</h3>
-          <p style={{ margin: "0 0 16px 0", fontSize: "14px", color: "var(--text-2)" }}>
-            Enter a public GitHub repository link to download its complete history into the Knowledge Base.
-          </p>
-          <div style={{ display: "flex", gap: "10px" }}>
-            <input 
-              type="text" 
-              placeholder="e.g. parulaggarwal23/PolicyPal-AI" 
-              value={repoInput}
-              onChange={e => setRepoInput(e.target.value)}
-              style={{ flex: 1, maxWidth: "350px", background: "var(--surface-2)" }}
-            />
-            <button 
-              className="primary"
-              onClick={handleVerifyRepo}
-              disabled={isValidating}
-            >
-              {isValidating ? "Downloading History (Takes 1-3 mins)..." : "Verify & Add"}
-            </button>
-          </div>
-        </div>
-      </div>
+      <AddRepository onIngested={() => onReposChanged?.()} />
+      <ErrorNotice error={kbError} compact />
 
       <div className="glass-card" style={{ padding: "24px" }}>
         <h3 style={{ margin: "0 0 16px 0" }}>Currently Loaded Repositories</h3>
@@ -279,14 +204,11 @@ export default function KnowledgeBaseView({ currentRepo, repos, onSelectRepo }) 
           onClick={async () => {
             if (window.confirm(`Are you sure you want to completely remove ${currentRepo.slug} from the Knowledge Base?`)) {
               try {
-                const res = await fetch(`/api/repos/${currentRepo.slug}`, { method: 'DELETE' });
-                if (res.ok) {
-                  window.location.reload();
-                } else {
-                  alert("Failed to delete repository.");
-                }
+                await api.deleteRepo(currentRepo.slug);
+                setKbError(null);
+                onReposChanged?.();
               } catch (err) {
-                alert("Network error.");
+                setKbError(err);
               }
             }
           }}

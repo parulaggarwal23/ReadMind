@@ -26,8 +26,9 @@ spec:
     spec:
       containers:
         - name: api
+          # CI pushes readmind-api:<git-sha>; `kustomize edit set image` pins it per release (DEV-11)
           image: readmind-api:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - containerPort: 8000
               name: http
@@ -43,30 +44,34 @@ spec:
             limits:
               cpu: 1000m
               memory: 2Gi
+          # DEV-10: model loading / warm-up can take minutes on a new pod; liveness only starts after this passes
+          startupProbe:
+            httpGet:
+              path: /api/health/live
+              port: 8000
+            periodSeconds: 10
+            failureThreshold: 30          # up to 5 minutes
+          # DEV-08: liveness = "process is alive" (restart if not); readiness = "dependencies usable" (no traffic if not)
           livenessProbe:
             httpGet:
-              path: /api/health
+              path: /api/health/live
               port: 8000
-            initialDelaySeconds: 20
             periodSeconds: 15
             timeoutSeconds: 5
             failureThreshold: 3
           readinessProbe:
             httpGet:
-              path: /api/health
+              path: /api/health/ready
               port: 8000
-            initialDelaySeconds: 10
             periodSeconds: 10
-            timeoutSeconds: 3
+            timeoutSeconds: 5
             failureThreshold: 2
           volumeMounts:
             - name: data-volume
               mountPath: /app/data
-            - name: hf-cache-volume
-              mountPath: /root/.cache/huggingface
+          # DEV-10: embedding + reranker models are baked into the image at /opt/hf-cache (HF_HOME),
+          # so new pods no longer download ~1 GB into an emptyDir on their first request.
       volumes:
         - name: data-volume
           persistentVolumeClaim:
-            claimName: readmind-data-pvc
-        - name: hf-cache-volume
-          emptyDir: {}
+            claimName: readmind-data-pvc   # defined in data-pvc.yaml (DEV-09)

@@ -1,0 +1,47 @@
+{
+ "generated_at": "2026-11-30T13:23:45Z",
+ "counts": {
+  "error": 1,
+  "warning": 2,
+  "info": 1
+ },
+ "audit": {
+  "python": null,
+  "npm": 4
+ },
+ "packages": {
+  "backend": 23,
+  "backend_ci": 12,
+  "frontend": 6
+ },
+ "findings": [
+  {
+   "level": "warning",
+   "kind": "unpinned",
+   "title": "21 of 23 production packages have no upper bound",
+   "detail": "chromadb, google-genai, langchain-core, llama-index-core, networkx, numpy, openai, packaging, pandas, pydantic, pydriller, pytest, pytest-cov, python-dotenv, pyyaml, rank-bm25, requests, scikit-learn, scipy, sentence-transformers, tqdm",
+   "fix": "Generate a lock/constraints file (pip-compile or `pip freeze > constraints.txt`) for the image, and let Dependabot raise upgrades as PRs that CI tests."
+  },
+  {
+   "level": "info",
+   "kind": "python",
+   "title": "This environment runs Python 3.12; the project targets 3.11",
+   "detail": "backend/Dockerfile: 3.11; .github/workflows/ai-pr-review.yml: 3.11; .github/workflows/ai-test-generation.yml: 3.11; .github/workflows/sourcegraph-scip.yml: 3.11",
+   "fix": "Create the venv with the same Python version as the Docker image."
+  },
+  {
+   "level": "warning",
+   "kind": "audit",
+   "title": "esbuild (moderate)",
+   "detail": "range <=0.24.2",
+   "fix": "upgrade vite to 8.4.0"
+  },
+  {
+   "level": "error",
+   "kind": "audit",
+   "title": "vite (high)",
+   "detail": "range <=6.4.3",
+   "fix": "upgrade vite to 8.4.0"
+  }
+ ]
+}

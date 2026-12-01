@@ -1,0 +1,37 @@
+# DEV-12: dependency updates arrive as small PRs that CI (tests, dependency doctor, e2e) checks,
+# instead of surprising a fresh Docker build months later.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      llm-frameworks:
+        patterns: ["langchain*", "llama-index*", "google-genai", "openai"]
+      web:
+        patterns: ["fastapi", "uvicorn*", "pydantic*", "httpx"]
+    ignore:
+      - dependency-name: "torch"   # installed separately (CPU wheel) in the Dockerfile
+
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    groups:
+      react:
+        patterns: ["react", "react-dom", "@vitejs/*", "vite"]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+
+  - package-ecosystem: docker
+    directory: /backend
+    schedule:
+      interval: monthly

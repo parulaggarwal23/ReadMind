@@ -1,0 +1,2231 @@
+{
+ "config": {
+  "argv": [
+   "/opt/node22/bin/node",
+   "/home/claude/base/frontend/node_modules/.bin/playwright",
+   "test",
+   "--timeout",
+   "25000"
+  ],
+  "configFile": "/home/claude/base/frontend/playwright.config.js",
+  "rootDir": "/home/claude/base/frontend/e2e",
+  "failOnFlakyTests": false,
+  "forbidOnly": false,
+  "fullyParallel": false,
+  "globalSetup": null,
+  "globalTeardown": null,
+  "globalTimeout": 0,
+  "grep": {},
+  "grepInvert": null,
+  "maxFailures": 0,
+  "metadata": {
+   "git_sha": "uploaded zip (before fixes)",
+   "actualWorkers": 1
+  },
+  "preserveOutput": "always",
+  "projects": [
+   {
+    "outputDir": "/home/claude/base/backend/data/devops/e2e-artifacts",
+    "repeatEach": 1,
+    "retries": 0,
+    "metadata": {
+     "git_sha": "local",
+     "actualWorkers": 1
+    },
+    "id": "desktop",
+    "name": "desktop",
+    "testDir": "/home/claude/base/frontend/e2e",
+    "testIgnore": [],
+    "testMatch": [
+     "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+    ],
+    "timeout": 25000
+   },
+   {
+    "outputDir": "/home/claude/base/backend/data/devops/e2e-artifacts",
+    "repeatEach": 1,
+    "retries": 0,
+    "metadata": {
+     "git_sha": "local",
+     "actualWorkers": 1
+    },
+    "id": "mobile",
+    "name": "mobile",
+    "testDir": "/home/claude/base/frontend/e2e",
+    "testIgnore": [],
+    "testMatch": [
+     "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+    ],
+    "timeout": 25000
+   }
+  ],
+  "quiet": false,
+  "reporter": [
+   [
+    "list",
+    null
+   ],
+   [
+    "json",
+    {
+     "outputFile": "/home/claude/p2/backend/data/devops/e2e_report.baseline.json"
+    }
+   ],
+   [
+    "junit",
+    {
+     "outputFile": "/home/claude/base/backend/data/devops/e2e_junit.xml"
+    }
+   ],
+   [
+    "html",
+    {
+     "outputFolder": "/home/claude/base/backend/data/devops/e2e-html",
+     "open": "never"
+    }
+   ]
+  ],
+  "reportSlowTests": {
+   "max": 5,
+   "threshold": 300000
+  },
+  "shard": null,
+  "tags": [],
+  "updateSnapshots": "missing",
+  "updateSourceMethod": "patch",
+  "version": "1.63.0",
+  "workers": 1,
+  "webServer": null
+ },
+ "suites": [
+  {
+   "title": "journeys.spec.js",
+   "file": "journeys.spec.js",
+   "column": 0,
+   "line": 0,
+   "specs": [],
+   "suites": [
+    {
+     "title": "Open ReadMind",
+     "file": "journeys.spec.js",
+     "line": 12,
+     "column": 6,
+     "specs": [
+      {
+       "title": "backend offline: user sees a clear banner that retries, not a broken page",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Open ReadMind",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 13,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-08",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 13,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User opens ReadMind while the backend is restarting.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 13,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 0,
+           "parallelIndex": 0,
+           "status": "failed",
+           "duration": 10581,
+           "error": {
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('health-banner')\nExpected substring: \u001b[32m\"Can't reach the ReadMind server\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('health-banner') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('health-banner')\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('health-banner')\nExpected substring: \u001b[32m\"Can't reach the ReadMind server\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('health-banner') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('health-banner')\u001b[22m\n\n    at /home/claude/base/frontend/e2e/journeys.spec.js:19:28",
+            "location": {
+             "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+             "column": 28,
+             "line": 19
+            },
+            "snippet": "  17 |       await page.goto(\"/\");\n  18 |       const banner = page.getByTestId(\"health-banner\");\n> 19 |       await expect(banner).toContainText(\"Can't reach the ReadMind server\");\n     |                            ^\n  20 |       await expect(page.getByRole(\"button\", { name: \"Retry now\" })).toBeVisible();\n  21 |       await expect(page.getByLabel(\"Model\")).toHaveCount(0); // no fake model menu while offline\n  22 |     });"
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "column": 28,
+              "line": 19
+             },
+             "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('health-banner')\nExpected substring: \u001b[32m\"Can't reach the ReadMind server\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('health-banner') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('health-banner')\u001b[22m\n\n\n  17 |       await page.goto(\"/\");\n  18 |       const banner = page.getByTestId(\"health-banner\");\n> 19 |       await expect(banner).toContainText(\"Can't reach the ReadMind server\");\n     |                            ^\n  20 |       await expect(page.getByRole(\"button\", { name: \"Retry now\" })).toBeVisible();\n  21 |       await expect(page.getByLabel(\"Model\")).toHaveCount(0); // no fake model menu while offline\n  22 |     });\n    at /home/claude/base/frontend/e2e/journeys.spec.js:19:28"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:14:53.972Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Open ReadMind",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 13,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-08",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 13,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User opens ReadMind while the backend is restarting.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 13,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [
+            {
+             "name": "screenshot",
+             "contentType": "image/png",
+             "path": "e2e-artifacts-baseline/journeys-Open-ReadMind-bac-49f92-t-retries-not-a-broken-page-desktop/test-failed-1.png"
+            }
+           ],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "column": 28,
+            "line": 19
+           }
+          }
+         ],
+         "status": "unexpected"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-ce7cedda4b44cffd733f",
+       "file": "journeys.spec.js",
+       "line": 13,
+       "column": 3
+      },
+      {
+       "title": "server deployed with an invalid API key: warned before asking",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Open ReadMind",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 24,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-08",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 24,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User opens ReadMind on a deployment whose GEMINI_API_KEY is wrong.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 24,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 1,
+           "parallelIndex": 0,
+           "status": "skipped",
+           "duration": 234,
+           "error": {
+            "message": "Not runnable on the old code: the Fault Lab (used to inject 'llm_auth') did not exist. The backend tests for this issue show the old behaviour."
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/helpers.js",
+              "column": 48,
+              "line": 14
+             },
+             "message": "Error: fault endpoint for llm_auth\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n   at helpers.js:14\n\n  12 | export async function fault(request, name, enabled = true, value = undefined) {\n  13 |   const r = await request.post(\"/api/devops/faults\", { data: { name, enabled, value } });\n> 14 |   expect(r.ok(), `fault endpoint for ${name}`).toBeTruthy();\n     |                                                ^\n  15 | }\n  16 |\n  17 | export async function resetFaults(request) {\n    at fault (/home/claude/base/frontend/e2e/helpers.js:14:48)\n    at /home/claude/base/frontend/e2e/journeys.spec.js:27:7"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:15:05.181Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Open ReadMind",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 24,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-08",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 24,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User opens ReadMind on a deployment whose GEMINI_API_KEY is wrong.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 24,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/helpers.js",
+            "column": 48,
+            "line": 14
+           }
+          }
+         ],
+         "status": "skipped"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-8cec7ecd0de13f95f415",
+       "file": "journeys.spec.js",
+       "line": 24,
+       "column": 3
+      },
+      {
+       "title": "half-finished deploy: older backend is detected and explained",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Open ReadMind",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 33,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-11",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 33,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User loads the new UI while the backend still runs the previous release.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 33,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 2,
+           "parallelIndex": 0,
+           "status": "failed",
+           "duration": 10606,
+           "error": {
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('version-banner')\nExpected substring: \u001b[32m\"older version\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('version-banner') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('version-banner')\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('version-banner')\nExpected substring: \u001b[32m\"older version\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('version-banner') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('version-banner')\u001b[22m\n\n    at /home/claude/base/frontend/e2e/journeys.spec.js:39:56",
+            "location": {
+             "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+             "column": 56,
+             "line": 39
+            },
+            "snippet": "  37 |         route.fulfill({ json: { version: \"1.0\", git_sha: \"0ld5ha\", features: [\"models\"] } }));\n  38 |       await page.goto(\"/\");\n> 39 |       await expect(page.getByTestId(\"version-banner\")).toContainText(\"older version\");\n     |                                                        ^\n  40 |     });\n  41 |\n  42 |   test(\"fresh deployment with no repositories: user can add the first one\","
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "column": 56,
+              "line": 39
+             },
+             "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoContainText\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('version-banner')\nExpected substring: \u001b[32m\"older version\"\u001b[39m\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toContainText\" getByTestId('version-banner') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('version-banner')\u001b[22m\n\n\n  37 |         route.fulfill({ json: { version: \"1.0\", git_sha: \"0ld5ha\", features: [\"models\"] } }));\n  38 |       await page.goto(\"/\");\n> 39 |       await expect(page.getByTestId(\"version-banner\")).toContainText(\"older version\");\n     |                                                        ^\n  40 |     });\n  41 |\n  42 |   test(\"fresh deployment with no repositories: user can add the first one\",\n    at /home/claude/base/frontend/e2e/journeys.spec.js:39:56"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:15:06.026Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Open ReadMind",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 33,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-11",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 33,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User loads the new UI while the backend still runs the previous release.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 33,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [
+            {
+             "name": "screenshot",
+             "contentType": "image/png",
+             "path": "e2e-artifacts-baseline/journeys-Open-ReadMind-hal-f1f35-d-is-detected-and-explained-desktop/test-failed-1.png"
+            }
+           ],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "column": 56,
+            "line": 39
+           }
+          }
+         ],
+         "status": "unexpected"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-696eed9b981324fd9372",
+       "file": "journeys.spec.js",
+       "line": 33,
+       "column": 3
+      },
+      {
+       "title": "fresh deployment with no repositories: user can add the first one",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Open ReadMind",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 42,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-14",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 42,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "New team deploys ReadMind with an empty data volume.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 42,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 3,
+           "parallelIndex": 0,
+           "status": "failed",
+           "duration": 10625,
+           "error": {
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByPlaceholder('e.g. parulaggarwal23/PolicyPal-AI')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByPlaceholder('e.g. parulaggarwal23/PolicyPal-AI') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('e.g. parulaggarwal23/PolicyPal-AI')\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByPlaceholder('e.g. parulaggarwal23/PolicyPal-AI')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByPlaceholder('e.g. parulaggarwal23/PolicyPal-AI') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('e.g. parulaggarwal23/PolicyPal-AI')\u001b[22m\n\n    at /home/claude/base/frontend/e2e/journeys.spec.js:47:80",
+            "location": {
+             "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+             "column": 80,
+             "line": 47
+            },
+            "snippet": "  45 |       await page.route(\"**/api/repos\", (route) => route.fulfill({ json: [] }));\n  46 |       await page.goto(\"/\");\n> 47 |       await expect(page.getByPlaceholder(\"e.g. parulaggarwal23/PolicyPal-AI\")).toBeVisible();\n     |                                                                                ^\n  48 |       await expect(page.getByRole(\"button\", { name: \"Verify & Add\" })).toBeVisible();\n  49 |     });\n  50 |"
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "column": 80,
+              "line": 47
+             },
+             "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByPlaceholder('e.g. parulaggarwal23/PolicyPal-AI')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByPlaceholder('e.g. parulaggarwal23/PolicyPal-AI') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByPlaceholder('e.g. parulaggarwal23/PolicyPal-AI')\u001b[22m\n\n\n  45 |       await page.route(\"**/api/repos\", (route) => route.fulfill({ json: [] }));\n  46 |       await page.goto(\"/\");\n> 47 |       await expect(page.getByPlaceholder(\"e.g. parulaggarwal23/PolicyPal-AI\")).toBeVisible();\n     |                                                                                ^\n  48 |       await expect(page.getByRole(\"button\", { name: \"Verify & Add\" })).toBeVisible();\n  49 |     });\n  50 |\n    at /home/claude/base/frontend/e2e/journeys.spec.js:47:80"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:15:17.207Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Open ReadMind",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 42,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-14",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 42,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "New team deploys ReadMind with an empty data volume.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 42,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [
+            {
+             "name": "screenshot",
+             "contentType": "image/png",
+             "path": "e2e-artifacts-baseline/journeys-Open-ReadMind-fre-58f7d--user-can-add-the-first-one-desktop/test-failed-1.png"
+            }
+           ],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "column": 80,
+            "line": 47
+           }
+          }
+         ],
+         "status": "unexpected"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-4705fea3399ea4c71e75",
+       "file": "journeys.spec.js",
+       "line": 42,
+       "column": 3
+      },
+      {
+       "title": "one broken answer does not blank the whole app",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Open ReadMind",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 51,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-13",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 51,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User gets a malformed answer (e.g. during a rolling deploy).",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 51,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 4,
+           "parallelIndex": 0,
+           "status": "failed",
+           "duration": 10860,
+           "error": {
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('error-boundary')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('error-boundary') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('error-boundary')\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('error-boundary')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('error-boundary') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('error-boundary')\u001b[22m\n\n    at /home/claude/base/frontend/e2e/journeys.spec.js:58:56",
+            "location": {
+             "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+             "column": 56,
+             "line": 58
+            },
+            "snippet": "  56 |       await page.goto(\"/\");\n  57 |       await ask(page, \"Why does login rotate the session id?\");\n> 58 |       await expect(page.getByTestId(\"error-boundary\")).toBeVisible();\n     |                                                        ^\n  59 |       await openTab(page, \"Compare conditions\");\n  60 |       await expect(page.getByPlaceholder(\"Question to compare across conditions\u2026\")).toBeVisible();\n  61 |     });"
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "column": 56,
+              "line": 58
+             },
+             "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByTestId('error-boundary')\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByTestId('error-boundary') with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByTestId('error-boundary')\u001b[22m\n\n\n  56 |       await page.goto(\"/\");\n  57 |       await ask(page, \"Why does login rotate the session id?\");\n> 58 |       await expect(page.getByTestId(\"error-boundary\")).toBeVisible();\n     |                                                        ^\n  59 |       await openTab(page, \"Compare conditions\");\n  60 |       await expect(page.getByPlaceholder(\"Question to compare across conditions\u2026\")).toBeVisible();\n  61 |     });\n    at /home/claude/base/frontend/e2e/journeys.spec.js:58:56"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:15:28.490Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Open ReadMind",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 51,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-13",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 51,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User gets a malformed answer (e.g. during a rolling deploy).",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 51,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [
+            {
+             "name": "screenshot",
+             "contentType": "image/png",
+             "path": "e2e-artifacts-baseline/journeys-Open-ReadMind-one-25aa2-oes-not-blank-the-whole-app-desktop/test-failed-1.png"
+            }
+           ],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "column": 56,
+            "line": 58
+           }
+          }
+         ],
+         "status": "unexpected"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-56726231c1b581b6a7fe",
+       "file": "journeys.spec.js",
+       "line": 51,
+       "column": 3
+      },
+      {
+       "title": "layout works on a phone @mobile",
+       "ok": true,
+       "tags": [
+        "mobile"
+       ],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Open ReadMind",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 63,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User opens ReadMind on a phone.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 63,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "mobile",
+         "projectName": "mobile",
+         "results": [
+          {
+           "workerIndex": 17,
+           "parallelIndex": 0,
+           "status": "passed",
+           "duration": 741,
+           "errors": [],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:17:09.017Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Open ReadMind",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 63,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User opens ReadMind on a phone.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 63,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-94364b51f4959c2538ea",
+       "file": "journeys.spec.js",
+       "line": 63,
+       "column": 3
+      }
+     ]
+    },
+    {
+     "title": "Ask a question",
+     "file": "journeys.spec.js",
+     "line": 74,
+     "column": 6,
+     "specs": [
+      {
+       "title": "happy path: answer with verified citations",
+       "ok": true,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Ask a question",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 75,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User asks why the code is the way it is.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 75,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 5,
+           "parallelIndex": 0,
+           "status": "passed",
+           "duration": 809,
+           "errors": [],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:15:39.999Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Ask a question",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 75,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User asks why the code is the way it is.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 75,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": []
+          }
+         ],
+         "status": "expected"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-01c282481a04a9c82faf",
+       "file": "journeys.spec.js",
+       "line": 75,
+       "column": 3
+      },
+      {
+       "title": "LLM quota exhausted: one clear message, no raw provider error",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Ask a question",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 83,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-06",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 83,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User asks a question after the Gemini free-tier quota is used up.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 83,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 5,
+           "parallelIndex": 0,
+           "status": "skipped",
+           "duration": 154,
+           "error": {
+            "message": "Not runnable on the old code: the Fault Lab (used to inject 'llm_quota') did not exist. The backend tests for this issue show the old behaviour."
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/helpers.js",
+              "column": 48,
+              "line": 14
+             },
+             "message": "Error: fault endpoint for llm_quota\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n   at helpers.js:14\n\n  12 | export async function fault(request, name, enabled = true, value = undefined) {\n  13 |   const r = await request.post(\"/api/devops/faults\", { data: { name, enabled, value } });\n> 14 |   expect(r.ok(), `fault endpoint for ${name}`).toBeTruthy();\n     |                                                ^\n  15 | }\n  16 |\n  17 | export async function resetFaults(request) {\n    at fault (/home/claude/base/frontend/e2e/helpers.js:14:48)\n    at /home/claude/base/frontend/e2e/journeys.spec.js:86:7"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:15:40.928Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Ask a question",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 83,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-06",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 83,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User asks a question after the Gemini free-tier quota is used up.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 83,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/helpers.js",
+            "column": 48,
+            "line": 14
+           }
+          }
+         ],
+         "status": "skipped"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-0532d252bcdd48fe429e",
+       "file": "journeys.spec.js",
+       "line": 83,
+       "column": 3
+      },
+      {
+       "title": "proxy timeout (HTML 504 page) is shown as a readable error",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Ask a question",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 96,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-15",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 96,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "nginx times out while the user waits for an answer.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 96,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 6,
+           "parallelIndex": 0,
+           "status": "failed",
+           "duration": 10864,
+           "error": {
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Try again' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Try again' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Try again' })\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Try again' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Try again' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Try again' })\u001b[22m\n\n    at /home/claude/base/frontend/e2e/journeys.spec.js:104:69",
+            "location": {
+             "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+             "column": 69,
+             "line": 104
+            },
+            "snippet": "  102 |       await expect(page.locator(\".alert.error\").first()).toContainText(/took too long|Gateway Time/);\n  103 |       await expect(page.locator(\"body\")).not.toContainText(\"Unexpected token\");\n> 104 |       await expect(page.getByRole(\"button\", { name: \"Try again\" })).toBeVisible(); // user can retry in place\n      |                                                                     ^\n  105 |     });\n  106 |\n  107 |   test(\"vector store down: user is told the index is unavailable\","
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "column": 69,
+              "line": 104
+             },
+             "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByRole('button', { name: 'Try again' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByRole('button', { name: 'Try again' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByRole('button', { name: 'Try again' })\u001b[22m\n\n\n  102 |       await expect(page.locator(\".alert.error\").first()).toContainText(/took too long|Gateway Time/);\n  103 |       await expect(page.locator(\"body\")).not.toContainText(\"Unexpected token\");\n> 104 |       await expect(page.getByRole(\"button\", { name: \"Try again\" })).toBeVisible(); // user can retry in place\n      |                                                                     ^\n  105 |     });\n  106 |\n  107 |   test(\"vector store down: user is told the index is unavailable\",\n    at /home/claude/base/frontend/e2e/journeys.spec.js:104:69"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:15:41.559Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Ask a question",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 96,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-15",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 96,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "nginx times out while the user waits for an answer.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 96,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [
+            {
+             "name": "screenshot",
+             "contentType": "image/png",
+             "path": "e2e-artifacts-baseline/journeys-Ask-a-question-pr-c0bec-s-shown-as-a-readable-error-desktop/test-failed-1.png"
+            }
+           ],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "column": 69,
+            "line": 104
+           }
+          }
+         ],
+         "status": "unexpected"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-447f40d21b6eb149c120",
+       "file": "journeys.spec.js",
+       "line": 96,
+       "column": 3
+      },
+      {
+       "title": "vector store down: user is told the index is unavailable",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Ask a question",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 107,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-09",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 107,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User asks while the ChromaDB volume is unavailable.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 107,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 7,
+           "parallelIndex": 0,
+           "status": "skipped",
+           "duration": 720,
+           "error": {
+            "message": "Not runnable on the old code: the Fault Lab (used to inject 'vector_db_down') did not exist. The backend tests for this issue show the old behaviour."
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/helpers.js",
+              "column": 48,
+              "line": 14
+             },
+             "message": "Error: fault endpoint for vector_db_down\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n   at helpers.js:14\n\n  12 | export async function fault(request, name, enabled = true, value = undefined) {\n  13 |   const r = await request.post(\"/api/devops/faults\", { data: { name, enabled, value } });\n> 14 |   expect(r.ok(), `fault endpoint for ${name}`).toBeTruthy();\n     |                                                ^\n  15 | }\n  16 |\n  17 | export async function resetFaults(request) {\n    at fault (/home/claude/base/frontend/e2e/helpers.js:14:48)\n    at /home/claude/base/frontend/e2e/journeys.spec.js:111:7"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:15:53.013Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Ask a question",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 107,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-09",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 107,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User asks while the ChromaDB volume is unavailable.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 107,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/helpers.js",
+            "column": 48,
+            "line": 14
+           }
+          }
+         ],
+         "status": "skipped"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-c54d6922b581f00d3741",
+       "file": "journeys.spec.js",
+       "line": 107,
+       "column": 3
+      }
+     ]
+    },
+    {
+     "title": "Choose a model",
+     "file": "journeys.spec.js",
+     "line": 117,
+     "column": 6,
+     "specs": [
+      {
+       "title": "the picked model really answers",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Choose a model",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 118,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-05",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 118,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User switches the model in the top bar and asks again.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 118,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 8,
+           "parallelIndex": 0,
+           "status": "failed",
+           "duration": 10617,
+           "error": {
+            "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByLabel('Model').locator('option').filter({ hasText: 'mock-alt' })\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByLabel('Model').locator('option').filter({ hasText: 'mock-alt' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('Model').locator('option').filter({ hasText: 'mock-alt' })\u001b[22m\n\u001b[2m    24 \u00d7 locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n",
+            "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByLabel('Model').locator('option').filter({ hasText: 'mock-alt' })\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByLabel('Model').locator('option').filter({ hasText: 'mock-alt' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('Model').locator('option').filter({ hasText: 'mock-alt' })\u001b[22m\n\u001b[2m    24 \u00d7 locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n    at /home/claude/base/frontend/e2e/journeys.spec.js:123:71",
+            "location": {
+             "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+             "column": 71,
+             "line": 123
+            },
+            "snippet": "  121 |       await page.goto(\"/\");\n  122 |       const picker = page.getByLabel(\"Model\");\n> 123 |       await expect(picker.locator(\"option\", { hasText: \"mock-alt\" })).toHaveCount(1); // options come from the server\n      |                                                                       ^\n  124 |       await picker.selectOption(\"mock:mock-alt\");\n  125 |       await ask(page, \"Why does login rotate the session id?\");\n  126 |       await expect(page.getByTestId(\"answer-model\")).toHaveText(\"mock:mock-alt\");"
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "column": 71,
+              "line": 123
+             },
+             "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveCount\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator:  getByLabel('Model').locator('option').filter({ hasText: 'mock-alt' })\nExpected: \u001b[32m1\u001b[39m\nReceived: \u001b[31m0\u001b[39m\nTimeout:  10000ms\n\nCall log:\n\u001b[2m  - Expect \"toHaveCount\" getByLabel('Model').locator('option').filter({ hasText: 'mock-alt' }) with timeout 10000ms\u001b[22m\n\u001b[2m  - waiting for getByLabel('Model').locator('option').filter({ hasText: 'mock-alt' })\u001b[22m\n\u001b[2m    24 \u00d7 locator resolved to 0 elements\u001b[22m\n\u001b[2m       - unexpected value \"0\"\u001b[22m\n\n\n  121 |       await page.goto(\"/\");\n  122 |       const picker = page.getByLabel(\"Model\");\n> 123 |       await expect(picker.locator(\"option\", { hasText: \"mock-alt\" })).toHaveCount(1); // options come from the server\n      |                                                                       ^\n  124 |       await picker.selectOption(\"mock:mock-alt\");\n  125 |       await ask(page, \"Why does login rotate the session id?\");\n  126 |       await expect(page.getByTestId(\"answer-model\")).toHaveText(\"mock:mock-alt\");\n    at /home/claude/base/frontend/e2e/journeys.spec.js:123:71"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:15:54.335Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Choose a model",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 118,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-05",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 118,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User switches the model in the top bar and asks again.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 118,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [
+            {
+             "name": "screenshot",
+             "contentType": "image/png",
+             "path": "e2e-artifacts-baseline/journeys-Choose-a-model-the-picked-model-really-answers-desktop/test-failed-1.png"
+            }
+           ],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "column": 71,
+            "line": 123
+           }
+          }
+         ],
+         "status": "unexpected"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-a6f837074030df1539b0",
+       "file": "journeys.spec.js",
+       "line": 118,
+       "column": 3
+      }
+     ]
+    },
+    {
+     "title": "Compare conditions",
+     "file": "journeys.spec.js",
+     "line": 130,
+     "column": 6,
+     "specs": [
+      {
+       "title": "quota error stops the comparison instead of burning more quota",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Compare conditions",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 131,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-06",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 131,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User compares the three conditions with no quota left.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 131,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 9,
+           "parallelIndex": 0,
+           "status": "skipped",
+           "duration": 201,
+           "error": {
+            "message": "Not runnable on the old code: the Fault Lab (used to inject 'llm_quota') did not exist. The backend tests for this issue show the old behaviour."
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/helpers.js",
+              "column": 48,
+              "line": 14
+             },
+             "message": "Error: fault endpoint for llm_quota\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n   at helpers.js:14\n\n  12 | export async function fault(request, name, enabled = true, value = undefined) {\n  13 |   const r = await request.post(\"/api/devops/faults\", { data: { name, enabled, value } });\n> 14 |   expect(r.ok(), `fault endpoint for ${name}`).toBeTruthy();\n     |                                                ^\n  15 | }\n  16 |\n  17 | export async function resetFaults(request) {\n    at fault (/home/claude/base/frontend/e2e/helpers.js:14:48)\n    at /home/claude/base/frontend/e2e/journeys.spec.js:134:7"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:16:05.533Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Compare conditions",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 131,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-06",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 131,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User compares the three conditions with no quota left.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 131,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/helpers.js",
+            "column": 48,
+            "line": 14
+           }
+          }
+         ],
+         "status": "skipped"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-af3c8fa3a81ee952b8f8",
+       "file": "journeys.spec.js",
+       "line": 131,
+       "column": 3
+      }
+     ]
+    },
+    {
+     "title": "Add a repository",
+     "file": "journeys.spec.js",
+     "line": 147,
+     "column": 6,
+     "specs": [
+      {
+       "title": "long ingestion shows live progress instead of a 504",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Add a repository",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 167,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-02",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 167,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User adds a large repository (ingestion takes ~20 min).",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 167,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 10,
+           "parallelIndex": 0,
+           "status": "failed",
+           "duration": 2340,
+           "error": {
+            "message": "Error: no blocking alert() dialogs\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\u2705 Ingestion Complete!\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ The Knowledge Base has been successfully updated with the history of me/big-repo.\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ The page will now refresh to show the new stats.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+            "stack": "Error: no blocking alert() dialogs\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\u2705 Ingestion Complete!\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ The Knowledge Base has been successfully updated with the history of me/big-repo.\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ The page will now refresh to show the new stats.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /home/claude/base/frontend/e2e/journeys.spec.js:176:54",
+            "location": {
+             "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+             "column": 54,
+             "line": 176
+            },
+            "snippet": "  174 |       await page.getByRole(\"button\", { name: \"Verify & Add\" }).click();\n  175 |       await page.waitForTimeout(1500);\n> 176 |       expect(dialogs, \"no blocking alert() dialogs\").toEqual([]);\n      |                                                      ^\n  177 |       const card = page.getByTestId(\"ingest-progress\");\n  178 |       await expect(card).toContainText(\"Embedding documents\");\n  179 |       await expect(card.getByRole(\"progressbar\")).toBeVisible();"
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "column": 54,
+              "line": 176
+             },
+             "message": "Error: no blocking alert() dialogs\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 7\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\u2705 Ingestion Complete!\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ The Knowledge Base has been successfully updated with the history of me/big-repo.\u001b[39m\n\u001b[31m+\u001b[39m\n\u001b[31m+ The page will now refresh to show the new stats.\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  174 |       await page.getByRole(\"button\", { name: \"Verify & Add\" }).click();\n  175 |       await page.waitForTimeout(1500);\n> 176 |       expect(dialogs, \"no blocking alert() dialogs\").toEqual([]);\n      |                                                      ^\n  177 |       const card = page.getByTestId(\"ingest-progress\");\n  178 |       await expect(card).toContainText(\"Embedding documents\");\n  179 |       await expect(card.getByRole(\"progressbar\")).toBeVisible();\n    at /home/claude/base/frontend/e2e/journeys.spec.js:176:54"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:16:06.322Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Add a repository",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 167,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-02",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 167,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User adds a large repository (ingestion takes ~20 min).",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 167,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [
+            {
+             "name": "screenshot",
+             "contentType": "image/png",
+             "path": "e2e-artifacts-baseline/journeys-Add-a-repository--abf19-e-progress-instead-of-a-504-desktop/test-failed-1.png"
+            }
+           ],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "column": 54,
+            "line": 176
+           }
+          }
+         ],
+         "status": "unexpected"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-e510ba05c75e46c8ee94",
+       "file": "journeys.spec.js",
+       "line": 167,
+       "column": 3
+      },
+      {
+       "title": "clicking again while ingesting follows the running job",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Add a repository",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 184,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-02",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 184,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User clicks 'Verify & Add' again because nothing seems to happen.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 184,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 11,
+           "parallelIndex": 0,
+           "status": "failed",
+           "duration": 2308,
+           "error": {
+            "message": "Error: no blocking alert() dialogs\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\u26a0\ufe0f Ingestion failed: {\\\"detail\\\":{\\\"code\\\":\\\"INGESTION_RUNNING\\\",\\\"message\\\":\\\"me/big-repo is already being ingested (40%).\\\",\\\"job\\\":{\\\"id\\\":\\\"aaaaaaaaaaaa\\\",\\\"slug\\\":\\\"me__big-repo\\\",\\\"status\\\":\\\"running\\\",\\\"progress\\\":40}}}\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+            "stack": "Error: no blocking alert() dialogs\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\u26a0\ufe0f Ingestion failed: {\\\"detail\\\":{\\\"code\\\":\\\"INGESTION_RUNNING\\\",\\\"message\\\":\\\"me/big-repo is already being ingested (40%).\\\",\\\"job\\\":{\\\"id\\\":\\\"aaaaaaaaaaaa\\\",\\\"slug\\\":\\\"me__big-repo\\\",\\\"status\\\":\\\"running\\\",\\\"progress\\\":40}}}\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /home/claude/base/frontend/e2e/journeys.spec.js:193:54",
+            "location": {
+             "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+             "column": 54,
+             "line": 193
+            },
+            "snippet": "  191 |       await page.getByRole(\"button\", { name: \"Verify & Add\" }).click();\n  192 |       await page.waitForTimeout(1500);\n> 193 |       expect(dialogs, \"no blocking alert() dialogs\").toEqual([]);\n      |                                                      ^\n  194 |       await expect(page.getByText(\"already being ingested\")).toBeVisible();\n  195 |       await expect(page.getByTestId(\"ingest-progress\")).toBeVisible();\n  196 |       expect(dialogs).toEqual([]);"
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "column": 54,
+              "line": 193
+             },
+             "message": "Error: no blocking alert() dialogs\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\u26a0\ufe0f Ingestion failed: {\\\"detail\\\":{\\\"code\\\":\\\"INGESTION_RUNNING\\\",\\\"message\\\":\\\"me/big-repo is already being ingested (40%).\\\",\\\"job\\\":{\\\"id\\\":\\\"aaaaaaaaaaaa\\\",\\\"slug\\\":\\\"me__big-repo\\\",\\\"status\\\":\\\"running\\\",\\\"progress\\\":40}}}\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  191 |       await page.getByRole(\"button\", { name: \"Verify & Add\" }).click();\n  192 |       await page.waitForTimeout(1500);\n> 193 |       expect(dialogs, \"no blocking alert() dialogs\").toEqual([]);\n      |                                                      ^\n  194 |       await expect(page.getByText(\"already being ingested\")).toBeVisible();\n  195 |       await expect(page.getByTestId(\"ingest-progress\")).toBeVisible();\n  196 |       expect(dialogs).toEqual([]);\n    at /home/claude/base/frontend/e2e/journeys.spec.js:193:54"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:16:09.237Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Add a repository",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 184,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-02",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 184,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User clicks 'Verify & Add' again because nothing seems to happen.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 184,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [
+            {
+             "name": "screenshot",
+             "contentType": "image/png",
+             "path": "e2e-artifacts-baseline/journeys-Add-a-repository--6949d-ing-follows-the-running-job-desktop/test-failed-1.png"
+            }
+           ],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "column": 54,
+            "line": 193
+           }
+          }
+         ],
+         "status": "unexpected"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-e34b10c107ad4248feba",
+       "file": "journeys.spec.js",
+       "line": 184,
+       "column": 3
+      },
+      {
+       "title": "GitHub rate limit is reported, not 'valid'",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Add a repository",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 199,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-03",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 199,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User verifies a repo while the server's GitHub quota is exhausted.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 199,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 12,
+           "parallelIndex": 0,
+           "status": "skipped",
+           "duration": 227,
+           "error": {
+            "message": "Not runnable on the old code: the Fault Lab (used to inject 'github_rate_limited') did not exist. The backend tests for this issue show the old behaviour."
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/helpers.js",
+              "column": 48,
+              "line": 14
+             },
+             "message": "Error: fault endpoint for github_rate_limited\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeTruthy\u001b[2m()\u001b[22m\n\nReceived: \u001b[31mfalse\u001b[39m\n\n   at helpers.js:14\n\n  12 | export async function fault(request, name, enabled = true, value = undefined) {\n  13 |   const r = await request.post(\"/api/devops/faults\", { data: { name, enabled, value } });\n> 14 |   expect(r.ok(), `fault endpoint for ${name}`).toBeTruthy();\n     |                                                ^\n  15 | }\n  16 |\n  17 | export async function resetFaults(request) {\n    at fault (/home/claude/base/frontend/e2e/helpers.js:14:48)\n    at /home/claude/base/frontend/e2e/journeys.spec.js:203:7"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:16:12.173Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Add a repository",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 199,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-03",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 199,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User verifies a repo while the server's GitHub quota is exhausted.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 199,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/helpers.js",
+            "column": 48,
+            "line": 14
+           }
+          }
+         ],
+         "status": "skipped"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-ca2d03f6b72cf7e0cf84",
+       "file": "journeys.spec.js",
+       "line": 199,
+       "column": 3
+      },
+      {
+       "title": "gateway error during verify is readable",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Add a repository",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 212,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-15",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 212,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "The backend restarts while the user verifies a repo.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 212,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 13,
+           "parallelIndex": 0,
+           "status": "failed",
+           "duration": 2380,
+           "error": {
+            "message": "Error: no blocking alert() dialogs\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\u26a0\ufe0f Network error: Unexpected token '<', \\\"<html><hea\\\"... is not valid JSON\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+            "stack": "Error: no blocking alert() dialogs\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\u26a0\ufe0f Network error: Unexpected token '<', \\\"<html><hea\\\"... is not valid JSON\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /home/claude/base/frontend/e2e/journeys.spec.js:222:54",
+            "location": {
+             "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+             "column": 54,
+             "line": 222
+            },
+            "snippet": "  220 |       await page.getByRole(\"button\", { name: \"Verify & Add\" }).click();\n  221 |       await page.waitForTimeout(1500);\n> 222 |       expect(dialogs, \"no blocking alert() dialogs\").toEqual([]);\n      |                                                      ^\n  223 |       await expect(page.locator(\".error-notice\")).toContainText(\"not responding\");\n  224 |       await expect(page.locator(\"body\")).not.toContainText(\"Unexpected token\");\n  225 |       expect(dialogs).toEqual([]);"
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "column": 54,
+              "line": 222
+             },
+             "message": "Error: no blocking alert() dialogs\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 3\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"\u26a0\ufe0f Network error: Unexpected token '<', \\\"<html><hea\\\"... is not valid JSON\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  220 |       await page.getByRole(\"button\", { name: \"Verify & Add\" }).click();\n  221 |       await page.waitForTimeout(1500);\n> 222 |       expect(dialogs, \"no blocking alert() dialogs\").toEqual([]);\n      |                                                      ^\n  223 |       await expect(page.locator(\".error-notice\")).toContainText(\"not responding\");\n  224 |       await expect(page.locator(\"body\")).not.toContainText(\"Unexpected token\");\n  225 |       expect(dialogs).toEqual([]);\n    at /home/claude/base/frontend/e2e/journeys.spec.js:222:54"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:16:13.083Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Add a repository",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 212,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-15",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 212,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "The backend restarts while the user verifies a repo.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 212,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [
+            {
+             "name": "screenshot",
+             "contentType": "image/png",
+             "path": "e2e-artifacts-baseline/journeys-Add-a-repository--f1bfe-r-during-verify-is-readable-desktop/test-failed-1.png"
+            }
+           ],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "column": 54,
+            "line": 222
+           }
+          }
+         ],
+         "status": "unexpected"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-5e2271df5305015f08a5",
+       "file": "journeys.spec.js",
+       "line": 212,
+       "column": 3
+      }
+     ]
+    },
+    {
+     "title": "Live GitHub updates",
+     "file": "journeys.spec.js",
+     "line": 230,
+     "column": 6,
+     "specs": [
+      {
+       "title": "update polling is gentle: at most once a minute, and not while the tab is hidden",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "Live GitHub updates",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 231,
+            "column": 3
+           }
+          },
+          {
+           "type": "issue",
+           "description": "DEV-07",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 231,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "User leaves ReadMind open in a background tab.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 231,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 14,
+           "parallelIndex": 0,
+           "status": "failed",
+           "duration": 810,
+           "error": {
+            "message": "Error: polls in 3 minutes while visible\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m4\u001b[39m\nReceived:    \u001b[31m16\u001b[39m",
+            "stack": "Error: polls in 3 minutes while visible\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m4\u001b[39m\nReceived:    \u001b[31m16\u001b[39m\n    at /home/claude/base/frontend/e2e/journeys.spec.js:243:57",
+            "location": {
+             "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+             "column": 57,
+             "line": 243
+            },
+            "snippet": "  241 |       await expect.poll(() => calls).toBeGreaterThanOrEqual(1);\n  242 |       await page.clock.runFor(180_000); // 3 minutes\n> 243 |       expect(calls, \"polls in 3 minutes while visible\").toBeLessThanOrEqual(4);\n      |                                                         ^\n  244 |       const before = calls;\n  245 |       await page.evaluate(() => {\n  246 |         Object.defineProperty(document, \"visibilityState\", { configurable: true, get: () => \"hidden\" });"
+           },
+           "errors": [
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "column": 57,
+              "line": 243
+             },
+             "message": "Error: polls in 3 minutes while visible\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m4\u001b[39m\nReceived:    \u001b[31m16\u001b[39m\n\n  241 |       await expect.poll(() => calls).toBeGreaterThanOrEqual(1);\n  242 |       await page.clock.runFor(180_000); // 3 minutes\n> 243 |       expect(calls, \"polls in 3 minutes while visible\").toBeLessThanOrEqual(4);\n      |                                                         ^\n  244 |       const before = calls;\n  245 |       await page.evaluate(() => {\n  246 |         Object.defineProperty(document, \"visibilityState\", { configurable: true, get: () => \"hidden\" });\n    at /home/claude/base/frontend/e2e/journeys.spec.js:243:57"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:16:16.093Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "Live GitHub updates",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 231,
+              "column": 3
+             }
+            },
+            {
+             "type": "issue",
+             "description": "DEV-07",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 231,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "User leaves ReadMind open in a background tab.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 231,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": [
+            {
+             "name": "screenshot",
+             "contentType": "image/png",
+             "path": "e2e-artifacts-baseline/journeys-Live-GitHub-updat-3896a-not-while-the-tab-is-hidden-desktop/test-failed-1.png"
+            }
+           ],
+           "errorLocation": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "column": 57,
+            "line": 243
+           }
+          }
+         ],
+         "status": "unexpected"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-896d826d9972c672d267",
+       "file": "journeys.spec.js",
+       "line": 231,
+       "column": 3
+      }
+     ]
+    },
+    {
+     "title": "DevOps Health tab",
+     "file": "journeys.spec.js",
+     "line": 255,
+     "column": 6,
+     "specs": [
+      {
+       "title": "Fault Lab switch changes what the Ask tab shows",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "DevOps Health",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 256,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "Developer injects an LLM outage from the UI and watches the user experience.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 256,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 15,
+           "parallelIndex": 0,
+           "status": "skipped",
+           "duration": 25189,
+           "error": {
+            "message": "Not runnable on the old code: the DevOps Health tab did not exist."
+           },
+           "errors": [
+            {
+             "message": "\u001b[31mTest timeout of 25000ms exceeded.\u001b[39m"
+            },
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/helpers.js",
+              "column": 75,
+              "line": 34
+             },
+             "message": "Error: locator.click: Test timeout of 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tab', { name: /(^|\\s)DevOps Health$/ })\u001b[22m\n\n\n   at helpers.js:34\n\n  32 |   // tab labels may carry an emoji prefix (\"\ud83e\uddea DevOps Health\"); \"Ask\" must not match other tabs\n  33 |   const escaped = name.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\");\n> 34 |   await page.getByRole(\"tab\", { name: new RegExp(`(^|\\\\s)${escaped}$`) }).click();\n     |                                                                           ^\n  35 | }\n  36 |\n  37 | export async function ask(page, question) {\n    at openTab (/home/claude/base/frontend/e2e/helpers.js:34:75)\n    at /home/claude/base/frontend/e2e/journeys.spec.js:260:13"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:16:17.503Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "DevOps Health",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 256,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "Developer injects an LLM outage from the UI and watches the user experience.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 256,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": []
+          }
+         ],
+         "status": "skipped"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-4a8e14c55fefdbdd4899",
+       "file": "journeys.spec.js",
+       "line": 256,
+       "column": 3
+      },
+      {
+       "title": "every catalogued issue is listed with its tests",
+       "ok": false,
+       "tags": [],
+       "tests": [
+        {
+         "timeout": 25000,
+         "annotations": [
+          {
+           "type": "journey",
+           "description": "DevOps Health",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 268,
+            "column": 3
+           }
+          },
+          {
+           "type": "user",
+           "description": "Developer reviews which user-facing issues are covered.",
+           "location": {
+            "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+            "line": 268,
+            "column": 3
+           }
+          }
+         ],
+         "expectedStatus": "passed",
+         "projectId": "desktop",
+         "projectName": "desktop",
+         "results": [
+          {
+           "workerIndex": 16,
+           "parallelIndex": 0,
+           "status": "skipped",
+           "duration": 25177,
+           "error": {
+            "message": "Not runnable on the old code: the DevOps Health tab did not exist."
+           },
+           "errors": [
+            {
+             "message": "\u001b[31mTest timeout of 25000ms exceeded.\u001b[39m"
+            },
+            {
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/helpers.js",
+              "column": 75,
+              "line": 34
+             },
+             "message": "Error: locator.click: Test timeout of 25000ms exceeded.\nCall log:\n\u001b[2m  - waiting for getByRole('tab', { name: /(^|\\s)DevOps Health$/ })\u001b[22m\n\n\n   at helpers.js:34\n\n  32 |   // tab labels may carry an emoji prefix (\"\ud83e\uddea DevOps Health\"); \"Ask\" must not match other tabs\n  33 |   const escaped = name.replace(/[.*+?^${}()|[\\]\\\\]/g, \"\\\\$&\");\n> 34 |   await page.getByRole(\"tab\", { name: new RegExp(`(^|\\\\s)${escaped}$`) }).click();\n     |                                                                           ^\n  35 | }\n  36 |\n  37 | export async function ask(page, question) {\n    at openTab (/home/claude/base/frontend/e2e/helpers.js:34:75)\n    at /home/claude/base/frontend/e2e/journeys.spec.js:272:13"
+            }
+           ],
+           "stdout": [],
+           "stderr": [],
+           "retry": 0,
+           "startTime": "2026-11-24T07:16:43.261Z",
+           "annotations": [
+            {
+             "type": "journey",
+             "description": "DevOps Health",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 268,
+              "column": 3
+             }
+            },
+            {
+             "type": "user",
+             "description": "Developer reviews which user-facing issues are covered.",
+             "location": {
+              "file": "/home/claude/base/frontend/e2e/journeys.spec.js",
+              "line": 268,
+              "column": 3
+             }
+            }
+           ],
+           "attachments": []
+          }
+         ],
+         "status": "skipped"
+        }
+       ],
+       "id": "be27603e9a4df7bd9652-6365bef807887e93b8a0",
+       "file": "journeys.spec.js",
+       "line": 268,
+       "column": 3
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "errors": [],
+ "stats": {
+  "startTime": "2026-11-24T07:14:53.357Z",
+  "duration": 136573.377,
+  "expected": 2,
+  "skipped": 0,
+  "unexpected": 17,
+  "flaky": 0
+ }
+}

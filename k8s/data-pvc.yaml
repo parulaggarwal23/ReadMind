@@ -1,0 +1,18 @@
+# DEV-09: backend-deployment.yaml mounted "readmind-data-pvc" but no manifest created it, so
+# `kubectl apply -k k8s/` left every backend pod Pending ("persistentvolumeclaim not found").
+# All replicas (2–6 with the HPA) share clones, raw history, indexes and ingestion-job state, so the
+# volume must be ReadWriteMany (NFS, CephFS, EFS, Azure Files, Filestore...). On a single-node dev
+# cluster (minikube/kind) ReadWriteOnce also works because every pod lands on the same node.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: readmind-data-pvc
+  namespace: readmind-prod
+  labels:
+    app: readmind
+spec:
+  accessModes: ["ReadWriteMany"]
+  # storageClassName: nfs-client     # set to an RWX-capable storage class in your cluster
+  resources:
+    requests:
+      storage: 20Gi

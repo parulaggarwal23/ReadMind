@@ -19,8 +19,9 @@ spec:
     spec:
       containers:
         - name: frontend
+          # CI pushes readmind-frontend:<git-sha>; `kustomize edit set image` pins it per release (DEV-11)
           image: readmind-frontend:latest
-          imagePullPolicy: IfNotPresent
+          imagePullPolicy: Always
           ports:
             - containerPort: 80
               name: http

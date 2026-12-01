@@ -47,6 +47,10 @@ SOURCEGRAPH_TOKEN = os.getenv("SOURCEGRAPH_TOKEN", "")
 
 REPOS_FILE = Path(os.getenv("REPOS_FILE", BASE_DIR / "repos.yaml"))
 
+# ---------- DevOps reports (test results, pipeline runs, dependency findings) ----------
+# Written by CI / the local pipeline / Playwright and read by the DevOps Health tab.
+DEVOPS_REPORTS_DIR = Path(os.getenv("DEVOPS_REPORTS_DIR", BASE_DIR / "data" / "devops"))
+
 
 def load_repos():
     """Read repos.yaml and return a list of repo dicts with owner/name/slug filled in."""

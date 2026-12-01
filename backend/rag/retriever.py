@@ -9,6 +9,8 @@ import chromadb
 import numpy as np
 from rank_bm25 import BM25Okapi
 
+from rag.index_cache import SignatureCache
+
 from config import HISTORY_QUOTA, INDEX_DIR, RERANK_MODEL, TOP_K_CANDIDATES, TOP_K_FINAL, USE_RERANKER
 from ingestion.link_graph import linked, load_graph, node_type
 from rag.embeddings import embed_query
@@ -141,9 +143,22 @@ class RepoIndex:
         return [n for n in linked(self.graph, doc_id, HISTORY_TYPES | {"code"}, limit=6) if n in self.docs]
 
 
-@lru_cache(maxsize=8)
-def get_index(slug: str) -> RepoIndex:
+def _load_index(slug: str) -> RepoIndex:
     return RepoIndex(slug)
+
+
+_INDEX_CACHE = SignatureCache(_load_index, lambda: INDEX_DIR, maxsize=8)
+
+
+def get_index(slug: str) -> RepoIndex:
+    """Cached index that reloads when its files change on disk (works across replicas, DEV-09)."""
+    from devops import faults
+    faults.check_vector_db()  # Fault Lab: simulate the vector store being unreachable
+    return _INDEX_CACHE.get(slug)
+
+
+get_index.cache_clear = _INDEX_CACHE.cache_clear  # keeps existing callers working
+get_index.cache = _INDEX_CACHE
 
 
 def list_indexed():

@@ -68,13 +68,14 @@ class ReadMindChatModel(BaseChatModel):
     """LangChain chat model backed by rag.llm.generate, so LangChain answers use exactly the same
     provider, model, temperature and retry logic as the native pipeline (fair comparison)."""
 
-    provider: str = LLM_PROVIDER
-    model: str = LLM_MODEL
+    # None = whatever rag.llm resolves for this request (config default or the model picked in the UI)
+    provider: Optional[str] = None
+    model: Optional[str] = None
     temperature: float = 0.0
 
     @property
     def _llm_type(self) -> str:
-        return f"readmind-{self.provider}"
+        return f"readmind-{self.provider or LLM_PROVIDER}"
 
     @property
     def _identifying_params(self) -> dict:

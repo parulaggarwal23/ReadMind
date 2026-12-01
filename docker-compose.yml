@@ -1,25 +1,36 @@
 services:
   backend:
-    build: ./backend
+    build:
+      context: ./backend
+      args:
+        GIT_SHA: ${GIT_SHA:-dev}              # GIT_SHA=$(git rev-parse --short HEAD) docker compose build
     env_file: .env
     environment:
       DATA_DIR: /app/data
+      DEVOPS_FAULTS_ENABLED: "true"          # Fault Lab in the DevOps Health tab (dev only)
+      DEVOPS_ALLOW_RUNS: "true"              # "Run checks now" button (dev only)
     volumes:
-      - ./backend/data:/app/data              # clones, raw JSON, indexes, eval results
+      - ./backend/data:/app/data              # clones, raw JSON, indexes, eval results, devops reports
       - ./backend/repos.yaml:/app/repos.yaml
-      - hf-cache:/root/.cache/huggingface     # embedding / reranker models
+      - hf-cache:/opt/hf-cache                # embedding / reranker models (HF_HOME, baked into the image)
     ports:
       - "8000:8000"
     healthcheck:
-      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health')"]
-      interval: 30s
+      # liveness-style check: the container is up. Readiness details are in /api/health/ready and the UI.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/api/health/live')"]
+      interval: 10s
       timeout: 5s
       retries: 3
+      start_period: 120s
 
   frontend:
-    build: ./frontend
+    build:
+      context: ./frontend
+      args:
+        GIT_SHA: ${GIT_SHA:-dev}
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy            # DEV-08: no 502s while the backend is still starting
     ports:
       - "3000:80"
 

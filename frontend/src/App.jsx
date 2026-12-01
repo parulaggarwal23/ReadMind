@@ -1,5 +1,10 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "./api";
+import DevOpsHealth from "./components/DevOpsHealth";
+import ErrorBoundary from "./components/ErrorBoundary";
+import HealthBanner from "./components/HealthBanner";
+import ModelPicker from "./components/ModelPicker";
+import VersionBanner from "./components/VersionBanner";
 import RepoSelector from "./components/RepoSelector";
 import AskPanel from "./components/AskPanel";
 import CompareView from "./components/CompareView";
@@ -17,15 +22,20 @@ const TABS = [
   { id: "eval", label: "Evaluation" },
   { id: "k8s", label: "☸️ Kubernetes & HPA" },
   { id: "sourcegraph", label: "🔎 Code Navigation" },
+  { id: "devops", label: "🧪 DevOps Health" },
 ];
+
+const POLL_MS = 60000; // DEV-07: was 12 s per tab, i.e. 300 GitHub calls/hour/tab
 
 export default function App() {
   const [repos, setRepos] = useState([]);
   const [repo, setRepo] = useState("");
   const [tab, setTab] = useState("knowledge");
   const [health, setHealth] = useState(null);
-  const [activeModel, setActiveModel] = useState("gemini-3.5-flash");
+  const [offline, setOffline] = useState(false);
+  const [activeModel, setActiveModel] = useState(""); // DEV-05: chosen from /api/models, sent with each question
   const [error, setError] = useState("");
+  const [syncError, setSyncError] = useState("");
   const [evidenceId, setEvidenceId] = useState(null);
   const [askPrefill, setAskPrefill] = useState(null);
 
@@ -34,35 +44,81 @@ export default function App() {
   const [isSyncing, setIsSyncing] = useState(false);
   const [syncToast, setSyncToast] = useState("");
 
-  useEffect(() => {
-    api.health().then(setHealth).catch(() => setHealth(null));
-    api
+  const loadRepos = useCallback(() => {
+    return api
       .repos()
       .then((list) => {
         setRepos(list);
-        if (list.length) setRepo(list[0].slug);
+        setError("");
+        setRepo((cur) => (cur && list.some((r) => r.slug === cur) ? cur : list[0]?.slug || ""));
       })
-      .catch((e) => setError(`Cannot reach the backend: ${e.message}`));
+      .catch((e) => setError(`Cannot load repositories: ${e.message}`));
   }, []);
 
-  // Poll for GitHub updates periodically for the selected repository
+  // Health + repos; retries automatically while the backend is offline (DEV-08 / DEV-15)
+  const checkHealth = useCallback(() => {
+    return api
+      .health()
+      .then((h) => {
+        setHealth(h);
+        setOffline((wasOffline) => {
+          if (wasOffline) loadRepos();
+          return false;
+        });
+      })
+      .catch(() => {
+        setHealth(null);
+        setOffline(true);
+      });
+  }, [loadRepos]);
+
+  useEffect(() => {
+    checkHealth();
+    loadRepos();
+  }, [checkHealth, loadRepos]);
+
+  useEffect(() => {
+    const t = setInterval(checkHealth, offline ? 5000 : 30000);
+    return () => clearInterval(t);
+  }, [offline, checkHealth]);
+
+  // DEV-07: poll for GitHub updates only while this tab is visible, every 60 s, backing off on errors
+  // and when GitHub's quota is low. The backend also caches the check for all users.
+  const backoff = useRef(1);
   useEffect(() => {
     if (!repo) return;
+    let timer;
+    let stopped = false;
+    const schedule = (ms) => {
+      clearTimeout(timer);
+      if (!stopped) timer = setTimeout(check, ms);
+    };
     const check = () => {
-      api.checkUpdates(repo)
+      if (document.visibilityState !== "visible") return; // resumes on visibilitychange
+      api
+        .checkUpdates(repo)
         .then((data) => {
-          if (data && data.has_updates) {
-            setPendingUpdate(data);
+          setPendingUpdate(data && data.has_updates ? data : null);
+          if (data?.check_error === "GITHUB_RATE_LIMIT") {
+            schedule(Math.max(POLL_MS, (data.retry_after || 300) * 1000));
           } else {
-            setPendingUpdate(null);
+            backoff.current = 1;
+            schedule(POLL_MS);
           }
         })
-        .catch(() => {});
+        .catch(() => {
+          backoff.current = Math.min(backoff.current * 2, 16);
+          schedule(POLL_MS * backoff.current);
+        });
     };
-
+    const onVisible = () => document.visibilityState === "visible" && check();
+    document.addEventListener("visibilitychange", onVisible);
     check();
-    const interval = setInterval(check, 12000);
-    return () => clearInterval(interval);
+    return () => {
+      stopped = true;
+      clearTimeout(timer);
+      document.removeEventListener("visibilitychange", onVisible);
+    };
   }, [repo]);
 
   const handleSync = async () => {
@@ -75,10 +131,10 @@ export default function App() {
       setTimeout(() => setSyncToast(""), 6000);
 
       // Reload repos to refresh updated counts in UI
-      const updatedList = await api.repos();
-      setRepos(updatedList);
+      await loadRepos();
     } catch (err) {
-      alert("Error syncing repository: " + err.message);
+      setSyncError(`Sync failed: ${err.message}${err.hint ? ` — ${err.hint}` : ""}`);
+      setTimeout(() => setSyncError(""), 8000);
     } finally {
       setIsSyncing(false);
     }
@@ -112,19 +168,12 @@ export default function App() {
         </div>
         <div className="topbar-right">
           <RepoSelector repos={repos} value={repo} onChange={setRepo} />
-          <span className={`status ${health ? "ok" : "down"}`}>
-            <span className="dot" />
-            <select 
-              value={activeModel} 
-              onChange={(e) => setActiveModel(e.target.value)}
-              style={{ background: 'transparent', border: 'none', color: 'inherit', font: 'inherit', outline: 'none', cursor: 'pointer' }}
-            >
-              <option value="gemini-3.5-flash">gemini · gemini-3.5-flash</option>
-              <option value="qwen2.5-coder:7b">ollama · qwen2.5-coder:7b</option>
-            </select>
-          </span>
+          <ModelPicker value={activeModel} onChange={setActiveModel} online={!offline && !!health} />
         </div>
       </header>
+
+      <HealthBanner health={health} offline={offline} onRetry={checkHealth} />
+      <VersionBanner />
 
       {/* 🔔 Live GitHub Update Notification Banner */}
       {pendingUpdate && (
@@ -162,6 +211,12 @@ export default function App() {
         </div>
       )}
 
+      {syncError && (
+        <div className="alert error" role="alert">
+          {syncError}
+        </div>
+      )}
+
       {/* Sync Success Toast */}
       {syncToast && (
         <div className="sync-success-toast">
@@ -192,46 +247,69 @@ export default function App() {
       </nav>
 
       <main>
-        {error && <div className="alert error">{error}</div>}
-        {!error && repos.length === 0 && tab !== "eval" && tab !== "k8s" && tab !== "sourcegraph" && (
+        {error && !offline && <div className="alert error">{error}</div>}
+        {/* DEV-14: the Knowledge Base tab always renders, so an empty deployment can add its first repo */}
+        <div hidden={tab !== "knowledge"}>
+          <ErrorBoundary name="Knowledge Base" resetKey={repo}>
+            <KnowledgeBaseView currentRepo={current} repos={repos} onSelectRepo={setRepo} onReposChanged={loadRepos} />
+          </ErrorBoundary>
+        </div>
+        {!repo && (tab === "ask" || tab === "compare") && (
           <div className="alert">
-            No indexed repositories yet. Add your repos to <code>backend/repos.yaml</code> and run{" "}
-            <code>python -m ingestion.run_ingestion --repo all</code>.
+            No repository indexed yet — add one in the <button type="button" className="linklike" onClick={() => setTab("knowledge")}>Knowledge Base</button> tab.
           </div>
         )}
         {repo && (
           <>
-            <div hidden={tab !== "knowledge"}>
-              <KnowledgeBaseView currentRepo={current} repos={repos} onSelectRepo={setRepo} />
-            </div>
             <div hidden={tab !== "ask"}>
-              <AskPanel repo={repo} onCite={setEvidenceId} prefill={askPrefill} />
+              <ErrorBoundary name="Ask" resetKey={repo}>
+                <AskPanel repo={repo} model={activeModel} onCite={setEvidenceId} prefill={askPrefill} />
+              </ErrorBoundary>
             </div>
             <div hidden={tab !== "compare"}>
-              <CompareView repo={repo} onCite={setEvidenceId} />
+              <ErrorBoundary name="Compare" resetKey={repo}>
+                <CompareView repo={repo} model={activeModel} onCite={setEvidenceId} />
+              </ErrorBoundary>
             </div>
           </>
         )}
-        {tab === "eval" && <EvalDashboard />}
-        {tab === "k8s" && <KubernetesDashboard />}
+        {tab === "eval" && (
+          <ErrorBoundary name="Evaluation">
+            <EvalDashboard />
+          </ErrorBoundary>
+        )}
+        {tab === "k8s" && (
+          <ErrorBoundary name="Kubernetes">
+            <KubernetesDashboard />
+          </ErrorBoundary>
+        )}
         <div hidden={tab !== "sourcegraph"}>
-          <SourcegraphView
-            repo={repo}
-            onAskWhy={(q) => {
-              setAskPrefill({ question: q, at: Date.now() });
-              setTab("ask");
-            }}
-          />
+          <ErrorBoundary name="Code Navigation">
+            <SourcegraphView
+              repo={repo}
+              onAskWhy={(q) => {
+                setAskPrefill({ question: q, at: Date.now() });
+                setTab("ask");
+              }}
+            />
+          </ErrorBoundary>
         </div>
+        {tab === "devops" && (
+          <ErrorBoundary name="DevOps Health">
+            <DevOpsHealth repo={repo} onAsk={(q) => { setAskPrefill({ question: q, at: Date.now() }); setTab("ask"); }} />
+          </ErrorBoundary>
+        )}
       </main>
 
       {evidenceId && (
+        <ErrorBoundary name="Evidence" resetKey={evidenceId}>
         <EvidenceDrawer
           repo={repo}
           docId={evidenceId}
           onNavigate={setEvidenceId}
           onClose={() => setEvidenceId(null)}
         />
+        </ErrorBoundary>
       )}
     </div>
   );

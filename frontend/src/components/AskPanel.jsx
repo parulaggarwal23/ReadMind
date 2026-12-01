@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, CONDITIONS, ENGINES } from "../api";
 import AnswerCard from "./AnswerCard";
+import ErrorNotice from "./ErrorNotice";
 
 const EXAMPLES = [
   "Why was the authentication logic implemented this way?",
@@ -9,7 +10,7 @@ const EXAMPLES = [
   "What should I watch out for if I refactor the config loader?",
 ];
 
-export default function AskPanel({ repo, onCite, prefill }) {
+export default function AskPanel({ repo, model, onCite, prefill }) {
   const [question, setQuestion] = useState("");
   const [condition, setCondition] = useState("full_history");
   const [engine, setEngine] = useState("native");
@@ -28,17 +29,18 @@ export default function AskPanel({ repo, onCite, prefill }) {
   }, []);
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(null);
 
   async function submit(e) {
     e?.preventDefault();
     if (question.trim().length < 3 || loading) return;
     setLoading(true);
-    setError("");
+    setError(null);
     try {
-      setResult(await api.ask({ repo, question, condition, engine }));
+      setResult(await api.ask({ repo, question, condition, engine, model: model || undefined }));
     } catch (err) {
-      setError(err.message);
+      setError(err);
+      setResult(null);
     } finally {
       setLoading(false);
     }
@@ -94,7 +96,7 @@ export default function AskPanel({ repo, onCite, prefill }) {
         </div>
       </form>
 
-      {error && <div className="alert error">{error}</div>}
+      <ErrorNotice error={error} onRetry={() => submit()} />
       {loading && <div className="card skeleton" />}
       {result && !loading && <AnswerCard result={result} onCite={onCite} />}
     </div>

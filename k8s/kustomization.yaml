@@ -6,6 +6,7 @@ resources:
   - namespace.yaml
   - configmap.yaml
   - secret.yaml
+  - data-pvc.yaml
   - backend-deployment.yaml
   - backend-service.yaml
   - frontend-deployment.yaml

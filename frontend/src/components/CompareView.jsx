@@ -1,22 +1,23 @@
 import { useState } from "react";
 import { api } from "../api";
 import AnswerCard from "./AnswerCard";
+import ErrorNotice from "./ErrorNotice";
 
-export default function CompareView({ repo, onCite }) {
+export default function CompareView({ repo, model, onCite }) {
   const [question, setQuestion] = useState("");
   const [loading, setLoading] = useState(false);
   const [results, setResults] = useState(null);
-  const [error, setError] = useState("");
+  const [error, setError] = useState(null);
 
   async function run(e) {
     e.preventDefault();
     if (question.trim().length < 3) return;
     setLoading(true);
-    setError("");
+    setError(null);
     try {
-      setResults(await api.compare({ repo, question }));
+      setResults(await api.compare({ repo, question, model: model || undefined }));
     } catch (err) {
-      setError(err.message);
+      setError(err);
     } finally {
       setLoading(false);
     }
@@ -40,7 +41,7 @@ export default function CompareView({ repo, onCite }) {
           </button>
         </div>
       </form>
-      {error && <div className="alert error">{error}</div>}
+      <ErrorNotice error={error} />
       {loading && (
         <div className="compare-grid">
           {[0, 1, 2].map((i) => <div key={i} className="card skeleton" />)}

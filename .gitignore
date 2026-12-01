@@ -1,5 +1,11 @@
 .env
-backend/data/
+backend/data/*
+# DevOps reports shown in the DevOps Health tab are kept (CI regenerates them)
+!backend/data/devops/
+backend/data/devops/e2e-html/
+backend/data/devops/e2e-artifacts/**/*.zip
+backend/data/devops/ci_github_cache.json
+backend/data/jobs/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -16,3 +22,5 @@ coverage.xml
 .coverage
 backend/test_results.html
 backend/cover_agent_unit_test_runs.db
+frontend/test-results/
+frontend/playwright-report/

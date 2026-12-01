@@ -1,0 +1,214 @@
+{
+ "source": "local",
+ "repo": "local checkout",
+ "fetched_at": "2026-11-30T13:23:20Z",
+ "runs": [
+  {
+   "id": 1796045000,
+   "workflow": "CI (local run)",
+   "status": "completed",
+   "conclusion": "failure",
+   "branch": "local",
+   "sha": "02fbec0",
+   "event": "manual",
+   "title": "Local pipeline",
+   "url": "",
+   "flaky": false,
+   "created_at": "2026-11-30T13:23:20Z",
+   "duration_s": 24,
+   "steps": [
+    {
+     "name": "Dependency consistency (pip check)",
+     "command": "/Users/parulaggarwal/Downloads/Deveops-2/backend/.venv/bin/python -m pip check",
+     "conclusion": "failure",
+     "exit_code": 1,
+     "duration_s": 0.1,
+     "log_tail": "/Users/parulaggarwal/Downloads/Deveops-2/backend/.venv/bin/python: No module named pip"
+    },
+    {
+     "name": "Compile backend",
+     "command": "/Users/parulaggarwal/Downloads/Deveops-2/backend/.venv/bin/python -m compileall -q .",
+     "conclusion": "success",
+     "exit_code": 0,
+     "duration_s": 22.4,
+     "log_tail": ""
+    },
+    {
+     "name": "Backend + infra tests",
+     "command": "/Users/parulaggarwal/Downloads/Deveops-2/backend/.venv/bin/python -m pytest -q -p no:cacheprovider --junitxml /Users/parulaggarwal/Downloads/Deveops-2/backend/data/devops/backend_junit.xml --devops-report=/Users/parulaggarwal/Downloads/Deveops-2/backend/data/devops/backend_tests.json",
+     "conclusion": "failure",
+     "exit_code": 2,
+     "duration_s": 1.5,
+     "log_tail": " Python names.\nTraceback:\n../../../.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   ModuleNotFoundError: No module named 'tests.test_schema'\n_ ERROR collecting data/repos/infiniflow__ragflow/tools/es-to-oceanbase-migration/tests/test_verify.py _\nImportError while importing test module '/Users/parulaggarwal/Downloads/Deveops-2/backend/data/repos/infiniflow__ragflow/tools/es-to-oceanbase-migration/tests/test_verify.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n../../../.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   ModuleNotFoundError: No module named 'tests.test_verify'\n_ ERROR collecting data/repos/parulaggarwal23__PolicyPal-AI/test_ai_output.py __\nImportError while importing test module '/Users/parulaggarwal/Downloads/Deveops-2/backend/data/repos/parulaggarwal23__PolicyPal-AI/test_ai_output.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n../../../.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndata/repos/parulaggarwal23__PolicyPal-AI/test_ai_output.py:10: in <module>\n    from app import _check_output_guardrail, _check_grounding_guardrail\ndata/repos/parulaggarwal23__PolicyPal-AI/app.py:19: in <module>\n    from pypdf import PdfReader\nE   ModuleNotFoundError: No module named 'pypdf'\n_____ ERROR collecting data/repos/parulaggarwal23__ReadMind/backend/tests ______\n.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:788: in _importconftest\n    mod = import_path(\n.venv/lib/python3.12/site-packages/_pytest/pathlib.py:662: in import_path\n    raise ImportPathMismatchError(module_name, module_file, path)\nE   _pytest.pathlib.ImportPathMismatchError: ('tests.conftest', '/Users/parulaggarwal/Downloads/Deveops-2/backend/tests/conftest.py', PosixPath('/Users/parulaggarwal/Downloads/Deveops-2/backend/data/repos/parulaggarwal23__ReadMind/backend/tests/conftest.py'))\n=============================== warnings summary ===============================\n.venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  /Users/parulaggarwal/Downloads/Deveops-2/backend/.venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR data/repos/infiniflow__ragflow/sdk/python/test - _pytest.outcomes.Exit:...\nERROR data/repos/infiniflow__ragflow/test/benchmark/tests/test_reports.py\nERROR data/repos/infiniflow__ragflow/test/benchmark/tests/test_samples.py\nERROR data/repos/infiniflow__ragflow/test/playwright - ModuleNotFoundError: N...\nERROR data/repos/infiniflow__ragflow/test/testcases - _pytest.outcomes.Exit: ...\nERROR data/repos/infiniflow__ragflow/tools/es-to-oceanbase-migration/tests/test_progress.py\nERROR data/repos/infiniflow__ragflow/tools/es-to-oceanbase-migration/tests/test_schema.py\nERROR data/repos/infiniflow__ragflow/tools/es-to-oceanbase-migration/tests/test_verify.py\nERROR data/repos/parulaggarwal23__PolicyPal-AI/test_ai_output.py\nERROR data/repos/parulaggarwal23__ReadMind/backend/tests - _pytest.pathlib.Im...\n!!!!!!!!!!!!!!!!!!! Interrupted: 10 errors during collection !!!!!!!!!!!!!!!!!!!\n1 warning, 10 errors in 1.06s"
+    },
+    {
+     "name": "Dependency doctor",
+     "command": "/Users/parulaggarwal/Downloads/Deveops-2/backend/.venv/bin/python -m devops.dependency_doctor",
+     "conclusion": "success",
+     "exit_code": 0,
+     "duration_s": 0.1,
+     "log_tail": "[WARNING] unpinned  21 of 23 production packages have no upper bound\n[INFO   ] python    This environment runs Python 3.12; the project targets 3.11\n[WARNING] audit     esbuild (moderate)\n[ERROR  ] audit     vite (high)\n\n1 errors, 2 warnings \u2192 /Users/parulaggarwal/Downloads/Deveops-2/backend/data/devops/dependencies.json"
+    }
+   ],
+   "failures": [
+    {
+     "job": "local",
+     "step": "Dependency consistency (pip check)",
+     "url": "",
+     "classification": {
+      "id": "unknown",
+      "category": "Unknown",
+      "title": "Unclassified failure",
+      "explain": "No known failure pattern matched.",
+      "fix": "Read the log tail below.",
+      "evidence": ""
+     },
+     "log_tail": "/Users/parulaggarwal/Downloads/Deveops-2/backend/.venv/bin/python: No module named pip"
+    },
+    {
+     "job": "local",
+     "step": "Backend + infra tests",
+     "url": "",
+     "classification": {
+      "id": "missing_module",
+      "category": "Dependencies",
+      "title": "Module imported but not installed",
+      "explain": "Code imports a package that the environment did not install \u2014 typically added to requirements.txt but not to requirements-ci.txt (or imported at module level when it should be lazy).",
+      "fix": "Add the package to the requirements file CI installs, or import it lazily inside the function.",
+      "evidence": "E   ModuleNotFoundError: No module named 'test'"
+     },
+     "log_tail": " Python names.\nTraceback:\n../../../.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   ModuleNotFoundError: No module named 'tests.test_schema'\n_ ERROR collecting data/repos/infiniflow__ragflow/tools/es-to-oceanbase-migration/tests/test_verify.py _\nImportError while importing test module '/Users/parulaggarwal/Downloads/Deveops-2/backend/data/repos/infiniflow__ragflow/tools/es-to-oceanbase-migration/tests/test_verify.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n../../../.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE   ModuleNotFoundError: No module named 'tests.test_verify'\n_ ERROR collecting data/repos/parulaggarwal23__PolicyPal-AI/test_ai_output.py __\nImportError while importing test module '/Users/parulaggarwal/Downloads/Deveops-2/backend/data/repos/parulaggarwal23__PolicyPal-AI/test_ai_output.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n../../../.local/share/uv/python/cpython-3.12.13-macos-aarch64-none/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ndata/repos/parulaggarwal23__PolicyPal-AI/test_ai_output.py:10: in <module>\n    from app import _check_output_guardrail, _check_grounding_guardrail\ndata/repos/parulaggarwal23__PolicyPal-AI/app.py:19: in <module>\n    from pypdf import PdfReader\nE   ModuleNotFoundError: No module named 'pypdf'\n_____ ERROR collecting data/repos/parulaggarwal23__ReadMind/backend/tests ______\n.venv/lib/python3.12/site-packages/_pytest/config/__init__.py:788: in _importconftest\n    mod = import_path(\n.venv/lib/python3.12/site-packages/_pytest/pathlib.py:662: in import_path\n    raise ImportPathMismatchError(module_name, module_file, path)\nE   _pytest.pathlib.ImportPathMismatchError: ('tests.conftest', '/Users/parulaggarwal/Downloads/Deveops-2/backend/tests/conftest.py', PosixPath('/Users/parulaggarwal/Downloads/Deveops-2/backend/data/repos/parulaggarwal23__ReadMind/backend/tests/conftest.py'))\n=============================== warnings summary ===============================\n.venv/lib/python3.12/site-packages/starlette/testclient.py:37\n  /Users/parulaggarwal/Downloads/Deveops-2/backend/.venv/lib/python3.12/site-packages/starlette/testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.\n    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nERROR data/repos/infiniflow__ragflow/sdk/python/test - _pytest.outcomes.Exit:...\nERROR data/repos/infiniflow__ragflow/test/benchmark/tests/test_reports.py\nERROR data/repos/infiniflow__ragflow/test/benchmark/tests/test_samples.py\nERROR data/repos/infiniflow__ragflow/test/playwright - ModuleNotFoundError: N...\nERROR data/repos/infiniflow__ragflow/test/testcases - _pytest.outcomes.Exit: ...\nERROR data/repos/infiniflow__ragflow/tools/es-to-oceanbase-migration/tests/test_progress.py\nERROR data/repos/infiniflow__ragflow/tools/es-to-oceanbase-migration/tests/test_schema.py\nERROR data/repos/infiniflow__ragflow/tools/es-to-oceanbase-migration/tests/test_verify.py\nERROR data/repos/parulaggarwal23__PolicyPal-AI/test_ai_output.py\nERROR data/repos/parulaggarwal23__ReadMind/backend/tests - _pytest.pathlib.Im...\n!!!!!!!!!!!!!!!!!!! Interrupted: 10 errors during collection !!!!!!!!!!!!!!!!!!!\n1 warning, 10 errors in 1.06s"
+    }
+   ]
+  },
+  {
+   "id": 1795504708,
+   "workflow": "CI (local run)",
+   "status": "completed",
+   "conclusion": "success",
+   "branch": "local",
+   "sha": "d7c5b39",
+   "event": "manual",
+   "title": "Local pipeline \u2014 after the DevOps fixes",
+   "url": "",
+   "flaky": false,
+   "created_at": "2026-11-24T07:18:28Z",
+   "duration_s": 11,
+   "steps": [
+    {
+     "name": "Dependency consistency (pip check)",
+     "command": "/tmp/claude-0/venv/bin/python -m pip check",
+     "conclusion": "success",
+     "exit_code": 0,
+     "duration_s": 0.3,
+     "log_tail": "No broken requirements found."
+    },
+    {
+     "name": "Compile backend",
+     "command": "/tmp/claude-0/venv/bin/python -m compileall -q .",
+     "conclusion": "success",
+     "exit_code": 0,
+     "duration_s": 0.1,
+     "log_tail": ""
+    },
+    {
+     "name": "Backend + infra tests",
+     "command": "/tmp/claude-0/venv/bin/python -m pytest -q -p no:cacheprovider --junitxml /home/claude/p2/backend/data/devops/backend_junit.xml --devops-report=/home/claude/p2/backend/data/devops/backend_tests.json",
+     "conclusion": "success",
+     "exit_code": 0,
+     "duration_s": 6.8,
+     "log_tail": "........................................................................ [ 71%]\n.............................                                            [100%]\n=============================== warnings summary ===============================\ntests/test_devops_ingest.py::test_ingest_returns_immediately_with_a_job\n  /home/claude/p2/backend/api/main.py:59: DeprecationWarning: \n          on_event is deprecated, use lifespan event handlers instead.\n  \n          Read more about it in the\n          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).\n          \n    @app.on_event(\"startup\")\n\ntests/test_devops_ingest.py::test_ingest_returns_immediately_with_a_job\n  /tmp/claude-0/venv/lib/python3.13/site-packages/fastapi/applications.py:4723: DeprecationWarning: \n          on_event is deprecated, use lifespan event handlers instead.\n  \n          Read more about it in the\n          [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).\n          \n    return self.router.on_event(event_type)  # ty: ignore[deprecated]\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n101 passed, 2 warnings in 5.32s"
+    },
+    {
+     "name": "Dependency doctor",
+     "command": "/tmp/claude-0/venv/bin/python -m devops.dependency_doctor",
+     "conclusion": "success",
+     "exit_code": 0,
+     "duration_s": 0.1,
+     "log_tail": "[WARNING] unpinned  21 of 23 production packages have no upper bound\n[INFO   ] python    This environment runs Python 3.13; the project targets 3.11\n[WARNING] tools     Qodo Cover (cover-agent) does not support Python local 3.13\n[WARNING] installed fastapi 0.162.0 installed, requirements say ==0.115.*\n[WARNING] installed uvicorn 0.54.0 installed, requirements say ==0.32.*\n\n0 errors, 4 warnings \u2192 /home/claude/p2/backend/data/devops/dependencies.json"
+    },
+    {
+     "name": "Frontend build",
+     "command": "npm run build",
+     "conclusion": "success",
+     "exit_code": 0,
+     "duration_s": 3.5,
+     "log_tail": "> repo-history-rag-frontend@1.0.0 build\n> vite build\n\nvite v5.4.21 building for production...\ntransforming...\n\u2713 850 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.62 kB \u2502 gzip:   0.38 kB\ndist/assets/index-BdiCNK1M.css   42.12 kB \u2502 gzip:   8.90 kB\ndist/assets/index-CWutvaXO.js   618.50 kB \u2502 gzip: 178.48 kB\n\u2713 built in 3.19s\n\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+    }
+   ],
+   "failures": []
+  },
+  {
+   "id": 1795504728,
+   "workflow": "CI (local run)",
+   "status": "completed",
+   "conclusion": "failure",
+   "branch": "before-fixes",
+   "sha": "zip-1124",
+   "event": "manual",
+   "title": "Local pipeline \u2014 ReadMind before the DevOps fixes (your uploaded zip)",
+   "url": "",
+   "flaky": false,
+   "created_at": "2026-11-24T07:18:48Z",
+   "duration_s": 19,
+   "steps": [
+    {
+     "name": "Dependency consistency (pip check)",
+     "command": "/tmp/claude-0/venv/bin/python -m pip check",
+     "conclusion": "success",
+     "exit_code": 0,
+     "duration_s": 0.3,
+     "log_tail": "No broken requirements found."
+    },
+    {
+     "name": "Compile backend",
+     "command": "/tmp/claude-0/venv/bin/python -m compileall -q .",
+     "conclusion": "success",
+     "exit_code": 0,
+     "duration_s": 0.1,
+     "log_tail": ""
+    },
+    {
+     "name": "Backend + infra tests",
+     "command": "/tmp/claude-0/venv/bin/python -m pytest -q -p no:cacheprovider --junitxml /home/claude/base/backend/data/devops/backend_junit.xml --devops-report=/home/claude/base/backend/data/devops/backend_tests.json",
+     "conclusion": "failure",
+     "exit_code": 1,
+     "duration_s": 15.0,
+     "log_tail": "atch.delenv(\"GITHUB_WEBHOOK_SECRET\", raising=False)\n        r = client.post(\"/api/webhook/github\", json=PUSH, headers={\"X-GitHub-Event\": \"push\"})\n>       assert r.status_code == 503\nE       assert 200 == 503\nE        +  where 200 = <Response [200 OK]>.status_code\n\ntests/test_devops_security.py:89: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_devops_infra.py::test_every_volume_claim_is_defined - Asser...\nFAILED tests/test_devops_infra.py::test_shared_data_volume_supports_multiple_replicas\nFAILED tests/test_devops_infra.py::test_probes_check_the_right_things - Asser...\nFAILED tests/test_devops_infra.py::test_compose_frontend_waits_for_healthy_backend\nFAILED tests/test_devops_infra.py::test_slow_starting_pods_are_not_killed - A...\nFAILED tests/test_devops_infra.py::test_models_are_baked_into_the_image - ass...\nFAILED tests/test_devops_infra.py::test_images_are_not_stale_after_deploy - A...\nFAILED tests/test_devops_infra.py::test_index_html_is_never_cached - Assertio...\nFAILED tests/test_devops_infra.py::test_builds_carry_their_git_sha - Assertio...\nFAILED tests/test_devops_infra.py::test_production_cors_is_not_wildcard - Ass...\nFAILED tests/test_devops_infra.py::test_debug_switches_are_off_in_production\nFAILED tests/test_devops_ingest.py::test_ingest_returns_immediately_with_a_job\nFAILED tests/test_devops_ingest.py::test_second_click_does_not_start_duplicate_ingestion\nFAILED tests/test_devops_ingest.py::test_job_reports_stage_and_progress - Key...\nFAILED tests/test_devops_ingest.py::test_ingest_rejects_invalid_repo_names - ...\nFAILED tests/test_devops_ingest.py::test_verify_reports_rate_limit_instead_of_valid\nFAILED tests/test_devops_ingest.py::test_verify_reports_other_github_errors[401-GITHUB_AUTH]\nFAILED tests/test_devops_ingest.py::test_verify_reports_other_github_errors[502-GITHUB_ERROR]\nFAILED tests/test_devops_ingest.py::test_verify_reports_other_github_errors[403-GITHUB_FORBIDDEN]\nFAILED tests/test_devops_ingest.py::test_verify_flags_already_indexed_repo - ...\nFAILED tests/test_devops_llm.py::test_quota_exhausted_is_not_retried_and_is_readable\nFAILED tests/test_devops_llm.py::test_outage_retries_are_bounded - AssertionE...\nFAILED tests/test_devops_llm.py::test_answer_is_labelled_with_the_model_that_produced_it\nFAILED tests/test_devops_llm.py::test_compare_stops_after_quota_error - Asser...\nFAILED tests/test_devops_llm.py::test_models_endpoint_lists_what_the_server_has\nFAILED tests/test_devops_llm.py::test_selected_model_is_actually_used - Asser...\nFAILED tests/test_devops_llm.py::test_unknown_model_is_rejected - assert 502 ...\nFAILED tests/test_devops_runtime.py::test_many_open_tabs_cause_one_github_call\nFAILED tests/test_devops_runtime.py::test_revalidation_uses_etag - assert (2 ...\nFAILED tests/test_devops_runtime.py::test_polling_pauses_when_quota_is_low - ...\nFAILED tests/test_devops_runtime.py::test_ready_fails_with_placeholder_api_key\nFAILED tests/test_devops_runtime.py::test_ready_fails_when_data_volume_is_not_writable\nFAILED tests/test_devops_runtime.py::test_liveness_and_readiness_are_separate\nFAILED tests/test_devops_runtime.py::test_vector_store_outage_is_a_clear_503\nFAILED tests/test_devops_runtime.py::test_version_endpoint_exposes_build_and_features\nFAILED tests/test_devops_runtime.py::test_index_cache_reloads_when_files_change\nFAILED tests/test_devops_runtime.py::test_syncing_the_same_push_twice_counts_it_once\nFAILED tests/test_devops_runtime.py::test_ci_requirements_cover_what_tests_import\nFAILED tests/test_devops_security.py::test_delete_cannot_escape_data_directory[%2E%2E]\nFAILED tests/test_devops_security.py::test_delete_unknown_repo_is_404_and_known_repo_is_removed\nFAILED tests/test_devops_security.py::test_other_repo_endpoints_reject_crafted_ids\nFAILED tests/test_devops_security.py::test_unsigned_webhook_is_rejected - ass...\nFAILED tests/test_devops_security.py::test_webhook_disabled_without_secret - ...\n43 failed, 41 passed in 13.50s"
+    },
+    {
+     "name": "Dependency doctor",
+     "command": "/tmp/claude-0/venv/bin/python -m devops.dependency_doctor",
+     "conclusion": "success",
+     "exit_code": 0,
+     "duration_s": 0.1,
+     "log_tail": "[ERROR  ] missing   numpy missing from requirements-ci.txt\n[WARNING] unpinned  20 of 22 production packages have no upper bound\n[INFO   ] python    This environment runs Python 3.13; the project targets 3.11\n[WARNING] tools     Qodo Cover (cover-agent) does not support Python local 3.13\n[WARNING] installed fastapi 0.162.0 installed, requirements say ==0.115.*\n[WARNING] installed uvicorn 0.54.0 installed, requirements say ==0.32.*\n\n1 errors, 4 warnings \u2192 /home/claude/base/backend/data/devops/dependencies.json"
+    },
+    {
+     "name": "Frontend build",
+     "command": "npm run build",
+     "conclusion": "success",
+     "exit_code": 0,
+     "duration_s": 3.7,
+     "log_tail": "> repo-history-rag-frontend@1.0.0 build\n> vite build\n\nvite v5.4.21 building for production...\ntransforming...\n\u2713 842 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                   0.62 kB \u2502 gzip:   0.38 kB\ndist/assets/index-BUW2KNOu.css   34.33 kB \u2502 gzip:   7.46 kB\ndist/assets/index-D5HAGdRu.js   587.92 kB \u2502 gzip: 169.60 kB\n\u2713 built in 3.37s\n\n\n(!) Some chunks are larger than 500 kB after minification. Consider:\n- Using dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit."
+    }
+   ],
+   "failures": [
+    {
+     "job": "local",
+     "step": "Backend + infra tests",
+     "url": "",
+     "classification": {
+      "id": "test_failure",
+      "category": "Tests",
+      "title": "Unit tests failed",
+      "explain": "One or more tests failed \u2014 the change broke expected behaviour (or a test is wrong).",
+      "fix": "Open the DevOps Health \u2192 Tests view for the failing test, its message and the issue it covers; reproduce with `LLM_PROVIDER=mock EMBED_MODEL=hash pytest -q <test id>`.",
+      "evidence": "FAILED tests/test_devops_infra.py::test_every_volume_claim_is_defined - Asser..."
+     },
+     "log_tail": "atch.delenv(\"GITHUB_WEBHOOK_SECRET\", raising=False)\n        r = client.post(\"/api/webhook/github\", json=PUSH, headers={\"X-GitHub-Event\": \"push\"})\n>       assert r.status_code == 503\nE       assert 200 == 503\nE        +  where 200 = <Response [200 OK]>.status_code\n\ntests/test_devops_security.py:89: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_devops_infra.py::test_every_volume_claim_is_defined - Asser...\nFAILED tests/test_devops_infra.py::test_shared_data_volume_supports_multiple_replicas\nFAILED tests/test_devops_infra.py::test_probes_check_the_right_things - Asser...\nFAILED tests/test_devops_infra.py::test_compose_frontend_waits_for_healthy_backend\nFAILED tests/test_devops_infra.py::test_slow_starting_pods_are_not_killed - A...\nFAILED tests/test_devops_infra.py::test_models_are_baked_into_the_image - ass...\nFAILED tests/test_devops_infra.py::test_images_are_not_stale_after_deploy - A...\nFAILED tests/test_devops_infra.py::test_index_html_is_never_cached - Assertio...\nFAILED tests/test_devops_infra.py::test_builds_carry_their_git_sha - Assertio...\nFAILED tests/test_devops_infra.py::test_production_cors_is_not_wildcard - Ass...\nFAILED tests/test_devops_infra.py::test_debug_switches_are_off_in_production\nFAILED tests/test_devops_ingest.py::test_ingest_returns_immediately_with_a_job\nFAILED tests/test_devops_ingest.py::test_second_click_does_not_start_duplicate_ingestion\nFAILED tests/test_devops_ingest.py::test_job_reports_stage_and_progress - Key...\nFAILED tests/test_devops_ingest.py::test_ingest_rejects_invalid_repo_names - ...\nFAILED tests/test_devops_ingest.py::test_verify_reports_rate_limit_instead_of_valid\nFAILED tests/test_devops_ingest.py::test_verify_reports_other_github_errors[401-GITHUB_AUTH]\nFAILED tests/test_devops_ingest.py::test_verify_reports_other_github_errors[502-GITHUB_ERROR]\nFAILED tests/test_devops_ingest.py::test_verify_reports_other_github_errors[403-GITHUB_FORBIDDEN]\nFAILED tests/test_devops_ingest.py::test_verify_flags_already_indexed_repo - ...\nFAILED tests/test_devops_llm.py::test_quota_exhausted_is_not_retried_and_is_readable\nFAILED tests/test_devops_llm.py::test_outage_retries_are_bounded - AssertionE...\nFAILED tests/test_devops_llm.py::test_answer_is_labelled_with_the_model_that_produced_it\nFAILED tests/test_devops_llm.py::test_compare_stops_after_quota_error - Asser...\nFAILED tests/test_devops_llm.py::test_models_endpoint_lists_what_the_server_has\nFAILED tests/test_devops_llm.py::test_selected_model_is_actually_used - Asser...\nFAILED tests/test_devops_llm.py::test_unknown_model_is_rejected - assert 502 ...\nFAILED tests/test_devops_runtime.py::test_many_open_tabs_cause_one_github_call\nFAILED tests/test_devops_runtime.py::test_revalidation_uses_etag - assert (2 ...\nFAILED tests/test_devops_runtime.py::test_polling_pauses_when_quota_is_low - ...\nFAILED tests/test_devops_runtime.py::test_ready_fails_with_placeholder_api_key\nFAILED tests/test_devops_runtime.py::test_ready_fails_when_data_volume_is_not_writable\nFAILED tests/test_devops_runtime.py::test_liveness_and_readiness_are_separate\nFAILED tests/test_devops_runtime.py::test_vector_store_outage_is_a_clear_503\nFAILED tests/test_devops_runtime.py::test_version_endpoint_exposes_build_and_features\nFAILED tests/test_devops_runtime.py::test_index_cache_reloads_when_files_change\nFAILED tests/test_devops_runtime.py::test_syncing_the_same_push_twice_counts_it_once\nFAILED tests/test_devops_runtime.py::test_ci_requirements_cover_what_tests_import\nFAILED tests/test_devops_security.py::test_delete_cannot_escape_data_directory[%2E%2E]\nFAILED tests/test_devops_security.py::test_delete_unknown_repo_is_404_and_known_repo_is_removed\nFAILED tests/test_devops_security.py::test_other_repo_endpoints_reject_crafted_ids\nFAILED tests/test_devops_security.py::test_unsigned_webhook_is_rejected - ass...\nFAILED tests/test_devops_security.py::test_webhook_disabled_without_secret - ...\n43 failed, 41 passed in 13.50s"
+    }
+   ]
+  }
+ ]
+}

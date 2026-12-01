@@ -163,6 +163,12 @@ python -m evaluation.stats                          # merges human results into 
 - **Fairness:** all conditions use the same LLM, temperature 0 and the same `k`.
 - **Known limitation:** code chunks are linked to history at file level. Line-level linking via `git blame` is a good extension.
 
+## DevOps Phase 2 — user-facing DevOps issues
+
+17 issues a user or developer hits (pipeline failures, dependency drift, deploy and runtime failures) are
+reproduced by 120 automated tests and fixed. The **🧪 DevOps Health** tab shows every test case with its
+before → after result. Full write-up: **[DEVOPS_PHASE2.md](DEVOPS_PHASE2.md)**.
+
 ## AI DevOps integrations
 
 Full guide: **[DEVOPS_AI.md](DEVOPS_AI.md)**.

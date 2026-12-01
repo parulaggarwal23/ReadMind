@@ -9,6 +9,7 @@ from tqdm import tqdm
 
 from config import INDEX_DIR
 from ingestion.link_graph import commit_id, save_graph
+from ingestion.sanitizer import sanitize_documents
 from rag.embeddings import embed_documents
 
 HISTORY_TYPES = {"commit", "issue", "pr", "review"}
@@ -84,6 +85,7 @@ def build_documents(commits, issues, prs, code_chunks, doc_chunks, owner, repo):
 
 
 def build_index(slug, owner, repo, docs, graph, batch_size=64) -> dict:
+    docs, security_stats = sanitize_documents(docs)
     out = INDEX_DIR / slug
     out.mkdir(parents=True, exist_ok=True)
     with open(out / "docs.jsonl", "w", encoding="utf-8") as f:
@@ -108,6 +110,7 @@ def build_index(slug, owner, repo, docs, graph, batch_size=64) -> dict:
         counts[d["type"]] = counts.get(d["type"], 0) + 1
     stats = {"slug": slug, "github": f"{owner}/{repo}", "counts": counts, "total": len(docs),
              "graph_nodes": graph.number_of_nodes(), "graph_edges": graph.number_of_edges(),
+             "security": security_stats,
              "indexed_at": datetime.now(timezone.utc).isoformat()}
     (out / "stats.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
     return stats

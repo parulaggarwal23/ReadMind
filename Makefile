@@ -1,4 +1,4 @@
-.PHONY: install ingest api web test eval stats up eval-langchain eval-llamaindex ai-tests ai-review sourcegraph-up sourcegraph-code-host scip
+.PHONY: install ingest api web test eval stats up e2e devops-check devops-report deps-doctor eval-langchain eval-llamaindex ai-tests ai-review sourcegraph-up sourcegraph-code-host scip
 
 install:            ## install backend + frontend dependencies
 	cd backend && pip install -r requirements.txt
@@ -46,3 +46,16 @@ sourcegraph-code-host: ## print the Sourcegraph GitHub code-host config from rep
 
 scip:               ## build + upload SCIP indexes to local Sourcegraph (needs SRC_ACCESS_TOKEN)
 	bash sourcegraph/upload-scip.sh
+
+# ---------- DevOps phase 2: user-facing DevOps issues (see DEVOPS_PHASE2.md) ----------
+e2e:                ## Playwright user journeys in a real browser (starts backend + UI itself)
+	cd frontend && npx playwright test
+
+devops-check:       ## run the CI steps locally and refresh the DevOps Health tab data
+	cd backend && python -m devops.local_pipeline --frontend
+
+deps-doctor:        ## dependency drift / Python version / audit findings
+	cd backend && python -m devops.dependency_doctor
+
+devops-report:      ## print the combined test report (Markdown)
+	cd backend && python -m devops.test_report --summary

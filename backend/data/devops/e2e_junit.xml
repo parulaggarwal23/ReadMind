@@ -1,0 +1,188 @@
+<testsuites id="" name="" tests="19" failures="0" skipped="0" errors="0" time="33.730839">
+<testsuite name="journeys.spec.js" timestamp="2026-11-24T07:22:52.169Z" hostname="desktop" tests="18" failures="0" skipped="0" time="24.484" errors="0">
+<testcase name="Open ReadMind › backend offline: user sees a clear banner that retries, not a broken page" classname="journeys.spec.js" time="0.663">
+<properties>
+<property name="journey" value="Open ReadMind">
+</property>
+<property name="issue" value="DEV-08">
+</property>
+<property name="user" value="User opens ReadMind while the backend is restarting.">
+</property>
+</properties>
+</testcase>
+<testcase name="Open ReadMind › server deployed with an invalid API key: warned before asking" classname="journeys.spec.js" time="0.607">
+<properties>
+<property name="journey" value="Open ReadMind">
+</property>
+<property name="issue" value="DEV-08">
+</property>
+<property name="user" value="User opens ReadMind on a deployment whose GEMINI_API_KEY is wrong.">
+</property>
+</properties>
+</testcase>
+<testcase name="Open ReadMind › half-finished deploy: older backend is detected and explained" classname="journeys.spec.js" time="0.511">
+<properties>
+<property name="journey" value="Open ReadMind">
+</property>
+<property name="issue" value="DEV-11">
+</property>
+<property name="user" value="User loads the new UI while the backend still runs the previous release.">
+</property>
+</properties>
+</testcase>
+<testcase name="Open ReadMind › fresh deployment with no repositories: user can add the first one" classname="journeys.spec.js" time="0.49">
+<properties>
+<property name="journey" value="Open ReadMind">
+</property>
+<property name="issue" value="DEV-14">
+</property>
+<property name="user" value="New team deploys ReadMind with an empty data volume.">
+</property>
+</properties>
+</testcase>
+<testcase name="Open ReadMind › one broken answer does not blank the whole app" classname="journeys.spec.js" time="0.571">
+<properties>
+<property name="journey" value="Open ReadMind">
+</property>
+<property name="issue" value="DEV-13">
+</property>
+<property name="user" value="User gets a malformed answer (e.g. during a rolling deploy).">
+</property>
+</properties>
+</testcase>
+<testcase name="Ask a question › happy path: answer with verified citations" classname="journeys.spec.js" time="0.774">
+<properties>
+<property name="journey" value="Ask a question">
+</property>
+<property name="user" value="User asks why the code is the way it is.">
+</property>
+</properties>
+</testcase>
+<testcase name="Ask a question › LLM quota exhausted: one clear message, no raw provider error" classname="journeys.spec.js" time="0.787">
+<properties>
+<property name="journey" value="Ask a question">
+</property>
+<property name="issue" value="DEV-06">
+</property>
+<property name="user" value="User asks a question after the Gemini free-tier quota is used up.">
+</property>
+</properties>
+</testcase>
+<testcase name="Ask a question › proxy timeout (HTML 504 page) is shown as a readable error" classname="journeys.spec.js" time="0.813">
+<properties>
+<property name="journey" value="Ask a question">
+</property>
+<property name="issue" value="DEV-15">
+</property>
+<property name="user" value="nginx times out while the user waits for an answer.">
+</property>
+</properties>
+</testcase>
+<testcase name="Ask a question › vector store down: user is told the index is unavailable" classname="journeys.spec.js" time="0.753">
+<properties>
+<property name="journey" value="Ask a question">
+</property>
+<property name="issue" value="DEV-09">
+</property>
+<property name="user" value="User asks while the ChromaDB volume is unavailable.">
+</property>
+</properties>
+</testcase>
+<testcase name="Choose a model › the picked model really answers" classname="journeys.spec.js" time="0.89">
+<properties>
+<property name="journey" value="Choose a model">
+</property>
+<property name="issue" value="DEV-05">
+</property>
+<property name="user" value="User switches the model in the top bar and asks again.">
+</property>
+</properties>
+</testcase>
+<testcase name="Compare conditions › quota error stops the comparison instead of burning more quota" classname="journeys.spec.js" time="0.805">
+<properties>
+<property name="journey" value="Compare conditions">
+</property>
+<property name="issue" value="DEV-06">
+</property>
+<property name="user" value="User compares the three conditions with no quota left.">
+</property>
+</properties>
+</testcase>
+<testcase name="Add a repository › long ingestion shows live progress instead of a 504" classname="journeys.spec.js" time="4.989">
+<properties>
+<property name="journey" value="Add a repository">
+</property>
+<property name="issue" value="DEV-02">
+</property>
+<property name="user" value="User adds a large repository (ingestion takes ~20 min).">
+</property>
+</properties>
+</testcase>
+<testcase name="Add a repository › clicking again while ingesting follows the running job" classname="journeys.spec.js" time="2.171">
+<properties>
+<property name="journey" value="Add a repository">
+</property>
+<property name="issue" value="DEV-02">
+</property>
+<property name="user" value="User clicks &apos;Verify &amp; Add&apos; again because nothing seems to happen.">
+</property>
+</properties>
+</testcase>
+<testcase name="Add a repository › GitHub rate limit is reported, not &apos;valid&apos;" classname="journeys.spec.js" time="0.716">
+<properties>
+<property name="journey" value="Add a repository">
+</property>
+<property name="issue" value="DEV-03">
+</property>
+<property name="user" value="User verifies a repo while the server&apos;s GitHub quota is exhausted.">
+</property>
+</properties>
+</testcase>
+<testcase name="Add a repository › gateway error during verify is readable" classname="journeys.spec.js" time="2.095">
+<properties>
+<property name="journey" value="Add a repository">
+</property>
+<property name="issue" value="DEV-15">
+</property>
+<property name="user" value="The backend restarts while the user verifies a repo.">
+</property>
+</properties>
+</testcase>
+<testcase name="Live GitHub updates › update polling is gentle: at most once a minute, and not while the tab is hidden" classname="journeys.spec.js" time="0.759">
+<properties>
+<property name="journey" value="Live GitHub updates">
+</property>
+<property name="issue" value="DEV-07">
+</property>
+<property name="user" value="User leaves ReadMind open in a background tab.">
+</property>
+</properties>
+</testcase>
+<testcase name="DevOps Health tab › Fault Lab switch changes what the Ask tab shows" classname="journeys.spec.js" time="4.96">
+<properties>
+<property name="journey" value="DevOps Health">
+</property>
+<property name="user" value="Developer injects an LLM outage from the UI and watches the user experience.">
+</property>
+</properties>
+</testcase>
+<testcase name="DevOps Health tab › every catalogued issue is listed with its tests" classname="journeys.spec.js" time="1.13">
+<properties>
+<property name="journey" value="DevOps Health">
+</property>
+<property name="user" value="Developer reviews which user-facing issues are covered.">
+</property>
+</properties>
+</testcase>
+</testsuite>
+<testsuite name="journeys.spec.js" timestamp="2026-11-24T07:22:52.169Z" hostname="mobile" tests="1" failures="0" skipped="0" time="0.833" errors="0">
+<testcase name="Open ReadMind › layout works on a phone @mobile" classname="journeys.spec.js" time="0.833">
+<properties>
+<property name="journey" value="Open ReadMind">
+</property>
+<property name="user" value="User opens ReadMind on a phone.">
+</property>
+</properties>
+</testcase>
+</testsuite>
+</testsuites>

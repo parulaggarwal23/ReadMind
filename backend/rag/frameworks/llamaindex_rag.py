@@ -60,13 +60,13 @@ class ReadMindLlamaLLM(CustomLLM):
     """LlamaIndex LLM backed by rag.llm.generate with ReadMind's system prompt."""
 
     system_text: str = ""
-    provider: str = LLM_PROVIDER
-    model_name: str = LLM_MODEL
+    provider: str | None = None     # None = resolved per request by rag.llm (UI model picker)
+    model_name: str | None = None
 
     @property
     def metadata(self) -> LLMMetadata:
         # Large window so LlamaIndex never truncates or repacks the evidence (keeps runs comparable).
-        return LLMMetadata(context_window=1_000_000, num_output=2048, model_name=f"{self.provider}:{self.model_name}")
+        return LLMMetadata(context_window=1_000_000, num_output=2048, model_name=f"{self.provider or LLM_PROVIDER}:{self.model_name or LLM_MODEL}")
 
     @llm_completion_callback()
     def complete(self, prompt: str, formatted: bool = False, **kwargs: Any) -> CompletionResponse:

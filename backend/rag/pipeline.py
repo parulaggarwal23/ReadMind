@@ -5,7 +5,7 @@ import time
 from config import LLM_MODEL, LLM_PROVIDER, TOP_K_FINAL
 from rag.citations import verify_citations
 from rag.guardrails import run_guardrails
-from rag.llm import generate
+from rag.llm import generate, last_model_used, reset_last_model
 
 CONDITIONS = {
     "llm_only": {"label": "LLM only", "types": None},
@@ -76,7 +76,7 @@ def build_result(slug, question, condition, answer, evidence, timings, t0, t1, t
         "guardrails": guardrails,
         "latency_ms": {"retrieval": round((t1 - t0) * 1000, 1), "generation": round((t2 - t1) * 1000, 1),
                        "total": round((t2 - t0) * 1000, 1), **{k2: round(v, 1) for k2, v in timings.items()}},
-        "model": f"{LLM_PROVIDER}:{LLM_MODEL}",
+        "model": last_model_used(),  # the model that really answered (DEV-05/06)
     }
 
 
@@ -92,6 +92,7 @@ def answer_question(slug: str, question: str, condition: str = "full_history", k
         raise ValueError(f"Unknown condition '{condition}'")
     if engine not in ENGINES:
         raise ValueError(f"Unknown engine '{engine}'. Choose one of: {', '.join(ENGINES)}")
+    reset_last_model()
     if engine == "langchain":
         from rag.frameworks.langchain_rag import answer_with_langchain
         return answer_with_langchain(slug, question, condition, k)

@@ -14,11 +14,57 @@ import time
 from pathlib import Path
 from typing import Any, Dict
 
-import requests
+import os
+import threading
+from contextlib import contextmanager
 
-from config import GITHUB_TOKEN, INDEX_DIR, RAW_DIR
+from config import INDEX_DIR, RAW_DIR
+from devops import github_client
 from rag.embeddings import embed_query
-from rag.retriever import get_index
+
+
+def get_index(slug: str):
+    """Lazy import: keeps chromadb out of light environments (CI unit tests)."""
+    from rag.retriever import get_index as _get_index
+    return _get_index(slug)
+
+
+def _clear_index_cache() -> None:
+    try:
+        from rag.retriever import get_index as _get_index
+        _get_index.cache_clear()
+    except ImportError:
+        pass
+
+UPDATE_CHECK_TTL = int(os.getenv("UPDATE_CHECK_TTL", "60"))
+_SYNC_LOCKS: Dict[str, threading.Lock] = {}
+_SYNC_LOCKS_GUARD = threading.Lock()
+
+
+@contextmanager
+def repo_write_lock(slug: str):
+    """DEV-17: one writer per repository. The in-process lock covers concurrent requests in one pod;
+    the flock on a lock file covers several pods writing to the same shared volume."""
+    with _SYNC_LOCKS_GUARD:
+        lock = _SYNC_LOCKS.setdefault(slug, threading.Lock())
+    with lock:
+        lock_file = INDEX_DIR / slug / ".write.lock"
+        lock_file.parent.mkdir(parents=True, exist_ok=True)
+        with open(lock_file, "a+") as fh:
+            try:
+                import fcntl
+                fcntl.flock(fh, fcntl.LOCK_EX)
+            except (ImportError, OSError):  # Windows / filesystems without flock
+                pass
+            yield
+
+
+def atomic_write_text(path: Path, text: str) -> None:
+    """Write to a temp file then rename: a crash mid-write can no longer truncate docs.jsonl."""
+    tmp = path.with_name(path.name + ".tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
 
 # In-memory store for pending repo updates: slug -> { has_updates, commit }
 PENDING_UPDATES: Dict[str, Dict[str, Any]] = {}
@@ -62,53 +108,50 @@ def check_repo_updates(slug: str) -> Dict[str, Any]:
         else:
             return PENDING_UPDATES[slug]
 
-    # 2. Check remote GitHub API for fresh commits
+    # 2. Check remote GitHub API for fresh commits.
+    # DEV-07: every open browser tab polled this every 12 s and each poll was a real GitHub call
+    # (300 calls/hour/tab; the unauthenticated limit is 60/hour). Now: one cached call per repo per
+    # UPDATE_CHECK_TTL seconds for all users, ETag revalidation, and polling pauses when quota is low.
     try:
         idx = get_index(slug)
         repo_gh = idx.stats.get("github")
-        if not repo_gh and "__" in slug:
-            repo_gh = slug.replace("__", "/")
-
-        if repo_gh:
-            headers = {"Accept": "application/vnd.github.v3+json"}
-            if GITHUB_TOKEN:
-                headers["Authorization"] = f"token {GITHUB_TOKEN}"
-
-            url = f"https://api.github.com/repos/{repo_gh}/commits?per_page=1"
-            resp = requests.get(url, headers=headers, timeout=5)
-            if resp.status_code == 200:
-                data = resp.json()
-                if data and isinstance(data, list) and len(data) > 0:
-                    remote_sha = data[0].get("sha", "")[:10]
-                    
-                    # On initial load/refresh, establish this remote_sha as the baseline.
-                    # Do NOT show a notification on initial startup.
-                    if slug not in BASE_SEEN_REMOTE_SHA:
-                        BASE_SEEN_REMOTE_SHA[slug] = remote_sha
-                        DISMISSED_SHAS.add(remote_sha)
-                        return {"has_updates": False, "slug": slug}
-
-                    # If this SHA was already dismissed or is already the baseline, ignore
-                    if remote_sha in DISMISSED_SHAS or remote_sha == BASE_SEEN_REMOTE_SHA.get(slug):
-                        return {"has_updates": False, "slug": slug}
-
-                    # Only notify if a brand new commit was pushed after monitoring began!
-                    commit_info = {
-                        "sha": remote_sha,
-                        "message": data[0].get("commit", {}).get("message", "Update repository")[:100],
-                        "author": data[0].get("commit", {}).get("author", {}).get("name", "Developer"),
-                        "date": data[0].get("commit", {}).get("author", {}).get("date", datetime.datetime.now(datetime.timezone.utc).isoformat()),
-                        "url": data[0].get("html_url", "")
-                    }
-                    PENDING_UPDATES[slug] = {
-                        "has_updates": True,
-                        "slug": slug,
-                        "commit": commit_info,
-                        "source": "github_remote"
-                    }
-                    return PENDING_UPDATES[slug]
     except Exception:
-        pass
+        repo_gh = None
+    if not repo_gh and "__" in slug:
+        repo_gh = slug.replace("__", "/")
+    if repo_gh:
+        r = github_client.get(f"/repos/{repo_gh}/commits?per_page=1", ttl=UPDATE_CHECK_TTL, polling=True)
+        if not r.ok:
+            return {"has_updates": False, "slug": slug, "check_error": r.error_code,
+                    "message": r.message, "retry_after": r.retry_after_s}
+        data = r.data
+        if data and isinstance(data, list) and len(data) > 0:
+            remote_sha = data[0].get("sha", "")[:10]
+
+            # On initial load/refresh, establish this remote_sha as the baseline.
+            # Do NOT show a notification on initial startup.
+            if slug not in BASE_SEEN_REMOTE_SHA:
+                BASE_SEEN_REMOTE_SHA[slug] = remote_sha
+                DISMISSED_SHAS.add(remote_sha)
+                return {"has_updates": False, "slug": slug}
+
+            if remote_sha in DISMISSED_SHAS or remote_sha == BASE_SEEN_REMOTE_SHA.get(slug):
+                return {"has_updates": False, "slug": slug}
+
+            commit_info = {
+                "sha": remote_sha,
+                "message": data[0].get("commit", {}).get("message", "Update repository")[:100],
+                "author": data[0].get("commit", {}).get("author", {}).get("name", "Developer"),
+                "date": data[0].get("commit", {}).get("author", {}).get("date", datetime.datetime.now(datetime.timezone.utc).isoformat()),
+                "url": data[0].get("html_url", "")
+            }
+            PENDING_UPDATES[slug] = {
+                "has_updates": True,
+                "slug": slug,
+                "commit": commit_info,
+                "source": "github_remote"
+            }
+            return PENDING_UPDATES[slug]
 
     return {"has_updates": False, "slug": slug}
 
@@ -171,13 +214,9 @@ def sync_repo_updates(slug: str) -> Dict[str, Any]:
     files_changed = []
     diff_excerpt = ""
     try:
-        headers = {"Accept": "application/vnd.github.v3+json"}
-        if GITHUB_TOKEN:
-            headers["Authorization"] = f"token {GITHUB_TOKEN}"
-        c_url = f"https://api.github.com/repos/{repo_gh}/commits/{sha}"
-        c_resp = requests.get(c_url, headers=headers, timeout=5)
-        if c_resp.status_code == 200:
-            c_data = c_resp.json()
+        c_resp = github_client.get(f"/repos/{repo_gh}/commits/{sha}", timeout=5)
+        if c_resp.status == 200 and isinstance(c_resp.data, dict):
+            c_data = c_resp.data
             raw_files = c_data.get("files", [])
             files_changed = [f.get("filename") for f in raw_files if f.get("filename")][:10]
             patches = [f.get("patch", "") for f in raw_files if f.get("patch")]
@@ -202,11 +241,26 @@ def sync_repo_updates(slug: str) -> Dict[str, Any]:
         "text": doc_text
     }
 
-    # 1. Prepend to docs.jsonl (new commit added to top, ALL historical documents preserved)
+    with repo_write_lock(slug):
+        result = _apply_commit(slug, sha, msg, author, date_iso, files_changed, diff_excerpt, new_doc, doc_text)
+    return result
+
+
+def _apply_commit(slug, sha, msg, author, date_iso, files_changed, diff_excerpt, new_doc, doc_text):
+    doc_id = new_doc["id"]
     docs_file = INDEX_DIR / slug / "docs.jsonl"
+    # DEV-17: two tabs (or two users) clicking "Sync" for the same push used to add the commit twice,
+    # double-count stats and (because the read-modify-write was not atomic) could truncate docs.jsonl.
+    if docs_file.exists() and f'"id": "{doc_id}"' in docs_file.read_text(encoding="utf-8"):
+        PENDING_UPDATES.pop(slug, None)
+        DISMISSED_SHAS.add(sha)
+        BASE_SEEN_REMOTE_SHA[slug] = sha
+        return {"status": "up_to_date", "message": f"Commit {sha} is already in the Knowledge Base."}
+
+    # 1. Prepend to docs.jsonl (new commit added to top, ALL historical documents preserved)
     if docs_file.exists():
         existing_content = docs_file.read_text(encoding="utf-8")
-        docs_file.write_text(json.dumps(new_doc, ensure_ascii=False) + "\n" + existing_content, encoding="utf-8")
+        atomic_write_text(docs_file, json.dumps(new_doc, ensure_ascii=False) + "\n" + existing_content)
 
     # 2. Append to raw/commits.json (ALL historical commits preserved)
     raw_commits_file = RAW_DIR / slug / "commits.json"
@@ -222,7 +276,7 @@ def sync_repo_updates(slug: str) -> Dict[str, Any]:
                 "files": [{"path": f, "change": "MODIFIED"} for f in files_changed],
                 "diff": diff_excerpt.strip() or msg
             })
-            raw_commits_file.write_text(json.dumps(commits_list, ensure_ascii=False), encoding="utf-8")
+            atomic_write_text(raw_commits_file, json.dumps(commits_list, ensure_ascii=False))
         except Exception:
             pass
 
@@ -235,7 +289,7 @@ def sync_repo_updates(slug: str) -> Dict[str, Any]:
             stats["counts"]["commit"] = stats["counts"].get("commit", 0) + 1
             stats["total"] = stats.get("total", 0) + 1
             stats["indexed_at"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
-            stats_file.write_text(json.dumps(stats, indent=2), encoding="utf-8")
+            atomic_write_text(stats_file, json.dumps(stats, indent=2))
             updated_stats = stats
         except Exception:
             pass
@@ -254,7 +308,7 @@ def sync_repo_updates(slug: str) -> Dict[str, Any]:
         pass
 
     # Clear cached index so the next call loads both old and new commits seamlessly
-    get_index.cache_clear()
+    _clear_index_cache()
 
     # Clear pending status and advance baseline remote SHA
     PENDING_UPDATES.pop(slug, None)

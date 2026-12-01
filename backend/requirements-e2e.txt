@@ -1,0 +1,8 @@
+# Backend for the Playwright user-journey tests: the real API + a real (tiny) Chroma index,
+# with the mock LLM and offline "hash" embeddings — no torch, no API keys.
+# Specifiers must match requirements.txt (the dependency doctor checks requirements-ci.txt; keep this in step).
+-r requirements-ci.txt
+uvicorn[standard]==0.32.*
+chromadb>=0.5.5
+rank-bm25>=0.2.2
+tqdm>=4.66

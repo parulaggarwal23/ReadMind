@@ -1,0 +1,1207 @@
+{
+ "suite": "backend-baseline",
+ "runner": "pytest",
+ "generated_at": "2026-11-24T07:10:25Z",
+ "git_sha": "uploaded zip (before fixes)",
+ "python": "3.13.17",
+ "duration_s": 12.99,
+ "counts": {
+  "passed": 41,
+  "failed": 43,
+  "skipped": 0
+ },
+ "tests": [
+  {
+   "id": "tests/test_ai_pr_review.py::test_changed_files_and_history",
+   "name": "test_changed_files_and_history",
+   "file": "tests/test_ai_pr_review.py",
+   "outcome": "passed",
+   "duration_s": 0.008,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_ai_pr_review.py::test_offline_review_cites_real_history",
+   "name": "test_offline_review_cites_real_history",
+   "file": "tests/test_ai_pr_review.py",
+   "outcome": "passed",
+   "duration_s": 0.007,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_ai_pr_review.py::test_prompt_contains_history_and_diff",
+   "name": "test_prompt_contains_history_and_diff",
+   "file": "tests/test_ai_pr_review.py",
+   "outcome": "passed",
+   "duration_s": 0.002,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_ai_pr_review.py::test_render_comment_reports_citation_check",
+   "name": "test_render_comment_reports_citation_check",
+   "file": "tests/test_ai_pr_review.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_citations.py::test_extract_multiple_ids_in_one_bracket",
+   "name": "test_extract_multiple_ids_in_one_bracket",
+   "file": "tests/test_citations.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_citations.py::test_ignores_non_id_brackets",
+   "name": "test_ignores_non_id_brackets",
+   "file": "tests/test_citations.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_citations.py::test_short_commit_hash_is_valid",
+   "name": "test_short_commit_hash_is_valid",
+   "file": "tests/test_citations.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_citations.py::test_fabricated_citation_detected",
+   "name": "test_fabricated_citation_detected",
+   "file": "tests/test_citations.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_citations.py::test_uncited_claims_counted",
+   "name": "test_uncited_claims_counted",
+   "file": "tests/test_citations.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_citations.py::test_citation_after_full_stop_is_attached_to_previous_sentence",
+   "name": "test_citation_after_full_stop_is_attached_to_previous_sentence",
+   "file": "tests/test_citations.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_devops_infra.py::test_every_volume_claim_is_defined",
+   "name": "test_every_volume_claim_is_defined",
+   "file": "tests/test_devops_infra.py",
+   "outcome": "failed",
+   "duration_s": 0.03,
+   "issues": [
+    "DEV-09"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "infra",
+   "description": "`kubectl apply -k k8s/` must not leave pods Pending on a PVC that does not exist.",
+   "message": "AssertionError: readmind-api mounts PVC 'readmind-data-pvc' which is not defined\nassert 'readmind-data-pvc' in set()",
+   "details": "@pytest.mark.issue(\"DEV-09\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_every_volume_claim_is_defined():\n        \"\"\"`kubectl apply -k k8s/` must not leave pods Pending on a PVC that does not exist.\"\"\"\n        defined = {d[\"metadata\"][\"name\"] for d in _kind(\"PersistentVolumeClaim\")}\n        for dep in _kind(\"Deployment\"):\n            for v in dep[\"spec\"][\"template\"][\"spec\"].get(\"volumes\", []):\n                claim = (v.get(\"persistentVolumeClaim\") or {}).get(\"claimName\")\n                if claim:\n>                   assert claim in defined, f\"{dep['metadata']['name']} mounts PVC '{claim}' which is not defined\"\nE                   AssertionError: readmind-api mounts PVC 'readmind-data-pvc' which is not defined\nE                   assert 'readmind-data-pvc' in set()\n\ntests/test_devops_infra.py:41: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_infra.py::test_shared_data_volume_supports_multiple_replicas",
+   "name": "test_shared_data_volume_supports_multiple_replicas",
+   "file": "tests/test_devops_infra.py",
+   "outcome": "failed",
+   "duration_s": 0.046,
+   "issues": [
+    "DEV-09"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "infra",
+   "description": "With 2\u20136 replicas (HPA) every pod mounts the data volume, so it must be ReadWriteMany.",
+   "message": "StopIteration",
+   "details": "@pytest.mark.issue(\"DEV-09\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_shared_data_volume_supports_multiple_replicas():\n        \"\"\"With 2\u20136 replicas (HPA) every pod mounts the data volume, so it must be ReadWriteMany.\"\"\"\n        dep, _ = _backend()\n        hpa = next((h for h in _kind(\"HorizontalPodAutoscaler\")\n                    if h[\"spec\"][\"scaleTargetRef\"][\"name\"] == dep[\"metadata\"][\"name\"]), None)\n        max_replicas = (hpa or {}).get(\"spec\", {}).get(\"maxReplicas\", dep[\"spec\"].get(\"replicas\", 1))\n        claim = next(v[\"persistentVolumeClaim\"][\"claimName\"] for v in dep[\"spec\"][\"template\"][\"spec\"][\"volumes\"]\n                     if v.get(\"persistentVolumeClaim\"))\n>       pvc = next(p for p in _kind(\"PersistentVolumeClaim\") if p[\"metadata\"][\"name\"] == claim)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       StopIteration\n\ntests/test_devops_infra.py:54: StopIteration"
+  },
+  {
+   "id": "tests/test_devops_infra.py::test_probes_check_the_right_things",
+   "name": "test_probes_check_the_right_things",
+   "file": "tests/test_devops_infra.py",
+   "outcome": "failed",
+   "duration_s": 0.014,
+   "issues": [
+    "DEV-08"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "infra",
+   "description": "Liveness = process alive; readiness = dependencies usable. Same endpoint for both hides outages.",
+   "message": "AssertionError: liveness and readiness both use /api/health\nassert '/api/health' != '/api/health'",
+   "details": "@pytest.mark.issue(\"DEV-08\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_probes_check_the_right_things():\n        \"\"\"Liveness = process alive; readiness = dependencies usable. Same endpoint for both hides outages.\"\"\"\n        _, c = _backend()\n        live = c[\"livenessProbe\"][\"httpGet\"][\"path\"]\n        ready = c[\"readinessProbe\"][\"httpGet\"][\"path\"]\n>       assert live != ready, f\"liveness and readiness both use {live}\"\nE       AssertionError: liveness and readiness both use /api/health\nE       assert '/api/health' != '/api/health'\n\ntests/test_devops_infra.py:66: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_infra.py::test_compose_frontend_waits_for_healthy_backend",
+   "name": "test_compose_frontend_waits_for_healthy_backend",
+   "file": "tests/test_devops_infra.py",
+   "outcome": "failed",
+   "duration_s": 0.001,
+   "issues": [
+    "DEV-08"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "infra",
+   "description": "docker compose must not start nginx (and serve 502s) before the backend is healthy.",
+   "message": "AssertionError: ['backend']\nassert (False)\n +  where False = isinstance(['backend'], dict)",
+   "details": "@pytest.mark.issue(\"DEV-08\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_compose_frontend_waits_for_healthy_backend():\n        \"\"\"docker compose must not start nginx (and serve 502s) before the backend is healthy.\"\"\"\n        compose = yaml.safe_load((ROOT / \"docker-compose.yml\").read_text())\n        dep = compose[\"services\"][\"frontend\"].get(\"depends_on\", {})\n>       assert isinstance(dep, dict) and dep.get(\"backend\", {}).get(\"condition\") == \"service_healthy\", dep\nE       AssertionError: ['backend']\nE       assert (False)\nE        +  where False = isinstance(['backend'], dict)\n\ntests/test_devops_infra.py:76: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_infra.py::test_slow_starting_pods_are_not_killed",
+   "name": "test_slow_starting_pods_are_not_killed",
+   "file": "tests/test_devops_infra.py",
+   "outcome": "failed",
+   "duration_s": 0.014,
+   "issues": [
+    "DEV-10"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "infra",
+   "description": "A startupProbe gives model loading time before liveness can restart the pod.",
+   "message": "AssertionError: no startupProbe: liveness kills pods that are still loading models\nassert None",
+   "details": "@pytest.mark.issue(\"DEV-10\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_slow_starting_pods_are_not_killed():\n        \"\"\"A startupProbe gives model loading time before liveness can restart the pod.\"\"\"\n        _, c = _backend()\n        sp = c.get(\"startupProbe\")\n>       assert sp, \"no startupProbe: liveness kills pods that are still loading models\"\nE       AssertionError: no startupProbe: liveness kills pods that are still loading models\nE       assert None\n\ntests/test_devops_infra.py:85: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_infra.py::test_models_are_baked_into_the_image",
+   "name": "test_models_are_baked_into_the_image",
+   "file": "tests/test_devops_infra.py",
+   "outcome": "failed",
+   "duration_s": 0.0,
+   "issues": [
+    "DEV-10"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "infra",
+   "description": "New pods must not download ~1 GB of models into an emptyDir on their first request.",
+   "message": "assert ('HF_HOME' in 'FROM python:3.11-slim\\n\\nRUN apt-get update && apt-get install -y --no-install-recommends git \\\\\\n    && rm -rf /var/...HONPATH=/app PYTHONUNBUFFERED=1\\nEXPOSE 8000\\nCMD [\"uvicorn\", \"api.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\\n')",
+   "details": "@pytest.mark.issue(\"DEV-10\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_models_are_baked_into_the_image():\n        \"\"\"New pods must not download ~1 GB of models into an emptyDir on their first request.\"\"\"\n        dockerfile = (ROOT / \"backend\" / \"Dockerfile\").read_text()\n>       assert \"HF_HOME\" in dockerfile and \"PRELOAD_MODELS\" in dockerfile\nE       assert ('HF_HOME' in 'FROM python:3.11-slim\\n\\nRUN apt-get update && apt-get install -y --no-install-recommends git \\\\\\n    && rm -rf /var/...HONPATH=/app PYTHONUNBUFFERED=1\\nEXPOSE 8000\\nCMD [\"uvicorn\", \"api.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\\n')\n\ntests/test_devops_infra.py:94: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_infra.py::test_images_are_not_stale_after_deploy",
+   "name": "test_images_are_not_stale_after_deploy",
+   "file": "tests/test_devops_infra.py",
+   "outcome": "failed",
+   "duration_s": 0.014,
+   "issues": [
+    "DEV-11"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "infra",
+   "description": "`:latest` + IfNotPresent means nodes keep running the old image after a release.",
+   "message": "AssertionError: api: readmind-api:latest with IfNotPresent\nassert 'IfNotPresent' == 'Always'\n  \n  - Always\n  + IfNotPresent",
+   "details": "@pytest.mark.issue(\"DEV-11\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_images_are_not_stale_after_deploy():\n        \"\"\"`:latest` + IfNotPresent means nodes keep running the old image after a release.\"\"\"\n        for dep in _kind(\"Deployment\"):\n            for c in dep[\"spec\"][\"template\"][\"spec\"][\"containers\"]:\n                if c[\"image\"].endswith(\":latest\") or \":\" not in c[\"image\"]:\n>                   assert c.get(\"imagePullPolicy\") == \"Always\", f\"{c['name']}: {c['image']} with IfNotPresent\"\nE                   AssertionError: api: readmind-api:latest with IfNotPresent\nE                   assert 'IfNotPresent' == 'Always'\nE                     \nE                     - Always\nE                     + IfNotPresent\n\ntests/test_devops_infra.py:108: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_infra.py::test_index_html_is_never_cached",
+   "name": "test_index_html_is_never_cached",
+   "file": "tests/test_devops_infra.py",
+   "outcome": "failed",
+   "duration_s": 0.0,
+   "issues": [
+    "DEV-11"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "infra",
+   "description": "Browsers must fetch a fresh index.html after a deploy; hashed assets can be cached forever.",
+   "message": "AssertionError: assert ('no-cache' in 'server {\\n  listen 80;\\n  root /usr/share/nginx/html;\\n  index index.html;\\n\\n  location /api/ {\\n    proxy_pass http...roxy_read_timeout 300s;   # compare runs 3 LLM calls\\n  }\\n\\n  location / {\\n    try_files $uri /index.html;\\n  }\\n}\\n')",
+   "details": "@pytest.mark.issue(\"DEV-11\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_index_html_is_never_cached():\n        \"\"\"Browsers must fetch a fresh index.html after a deploy; hashed assets can be cached forever.\"\"\"\n        conf = (ROOT / \"frontend\" / \"nginx.conf\").read_text()\n>       assert \"no-cache\" in conf and \"immutable\" in conf\nE       AssertionError: assert ('no-cache' in 'server {\\n  listen 80;\\n  root /usr/share/nginx/html;\\n  index index.html;\\n\\n  location /api/ {\\n    proxy_pass http...roxy_read_timeout 300s;   # compare runs 3 LLM calls\\n  }\\n\\n  location / {\\n    try_files $uri /index.html;\\n  }\\n}\\n')\n\ntests/test_devops_infra.py:116: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_infra.py::test_builds_carry_their_git_sha",
+   "name": "test_builds_carry_their_git_sha",
+   "file": "tests/test_devops_infra.py",
+   "outcome": "failed",
+   "duration_s": 0.0,
+   "issues": [
+    "DEV-11"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "infra",
+   "description": "Both images record the commit they were built from (shown in /api/version and the UI).",
+   "message": "AssertionError: backend/Dockerfile\nassert 'GIT_SHA' in 'FROM python:3.11-slim\\n\\nRUN apt-get update && apt-get install -y --no-install-recommends git \\\\\\n    && rm -rf /var/...HONPATH=/app PYTHONUNBUFFERED=1\\nEXPOSE 8000\\nCMD [\"uvicorn\", \"api.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\\n'\n +  where 'FROM python:3.11-slim\\n\\nRUN apt-get update && apt-get install -y --no-install-recommends git \\\\\\n    && rm -rf /var/...HONPATH=/app PYTHONUNBUFFERED=1\\nEXPOSE 8000\\nCMD [\"uvicorn\", \"api.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\\n' = read_text()\n +    where read_text = (PosixPath('/ho",
+   "details": "@pytest.mark.issue(\"DEV-11\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_builds_carry_their_git_sha():\n        \"\"\"Both images record the commit they were built from (shown in /api/version and the UI).\"\"\"\n        for f in (\"backend/Dockerfile\", \"frontend/Dockerfile\"):\n>           assert \"GIT_SHA\" in (ROOT / f).read_text(), f\nE           AssertionError: backend/Dockerfile\nE           assert 'GIT_SHA' in 'FROM python:3.11-slim\\n\\nRUN apt-get update && apt-get install -y --no-install-recommends git \\\\\\n    && rm -rf /var/...HONPATH=/app PYTHONUNBUFFERED=1\\nEXPOSE 8000\\nCMD [\"uvicorn\", \"api.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\\n'\nE            +  where 'FROM python:3.11-slim\\n\\nRUN apt-get update && apt-get install -y --no-install-recommends git \\\\\\n    && rm -rf /var/...HONPATH=/app PYTHONUNBUFFERED=1\\nEXPOSE 8000\\nCMD [\"uvicorn\", \"api.main:app\", \"--host\", \"0.0.0.0\", \"--port\", \"8000\"]\\n' = read_text()\nE            +    where read_text = (PosixPath('/home/claude/base') / 'backend/Dockerfile').read_text\n\ntests/test_devops_infra.py:124: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_infra.py::test_production_cors_is_not_wildcard",
+   "name": "test_production_cors_is_not_wildcard",
+   "file": "tests/test_devops_infra.py",
+   "outcome": "failed",
+   "duration_s": 0.014,
+   "issues": [
+    "DEV-16"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "infra",
+   "description": "Production must list the real origin instead of allowing every website.",
+   "message": "AssertionError: *\nassert ('*' != '*')\n +  where '*' = <built-in method strip of str object at 0x1339aa8>()\n +    where <built-in method strip of str object at 0x1339aa8> = '*'.strip",
+   "details": "@pytest.mark.issue(\"DEV-16\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_production_cors_is_not_wildcard():\n        \"\"\"Production must list the real origin instead of allowing every website.\"\"\"\n        cm = next(d for d in _kind(\"ConfigMap\") if d[\"metadata\"][\"name\"] == \"readmind-config\")\n        origins = cm[\"data\"].get(\"CORS_ORIGINS\", \"*\")\n>       assert origins.strip() != \"*\" and \"*\" not in origins.split(\",\"), origins\nE       AssertionError: *\nE       assert ('*' != '*')\nE        +  where '*' = <built-in method strip of str object at 0x1339aa8>()\nE        +    where <built-in method strip of str object at 0x1339aa8> = '*'.strip\n\ntests/test_devops_infra.py:133: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_infra.py::test_debug_switches_are_off_in_production",
+   "name": "test_debug_switches_are_off_in_production",
+   "file": "tests/test_devops_infra.py",
+   "outcome": "failed",
+   "duration_s": 0.014,
+   "issues": [
+    "DEV-08"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "infra",
+   "description": "Fault injection and running checks from the UI are dev tools; production disables them.",
+   "message": "AssertionError: assert None == 'false'\n +  where None = <built-in method get of dict object at 0x7f7b2bac4740>('DEVOPS_FAULTS_ENABLED')\n +    where <built-in method get of dict object at 0x7f7b2bac4740> = {'DATA_DIR': '/app/data', 'LLM_PROVIDER': 'gemini', 'LLM_MODEL': 'gemini-3.5-flash', 'EMBED_MODEL': 'BAAI/bge-small-en-v1.5', ...}.get",
+   "details": "@pytest.mark.issue(\"DEV-08\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_debug_switches_are_off_in_production():\n        \"\"\"Fault injection and running checks from the UI are dev tools; production disables them.\"\"\"\n        cm = next(d for d in _kind(\"ConfigMap\") if d[\"metadata\"][\"name\"] == \"readmind-config\")\n>       assert cm[\"data\"].get(\"DEVOPS_FAULTS_ENABLED\") == \"false\"\nE       AssertionError: assert None == 'false'\nE        +  where None = <built-in method get of dict object at 0x7f7b2bac4740>('DEVOPS_FAULTS_ENABLED')\nE        +    where <built-in method get of dict object at 0x7f7b2bac4740> = {'DATA_DIR': '/app/data', 'LLM_PROVIDER': 'gemini', 'LLM_MODEL': 'gemini-3.5-flash', 'EMBED_MODEL': 'BAAI/bge-small-en-v1.5', ...}.get\n\ntests/test_devops_infra.py:141: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_ingest.py::test_ingest_returns_immediately_with_a_job",
+   "name": "test_ingest_returns_immediately_with_a_job",
+   "file": "tests/test_devops_ingest.py",
+   "outcome": "failed",
+   "duration_s": 3.011,
+   "issues": [
+    "DEV-02"
+   ],
+   "journey": "Add a repository",
+   "kind": "api",
+   "description": "Adding a repo must answer within the proxy timeout and give the UI a job to follow.",
+   "message": "AssertionError: request blocked for 3.0 s (nginx gives up at 300 s, ingestion takes ~23 min)\nassert 3.010694980621338 < 1.5",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b24fb5e80>\nslow_ingestion = None\n\n    @pytest.mark.issue(\"DEV-02\")\n    @pytest.mark.journey(\"Add a repository\")\n    def test_ingest_returns_immediately_with_a_job(client, slow_ingestion):\n        \"\"\"Adding a repo must answer within the proxy timeout and give the UI a job to follow.\"\"\"\n        t = time.time()\n        r = client.post(\"/api/ingest\", json={\"repo\": \"me/fast-app\"})\n        elapsed = time.time() - t\n>       assert elapsed < 1.5, f\"request blocked for {elapsed:.1f} s (nginx gives up at 300 s, ingestion takes ~23 min)\"\nE       AssertionError: request blocked for 3.0 s (nginx gives up at 300 s, ingestion takes ~23 min)\nE       assert 3.010694980621338 < 1.5\n\ntests/test_devops_ingest.py:47: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_ingest.py::test_second_click_does_not_start_duplicate_ingestion",
+   "name": "test_second_click_does_not_start_duplicate_ingestion",
+   "file": "tests/test_devops_ingest.py",
+   "outcome": "failed",
+   "duration_s": 3.008,
+   "issues": [
+    "DEV-02"
+   ],
+   "journey": "Add a repository",
+   "kind": "api",
+   "description": "Clicking 'Verify & Add' again while a repo is ingesting returns the running job (409).",
+   "message": "AssertionError: {\"status\":\"success\",\"slug\":\"me__dup-app\"}\nassert 200 == 202\n +  where 200 = <Response [200 OK]>.status_code",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b24fcec10>\nslow_ingestion = None\n\n    @pytest.mark.issue(\"DEV-02\")\n    @pytest.mark.journey(\"Add a repository\")\n    def test_second_click_does_not_start_duplicate_ingestion(client, slow_ingestion):\n        \"\"\"Clicking 'Verify & Add' again while a repo is ingesting returns the running job (409).\"\"\"\n        first = client.post(\"/api/ingest\", json={\"repo\": \"me/dup-app\"})\n>       assert first.status_code == 202, first.text\nE       AssertionError: {\"status\":\"success\",\"slug\":\"me__dup-app\"}\nE       assert 200 == 202\nE        +  where 200 = <Response [200 OK]>.status_code\n\ntests/test_devops_ingest.py:60: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_ingest.py::test_job_reports_stage_and_progress",
+   "name": "test_job_reports_stage_and_progress",
+   "file": "tests/test_devops_ingest.py",
+   "outcome": "failed",
+   "duration_s": 3.007,
+   "issues": [
+    "DEV-02"
+   ],
+   "journey": "Add a repository",
+   "kind": "api",
+   "description": "While ingesting, the user sees which stage is running and a percentage, plus the log tail.",
+   "message": "KeyError: 'job'",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b24fcfc50>\nslow_ingestion = None\n\n    @pytest.mark.issue(\"DEV-02\")\n    @pytest.mark.journey(\"Add a repository\")\n    def test_job_reports_stage_and_progress(client, slow_ingestion):\n        \"\"\"While ingesting, the user sees which stage is running and a percentage, plus the log tail.\"\"\"\n>       job_id = client.post(\"/api/ingest\", json={\"repo\": \"me/progress-app\"}).json()[\"job\"][\"id\"]\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       KeyError: 'job'\n\ntests/test_devops_ingest.py:71: KeyError"
+  },
+  {
+   "id": "tests/test_devops_ingest.py::test_ingest_rejects_invalid_repo_names",
+   "name": "test_ingest_rejects_invalid_repo_names",
+   "file": "tests/test_devops_ingest.py",
+   "outcome": "failed",
+   "duration_s": 0.698,
+   "issues": [
+    "DEV-02"
+   ],
+   "journey": "Add a repository",
+   "kind": "api",
+   "description": "Garbage input is refused before any work starts.",
+   "message": "AssertionError: ../../etc\nassert 500 == 400\n +  where 500 = <Response [500 Internal Server Error]>.status_code\n +    where <Response [500 Internal Server Error]> = post('/api/ingest', json={'repo': '../../etc'})\n +      where post = <starlette.testclient.TestClient object at 0x7f7b24fae2c0>.post",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b24fae2c0>\n\n    @pytest.mark.issue(\"DEV-02\")\n    @pytest.mark.journey(\"Add a repository\")\n    def test_ingest_rejects_invalid_repo_names(client):\n        \"\"\"Garbage input is refused before any work starts.\"\"\"\n        for bad in [\"\", \"../../etc\", \"a/b/c/../../d\", \"no-slash\", \"x/\" + \"y\" * 300]:\n>           assert client.post(\"/api/ingest\", json={\"repo\": bad}).status_code == 400, bad\nE           AssertionError: ../../etc\nE           assert 500 == 400\nE            +  where 500 = <Response [500 Internal Server Error]>.status_code\nE            +    where <Response [500 Internal Server Error]> = post('/api/ingest', json={'repo': '../../etc'})\nE            +      where post = <starlette.testclient.TestClient object at 0x7f7b24fae2c0>.post\n\ntests/test_devops_ingest.py:90: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_ingest.py::test_verify_reports_rate_limit_instead_of_valid",
+   "name": "test_verify_reports_rate_limit_instead_of_valid",
+   "file": "tests/test_devops_ingest.py",
+   "outcome": "failed",
+   "duration_s": 0.005,
+   "issues": [
+    "DEV-03"
+   ],
+   "journey": "Add a repository",
+   "kind": "api",
+   "description": "When GitHub rate-limits us, verification must say so instead of claiming the repo is valid.",
+   "message": "AssertionError: {'valid': True, 'repo': 'facebook/react', 'slug': 'facebook__react'}\nassert True is False",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b2ba749d0>\nfake_github = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb7230>\n\n    @pytest.mark.issue(\"DEV-03\")\n    @pytest.mark.journey(\"Add a repository\")\n    def test_verify_reports_rate_limit_instead_of_valid(client, fake_github):\n        \"\"\"When GitHub rate-limits us, verification must say so instead of claiming the repo is valid.\"\"\"\n        fake_github.handler = lambda url, h: FakeResponse(**RATE_LIMITED)\n        body = client.get(\"/api/repos/verify-github\", params={\"repo\": \"facebook/react\"}).json()\n>       assert body[\"valid\"] is False, body\nE       AssertionError: {'valid': True, 'repo': 'facebook/react', 'slug': 'facebook__react'}\nE       assert True is False\n\ntests/test_devops_ingest.py:104: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_ingest.py::test_verify_reports_other_github_errors[401-GITHUB_AUTH]",
+   "name": "test_verify_reports_other_github_errors[401-GITHUB_AUTH]",
+   "file": "tests/test_devops_ingest.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-03"
+   ],
+   "journey": "Add a repository",
+   "kind": "api",
+   "description": "Bad token, GitHub 5xx and access denied are reported with a reason, never as valid.",
+   "message": "AssertionError: {'valid': True, 'repo': 'facebook/react', 'slug': 'facebook__react'}\nassert (True is False)",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b24636690>\nfake_github = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb67b0>\nstatus = 401, code = 'GITHUB_AUTH'\n\n    @pytest.mark.issue(\"DEV-03\")\n    @pytest.mark.journey(\"Add a repository\")\n    @pytest.mark.parametrize(\"status,code\", [(401, \"GITHUB_AUTH\"), (502, \"GITHUB_ERROR\"), (403, \"GITHUB_FORBIDDEN\")])\n    def test_verify_reports_other_github_errors(client, fake_github, status, code):\n        \"\"\"Bad token, GitHub 5xx and access denied are reported with a reason, never as valid.\"\"\"\n        fake_github.handler = lambda url, h: FakeResponse(status, {\"message\": \"nope\"})\n        body = client.get(\"/api/repos/verify-github\", params={\"repo\": \"facebook/react\"}).json()\n>       assert body[\"valid\"] is False and body.get(\"code\") == code, body\nE       AssertionError: {'valid': True, 'repo': 'facebook/react', 'slug': 'facebook__react'}\nE       assert (True is False)\n\ntests/test_devops_ingest.py:116: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_ingest.py::test_verify_reports_other_github_errors[502-GITHUB_ERROR]",
+   "name": "test_verify_reports_other_github_errors[502-GITHUB_ERROR]",
+   "file": "tests/test_devops_ingest.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-03"
+   ],
+   "journey": "Add a repository",
+   "kind": "api",
+   "description": "Bad token, GitHub 5xx and access denied are reported with a reason, never as valid.",
+   "message": "AssertionError: {'valid': True, 'repo': 'facebook/react', 'slug': 'facebook__react'}\nassert (True is False)",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b24ff7bd0>\nfake_github = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb7230>\nstatus = 502, code = 'GITHUB_ERROR'\n\n    @pytest.mark.issue(\"DEV-03\")\n    @pytest.mark.journey(\"Add a repository\")\n    @pytest.mark.parametrize(\"status,code\", [(401, \"GITHUB_AUTH\"), (502, \"GITHUB_ERROR\"), (403, \"GITHUB_FORBIDDEN\")])\n    def test_verify_reports_other_github_errors(client, fake_github, status, code):\n        \"\"\"Bad token, GitHub 5xx and access denied are reported with a reason, never as valid.\"\"\"\n        fake_github.handler = lambda url, h: FakeResponse(status, {\"message\": \"nope\"})\n        body = client.get(\"/api/repos/verify-github\", params={\"repo\": \"facebook/react\"}).json()\n>       assert body[\"valid\"] is False and body.get(\"code\") == code, body\nE       AssertionError: {'valid': True, 'repo': 'facebook/react', 'slug': 'facebook__react'}\nE       assert (True is False)\n\ntests/test_devops_ingest.py:116: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_ingest.py::test_verify_reports_other_github_errors[403-GITHUB_FORBIDDEN]",
+   "name": "test_verify_reports_other_github_errors[403-GITHUB_FORBIDDEN]",
+   "file": "tests/test_devops_ingest.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-03"
+   ],
+   "journey": "Add a repository",
+   "kind": "api",
+   "description": "Bad token, GitHub 5xx and access denied are reported with a reason, never as valid.",
+   "message": "AssertionError: {'valid': True, 'repo': 'facebook/react', 'slug': 'facebook__react'}\nassert (True is False)",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b24ff7ce0>\nfake_github = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb6900>\nstatus = 403, code = 'GITHUB_FORBIDDEN'\n\n    @pytest.mark.issue(\"DEV-03\")\n    @pytest.mark.journey(\"Add a repository\")\n    @pytest.mark.parametrize(\"status,code\", [(401, \"GITHUB_AUTH\"), (502, \"GITHUB_ERROR\"), (403, \"GITHUB_FORBIDDEN\")])\n    def test_verify_reports_other_github_errors(client, fake_github, status, code):\n        \"\"\"Bad token, GitHub 5xx and access denied are reported with a reason, never as valid.\"\"\"\n        fake_github.handler = lambda url, h: FakeResponse(status, {\"message\": \"nope\"})\n        body = client.get(\"/api/repos/verify-github\", params={\"repo\": \"facebook/react\"}).json()\n>       assert body[\"valid\"] is False and body.get(\"code\") == code, body\nE       AssertionError: {'valid': True, 'repo': 'facebook/react', 'slug': 'facebook__react'}\nE       assert (True is False)\n\ntests/test_devops_ingest.py:116: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_ingest.py::test_verify_flags_already_indexed_repo",
+   "name": "test_verify_flags_already_indexed_repo",
+   "file": "tests/test_devops_ingest.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-03"
+   ],
+   "journey": "Add a repository",
+   "kind": "api",
+   "description": "Re-adding a repo that is already in the knowledge base is flagged, not silently re-ingested.",
+   "message": "AssertionError: assert (True is True and None is True)\n +  where None = <built-in method get of dict object at 0x7f7b2465d140>('already_indexed')\n +    where <built-in method get of dict object at 0x7f7b2465d140> = {'valid': True, 'repo': 'me/app', 'slug': 'me__app', 'description': '', ...}.get",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b24f47450>\nfake_github = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb7230>\nmake_repo = <function make_repo.<locals>._make at 0x7f7b24fff2e0>\n\n    @pytest.mark.issue(\"DEV-03\")\n    @pytest.mark.journey(\"Add a repository\")\n    def test_verify_flags_already_indexed_repo(client, fake_github, make_repo):\n        \"\"\"Re-adding a repo that is already in the knowledge base is flagged, not silently re-ingested.\"\"\"\n        make_repo(\"me__app\")\n        fake_github.handler = lambda url, h: FakeResponse(200, {\"full_name\": \"me/app\", \"stargazers_count\": 3})\n        body = client.get(\"/api/repos/verify-github\", params={\"repo\": \"https://github.com/me/app.git\"}).json()\n>       assert body[\"valid\"] is True and body.get(\"already_indexed\") is True\nE       AssertionError: assert (True is True and None is True)\nE        +  where None = <built-in method get of dict object at 0x7f7b2465d140>('already_indexed')\nE        +    where <built-in method get of dict object at 0x7f7b2465d140> = {'valid': True, 'repo': 'me/app', 'slug': 'me__app', 'description': '', ...}.get\n\ntests/test_devops_ingest.py:126: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_llm.py::test_quota_exhausted_is_not_retried_and_is_readable",
+   "name": "test_quota_exhausted_is_not_retried_and_is_readable",
+   "file": "tests/test_devops_llm.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-06"
+   ],
+   "journey": "Ask a question",
+   "kind": "api",
+   "description": "When the free-tier quota is used up the user gets one clear message \u2014 no retry storm.",
+   "message": "AssertionError: 12 provider calls for one question (retry storm)\nassert 12 == 1\n +  where 12 = len(['gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', ...])\n +    where ['gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', ...] = <tests.test_devops_llm.FakeGemini object at 0x7f7b24fb70e0>.calls",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b24f46b50>\ngemini = <function gemini.<locals>.use at 0x7f7b246419e0>\n\n    @pytest.mark.issue(\"DEV-06\")\n    @pytest.mark.journey(\"Ask a question\")\n    def test_quota_exhausted_is_not_retried_and_is_readable(client, gemini):\n        \"\"\"When the free-tier quota is used up the user gets one clear message \u2014 no retry storm.\"\"\"\n        fake = gemini([QUOTA])\n        r = client.post(\"/api/ask\", json=ASK)\n>       assert len(fake.calls) == 1, f\"{len(fake.calls)} provider calls for one question (retry storm)\"\nE       AssertionError: 12 provider calls for one question (retry storm)\nE       assert 12 == 1\nE        +  where 12 = len(['gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', ...])\nE        +    where ['gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', ...] = <tests.test_devops_llm.FakeGemini object at 0x7f7b24fb70e0>.calls\n\ntests/test_devops_llm.py:78: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_llm.py::test_outage_retries_are_bounded",
+   "name": "test_outage_retries_are_bounded",
+   "file": "tests/test_devops_llm.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-06"
+   ],
+   "journey": "Ask a question",
+   "kind": "api",
+   "description": "A provider outage is retried a few times with backoff, then reported as 'temporarily unavailable'.",
+   "message": "AssertionError: 36 provider calls\nassert 36 <= 3\n +  where 36 = len(['gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', ...])\n +    where ['gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', ...] = <tests.test_devops_llm.FakeGemini object at 0x7f7b2bb83890>.calls",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b2460b200>\ngemini = <function gemini.<locals>.use at 0x7f7b246414e0>\n\n    @pytest.mark.issue(\"DEV-06\")\n    @pytest.mark.journey(\"Ask a question\")\n    def test_outage_retries_are_bounded(client, gemini):\n        \"\"\"A provider outage is retried a few times with backoff, then reported as 'temporarily unavailable'.\"\"\"\n        fake = gemini([OUTAGE])\n        r = client.post(\"/api/ask\", json=ASK)\n>       assert len(fake.calls) <= 3, f\"{len(fake.calls)} provider calls\"\nE       AssertionError: 36 provider calls\nE       assert 36 <= 3\nE        +  where 36 = len(['gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', ...])\nE        +    where ['gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', 'gemini-3.5-flash-lite', ...] = <tests.test_devops_llm.FakeGemini object at 0x7f7b2bb83890>.calls\n\ntests/test_devops_llm.py:92: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_llm.py::test_transient_outage_recovers",
+   "name": "test_transient_outage_recovers",
+   "file": "tests/test_devops_llm.py",
+   "outcome": "passed",
+   "duration_s": 0.005,
+   "issues": [
+    "DEV-06"
+   ],
+   "journey": "Ask a question",
+   "kind": "api",
+   "description": "One overloaded response followed by success still answers the user.",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_devops_llm.py::test_answer_is_labelled_with_the_model_that_produced_it",
+   "name": "test_answer_is_labelled_with_the_model_that_produced_it",
+   "file": "tests/test_devops_llm.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-06"
+   ],
+   "journey": "Ask a question",
+   "kind": "api",
+   "description": "If a fallback model answers, the answer (and the evaluation) must name that model.",
+   "message": "AssertionError: ('mock:gemini-2.5-flash', ['gemini-2.5-flash', 'gemini-3.5-flash-lite'])\nassert 'mock:gemini-2.5-flash' == 'gemini:gemini-3.5-flash-lite'\n  \n  - gemini:gemini-3.5-flash-lite\n  + mock:gemini-2.5-flash",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b24664e50>\ngemini = <function gemini.<locals>.use at 0x7f7b24643420>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7b246bd980>\n\n    @pytest.mark.issue(\"DEV-06\")\n    @pytest.mark.journey(\"Ask a question\")\n    def test_answer_is_labelled_with_the_model_that_produced_it(client, gemini, monkeypatch):\n        \"\"\"If a fallback model answers, the answer (and the evaluation) must name that model.\"\"\"\n        monkeypatch.setattr(llm, \"LLM_FALLBACK_MODELS\", [\"gemini-2.5-flash-lite\"], raising=False)\n        fake = gemini([QUOTA, \"Answer from the fallback model.\"])\n        r = client.post(\"/api/ask\", json=ASK)\n        assert r.status_code == 200, r.text\n>       assert r.json()[\"model\"] == f\"gemini:{fake.calls[-1]}\", (r.json()[\"model\"], fake.calls)\nE       AssertionError: ('mock:gemini-2.5-flash', ['gemini-2.5-flash', 'gemini-3.5-flash-lite'])\nE       assert 'mock:gemini-2.5-flash' == 'gemini:gemini-3.5-flash-lite'\nE         \nE         - gemini:gemini-3.5-flash-lite\nE         + mock:gemini-2.5-flash\n\ntests/test_devops_llm.py:113: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_llm.py::test_compare_stops_after_quota_error",
+   "name": "test_compare_stops_after_quota_error",
+   "file": "tests/test_devops_llm.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-06"
+   ],
+   "journey": "Compare conditions",
+   "kind": "api",
+   "description": "Compare runs 3 conditions; after a quota error it stops instead of burning 2 more questions' quota.",
+   "message": "AssertionError: 12 provider calls\nassert 12 == 1\n +  where 12 = len(['gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', ...])\n +    where ['gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', ...] = <tests.test_devops_llm.FakeGemini object at 0x7f7b24fae3f0>.calls",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b24666190>\ngemini = <function gemini.<locals>.use at 0x7f7b246407c0>\n\n    @pytest.mark.issue(\"DEV-06\")\n    @pytest.mark.journey(\"Compare conditions\")\n    def test_compare_stops_after_quota_error(client, gemini):\n        \"\"\"Compare runs 3 conditions; after a quota error it stops instead of burning 2 more questions' quota.\"\"\"\n        fake = gemini([QUOTA])\n        r = client.post(\"/api/compare\", json={\"repo\": \"me__app\", \"question\": \"Why rotate the session?\"})\n        assert r.status_code == 200\n        rows = r.json()\n        assert len(rows) == 3 and all(row.get(\"error\") for row in rows)\n>       assert len(fake.calls) == 1, f\"{len(fake.calls)} provider calls\"\nE       AssertionError: 12 provider calls\nE       assert 12 == 1\nE        +  where 12 = len(['gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', ...])\nE        +    where ['gemini-2.5-flash', 'gemini-3.5-flash-lite', 'gemini-3-flash-preview', 'gemini-3.5-flash', 'gemini-2.5-flash', 'gemini-3.5-flash-lite', ...] = <tests.test_devops_llm.FakeGemini object at 0x7f7b24fae3f0>.calls\n\ntests/test_devops_llm.py:125: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_llm.py::test_models_endpoint_lists_what_the_server_has",
+   "name": "test_models_endpoint_lists_what_the_server_has",
+   "file": "tests/test_devops_llm.py",
+   "outcome": "failed",
+   "duration_s": 0.003,
+   "issues": [
+    "DEV-05"
+   ],
+   "journey": "Choose a model",
+   "kind": "api",
+   "description": "The model menu is built from the server's real configuration, with availability.",
+   "message": "assert 404 == 200\n +  where 404 = <Response [404 Not Found]>.status_code",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b246baeb0>\n\n    @pytest.mark.issue(\"DEV-05\")\n    @pytest.mark.journey(\"Choose a model\")\n    def test_models_endpoint_lists_what_the_server_has(client):\n        \"\"\"The model menu is built from the server's real configuration, with availability.\"\"\"\n        r = client.get(\"/api/models\")\n>       assert r.status_code == 200\nE       assert 404 == 200\nE        +  where 404 = <Response [404 Not Found]>.status_code\n\ntests/test_devops_llm.py:134: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_llm.py::test_selected_model_is_actually_used",
+   "name": "test_selected_model_is_actually_used",
+   "file": "tests/test_devops_llm.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-05"
+   ],
+   "journey": "Choose a model",
+   "kind": "api",
+   "description": "Picking Qwen in the UI must send the question to Qwen and label the answer with it.",
+   "message": "AssertionError: the picked model was never called\nassert None == 'qwen2.5-coder:7b'\n +  where None = <built-in method get of dict object at 0x7f7b24510940>('model')\n +    where <built-in method get of dict object at 0x7f7b24510940> = {}.get",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b246badd0>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7b24626c90>\n\n    @pytest.mark.issue(\"DEV-05\")\n    @pytest.mark.journey(\"Choose a model\")\n    def test_selected_model_is_actually_used(client, monkeypatch):\n        \"\"\"Picking Qwen in the UI must send the question to Qwen and label the answer with it.\"\"\"\n        import requests\n    \n        stub = __import__(\"types\").SimpleNamespace(stats={\"github\": \"me/app\"}, docs={})\n        import api.main as m\n        import rag.pipeline as p\n        monkeypatch.setattr(m, \"get_index\", lambda slug: stub)\n        monkeypatch.setattr(p, \"get_index\", lambda slug: stub)\n        seen = {}\n    \n        class R:\n            ok, status_code = True, 200\n    \n            def raise_for_status(self):\n                pass\n    \n            def json(self):\n                return {\"message\": {\"content\": \"Answer from qwen.\"}}\n    \n        def fake_post(url, json=None, **kw):\n            seen[\"url\"], seen[\"model\"] = url, (json or {}).get(\"model\")\n            return R()\n        monkeypatch.setattr(requests, \"post\", fake_post)\n    \n        r = client.post(\"/api/ask\", json={**ASK, \"model\": \"ollama:qwen2.5-coder:7b\"})\n        assert r.status_code == 200, r.text\n>       assert seen.get(\"model\") == \"qwen2.5-coder:7b\", \"the picked model was never called\"\nE       AssertionError: the picked model was never called\nE       assert None == 'qwen2.5-coder:7b'\nE        +  where None = <built-in method get of dict object at 0x7f7b24510940>('model')\nE        +    where <built-in method get of dict object at 0x7f7b24510940> = {}.get\n\ntests/test_devops_llm.py:169: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_llm.py::test_unknown_model_is_rejected",
+   "name": "test_unknown_model_is_rejected",
+   "file": "tests/test_devops_llm.py",
+   "outcome": "failed",
+   "duration_s": 0.085,
+   "issues": [
+    "DEV-05"
+   ],
+   "journey": "Choose a model",
+   "kind": "api",
+   "description": "A model the server does not offer is refused with a clear message.",
+   "message": "assert 502 == 400\n +  where 502 = <Response [502 Bad Gateway]>.status_code",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b2468e270>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7b24f79bd0>\n\n    @pytest.mark.issue(\"DEV-05\")\n    @pytest.mark.journey(\"Choose a model\")\n    def test_unknown_model_is_rejected(client, monkeypatch):\n        \"\"\"A model the server does not offer is refused with a clear message.\"\"\"\n        stub = __import__(\"types\").SimpleNamespace(stats={\"github\": \"me/app\"}, docs={})\n        import api.main as m\n        monkeypatch.setattr(m, \"get_index\", lambda slug: stub)\n        r = client.post(\"/api/ask\", json={**ASK, \"model\": \"openai:gpt-9\"})\n>       assert r.status_code == 400\nE       assert 502 == 400\nE        +  where 502 = <Response [502 Bad Gateway]>.status_code\n\ntests/test_devops_llm.py:182: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_many_open_tabs_cause_one_github_call",
+   "name": "test_many_open_tabs_cause_one_github_call",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "failed",
+   "duration_s": 0.057,
+   "issues": [
+    "DEV-07"
+   ],
+   "journey": "Live GitHub updates",
+   "kind": "api",
+   "description": "20 polls (20 open tabs) within the cache window must cost one GitHub API call, not 20.",
+   "message": "AssertionError: 20 GitHub calls for 20 polls\nassert 20 == 1\n +  where 20 = len(['https://api.github.com/repos/me/app/commits?per_page=1', 'https://api.github.com/repos/me/app/commits?per_page=1', '...https://api.github.com/repos/me/app/commits?per_page=1', 'https://api.github.com/repos/me/app/commits?per_page=1', ...])\n +    where ['https://api.github.com/repos/me/app/commits?per_page=1', 'https://api.github.com/repos/me/app/commits?per_page=1', '...https://api.github.com/repos/me/app/commits?per_page=1', 'https://api.github.com/repos/me/app/commits?per_page=1', ...] = <tests.conftest.fake_git",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b2468dd30>\nfake_github = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb7380>\npolled_repo = 'me__app'\n\n    @pytest.mark.issue(\"DEV-07\")\n    @pytest.mark.journey(\"Live GitHub updates\")\n    def test_many_open_tabs_cause_one_github_call(client, fake_github, polled_repo):\n        \"\"\"20 polls (20 open tabs) within the cache window must cost one GitHub API call, not 20.\"\"\"\n        fake_github.handler = lambda url, h: FakeResponse(200, COMMITS, {\"ETag\": '\"v1\"', \"X-RateLimit-Remaining\": \"4999\",\n                                                                          \"X-RateLimit-Limit\": \"5000\"})\n        for _ in range(20):\n            assert client.get(f\"/api/repos/{polled_repo}/check-updates\").status_code == 200\n>       assert len(fake_github.calls) == 1, f\"{len(fake_github.calls)} GitHub calls for 20 polls\"\nE       AssertionError: 20 GitHub calls for 20 polls\nE       assert 20 == 1\nE        +  where 20 = len(['https://api.github.com/repos/me/app/commits?per_page=1', 'https://api.github.com/repos/me/app/commits?per_page=1', '...https://api.github.com/repos/me/app/commits?per_page=1', 'https://api.github.com/repos/me/app/commits?per_page=1', ...])\nE        +    where ['https://api.github.com/repos/me/app/commits?per_page=1', 'https://api.github.com/repos/me/app/commits?per_page=1', '...https://api.github.com/repos/me/app/commits?per_page=1', 'https://api.github.com/repos/me/app/commits?per_page=1', ...] = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb7380>.calls\n\ntests/test_devops_runtime.py:35: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_revalidation_uses_etag",
+   "name": "test_revalidation_uses_etag",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "failed",
+   "duration_s": 0.007,
+   "issues": [
+    "DEV-07"
+   ],
+   "journey": "Live GitHub updates",
+   "kind": "api",
+   "description": "After the cache expires the next poll is a conditional request (304s don't use quota).",
+   "message": "assert (2 == 2 and None == '\"v1\"')\n +  where 2 = len([{'Accept': 'application/vnd.github.v3+json', 'Authorization': 'token proxy-injected'}, {'Accept': 'application/vnd.github.v3+json', 'Authorization': 'token proxy-injected'}])\n +  and   None = <built-in method get of dict object at 0x7f7b24561780>('If-None-Match')\n +    where <built-in method get of dict object at 0x7f7b24561780> = {'Accept': 'application/vnd.github.v3+json', 'Authorization': 'token proxy-injected'}.get",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b2468d2b0>\nfake_github = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb6e40>\npolled_repo = 'me__app'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7b24642fd0>\n\n    @pytest.mark.issue(\"DEV-07\")\n    @pytest.mark.journey(\"Live GitHub updates\")\n    def test_revalidation_uses_etag(client, fake_github, polled_repo, monkeypatch):\n        \"\"\"After the cache expires the next poll is a conditional request (304s don't use quota).\"\"\"\n        import api.sync_manager as sm\n        monkeypatch.setattr(sm, \"UPDATE_CHECK_TTL\", 0, raising=False)\n        sent = []\n    \n        def handler(url, headers):\n            sent.append(dict(headers))\n            if headers.get(\"If-None-Match\") == '\"v1\"':\n                return FakeResponse(304, None, {\"X-RateLimit-Remaining\": \"4998\"}, text=\"\")\n            return FakeResponse(200, COMMITS, {\"ETag\": '\"v1\"', \"X-RateLimit-Remaining\": \"4999\"})\n        fake_github.handler = handler\n        client.get(f\"/api/repos/{polled_repo}/check-updates\")\n        client.get(f\"/api/repos/{polled_repo}/check-updates\")\n>       assert len(sent) == 2 and sent[1].get(\"If-None-Match\") == '\"v1\"'\nE       assert (2 == 2 and None == '\"v1\"')\nE        +  where 2 = len([{'Accept': 'application/vnd.github.v3+json', 'Authorization': 'token proxy-injected'}, {'Accept': 'application/vnd.github.v3+json', 'Authorization': 'token proxy-injected'}])\nE        +  and   None = <built-in method get of dict object at 0x7f7b24561780>('If-None-Match')\nE        +    where <built-in method get of dict object at 0x7f7b24561780> = {'Accept': 'application/vnd.github.v3+json', 'Authorization': 'token proxy-injected'}.get\n\ntests/test_devops_runtime.py:54: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_polling_pauses_when_quota_is_low",
+   "name": "test_polling_pauses_when_quota_is_low",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "failed",
+   "duration_s": 0.007,
+   "issues": [
+    "DEV-07"
+   ],
+   "journey": "Live GitHub updates",
+   "kind": "api",
+   "description": "With only a few requests left, background polling stops so 'Verify & Add' still works.",
+   "message": "AssertionError: assert 2 == 1\n +  where 2 = len(['https://api.github.com/repos/me/app/commits?per_page=1', 'https://api.github.com/repos/me/app/commits?per_page=1'])\n +    where ['https://api.github.com/repos/me/app/commits?per_page=1', 'https://api.github.com/repos/me/app/commits?per_page=1'] = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb7380>.calls",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b2468f4d0>\nfake_github = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb7380>\npolled_repo = 'me__app'\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7b246436b0>\n\n    @pytest.mark.issue(\"DEV-07\")\n    @pytest.mark.journey(\"Live GitHub updates\")\n    def test_polling_pauses_when_quota_is_low(client, fake_github, polled_repo, monkeypatch):\n        \"\"\"With only a few requests left, background polling stops so 'Verify & Add' still works.\"\"\"\n        import api.sync_manager as sm\n        monkeypatch.setattr(sm, \"UPDATE_CHECK_TTL\", 0, raising=False)\n        fake_github.handler = lambda url, h: FakeResponse(200, COMMITS, {\n            \"X-RateLimit-Remaining\": \"3\", \"X-RateLimit-Limit\": \"60\", \"X-RateLimit-Reset\": str(int(time.time()) + 600)})\n        client.get(f\"/api/repos/{polled_repo}/check-updates\")\n        body = client.get(f\"/api/repos/{polled_repo}/check-updates\").json()\n>       assert len(fake_github.calls) == 1\nE       AssertionError: assert 2 == 1\nE        +  where 2 = len(['https://api.github.com/repos/me/app/commits?per_page=1', 'https://api.github.com/repos/me/app/commits?per_page=1'])\nE        +    where ['https://api.github.com/repos/me/app/commits?per_page=1', 'https://api.github.com/repos/me/app/commits?per_page=1'] = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb7380>.calls\n\ntests/test_devops_runtime.py:67: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_ready_fails_with_placeholder_api_key",
+   "name": "test_ready_fails_with_placeholder_api_key",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "failed",
+   "duration_s": 0.003,
+   "issues": [
+    "DEV-08"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "api",
+   "description": "A pod deployed with the placeholder secret (AIzaSy...) must not be marked ready.",
+   "message": "AssertionError: {\"detail\":\"Not Found\"}\nassert 404 == 503\n +  where 404 = <Response [404 Not Found]>.status_code",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b2468d010>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7b24541400>\n\n    @pytest.mark.issue(\"DEV-08\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_ready_fails_with_placeholder_api_key(client, monkeypatch):\n        \"\"\"A pod deployed with the placeholder secret (AIzaSy...) must not be marked ready.\"\"\"\n        import rag.llm as llm\n        monkeypatch.setattr(llm, \"GEMINI_API_KEY\", \"AIzaSy...\")\n        try:\n            import devops.runtime as rt\n            monkeypatch.setattr(rt, \"LLM_PROVIDER\", \"gemini\")\n        except ImportError:\n            pass\n        r = client.get(\"/api/health/ready\")\n>       assert r.status_code == 503, r.text\nE       AssertionError: {\"detail\":\"Not Found\"}\nE       assert 404 == 503\nE        +  where 404 = <Response [404 Not Found]>.status_code\n\ntests/test_devops_runtime.py:84: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_ready_fails_when_data_volume_is_not_writable",
+   "name": "test_ready_fails_when_data_volume_is_not_writable",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "failed",
+   "duration_s": 0.0,
+   "issues": [
+    "DEV-08"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "api",
+   "description": "A read-only or missing data volume is caught by readiness, not by the first user.",
+   "message": "ModuleNotFoundError: No module named 'devops.runtime'",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b2468d1d0>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7b246e4ed0>\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-15/test_ready_fails_when_data_vol0')\n\n    @pytest.mark.issue(\"DEV-08\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_ready_fails_when_data_volume_is_not_writable(client, monkeypatch, tmp_path):\n        \"\"\"A read-only or missing data volume is caught by readiness, not by the first user.\"\"\"\n        blocker = tmp_path / \"file\"\n        blocker.write_text(\"x\")\n>       import devops.runtime as rt\nE       ModuleNotFoundError: No module named 'devops.runtime'\n\ntests/test_devops_runtime.py:95: ModuleNotFoundError"
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_liveness_and_readiness_are_separate",
+   "name": "test_liveness_and_readiness_are_separate",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "failed",
+   "duration_s": 0.003,
+   "issues": [
+    "DEV-08"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "api",
+   "description": "Liveness only says the process is up; readiness checks dependencies.",
+   "message": "AssertionError: assert 404 == 200\n +  where 404 = <Response [404 Not Found]>.status_code\n +    where <Response [404 Not Found]> = get('/api/health/live')\n +      where get = <starlette.testclient.TestClient object at 0x7f7b2468db70>.get",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b2468db70>\n\n    @pytest.mark.issue(\"DEV-08\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_liveness_and_readiness_are_separate(client):\n        \"\"\"Liveness only says the process is up; readiness checks dependencies.\"\"\"\n>       assert client.get(\"/api/health/live\").status_code == 200\nE       AssertionError: assert 404 == 200\nE        +  where 404 = <Response [404 Not Found]>.status_code\nE        +    where <Response [404 Not Found]> = get('/api/health/live')\nE        +      where get = <starlette.testclient.TestClient object at 0x7f7b2468db70>.get\n\ntests/test_devops_runtime.py:105: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_vector_store_outage_is_a_clear_503",
+   "name": "test_vector_store_outage_is_a_clear_503",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-09"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "api",
+   "description": "If ChromaDB / the index cannot be opened the user gets 'index unavailable', not a 500.",
+   "message": "RuntimeError: chromadb: could not connect to tenant default_tenant",
+   "details": "ackages/fastapi/routing.py:1330: in handle\n    await super().handle(scope, receive, send)\n/tmp/claude-0/venv/lib/python3.13/site-packages/starlette/routing.py:289: in handle\n    await self.app(scope, receive, send)\n/tmp/claude-0/venv/lib/python3.13/site-packages/fastapi/routing.py:166: in app\n    await wrap_app_handling_exceptions(app, request)(scope, receive, send)\n/tmp/claude-0/venv/lib/python3.13/site-packages/starlette/_exception_handler.py:53: in wrapped_app\n    raise exc\n/tmp/claude-0/venv/lib/python3.13/site-packages/starlette/_exception_handler.py:42: in wrapped_app\n    await app(scope, receive, sender)\n/tmp/claude-0/venv/lib/python3.13/site-packages/fastapi/routing.py:152: in app\n    response = await f(request)\n               ^^^^^^^^^^^^^^^^\n/tmp/claude-0/venv/lib/python3.13/site-packages/fastapi/routing.py:745: in app\n    raw_response = await run_endpoint_function(\n/tmp/claude-0/venv/lib/python3.13/site-packages/fastapi/routing.py:374: in run_endpoint_function\n    return await run_in_threadpool(\n/tmp/claude-0/venv/lib/python3.13/site-packages/starlette/concurrency.py:34: in run_in_threadpool\n    return await anyio.to_thread.run_sync(func)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/tmp/claude-0/venv/lib/python3.13/site-packages/anyio/to_thread.py:65: in run_sync\n    return await get_async_backend().run_sync_in_worker_thread(\n/tmp/claude-0/venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:2706: in run_sync_in_worker_thread\n    return await future\n           ^^^^^^^^^^^^\n/tmp/claude-0/venv/lib/python3.13/site-packages/anyio/_backends/_asyncio.py:1100: in run\n    result = context.run(func, *args)\n             ^^^^^^^^^^^^^^^^^^^^^^^^\n/tmp/claude-0/venv/lib/python3.13/site-packages/fastapi/telemetry/_api.py:244: in _run_sync_endpoint\n    return function(**arguments)\n           ^^^^^^^^^^^^^^^^^^^^^\napi/main.py:100: in ask\n    _index(req.repo)\napi/main.py:56: in _index\n    return get_index(slug)\n           ^^^^^^^^^^^^^^^\nrag/retriever.py:146: in get_index\n    return RepoIndex(slug)\n           ^^^^^^^^^^^^^^^\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nslug = 'me__app'\n\n    def broken(slug):\n>       raise RuntimeError(\"chromadb: could not connect to tenant default_tenant\")  # what Chroma raises\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       RuntimeError: chromadb: could not connect to tenant default_tenant\n\ntests/test_devops_runtime.py:121: RuntimeError"
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_version_endpoint_exposes_build_and_features",
+   "name": "test_version_endpoint_exposes_build_and_features",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-11"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "api",
+   "description": "The UI can compare its build with the backend's to detect a half-finished deploy.",
+   "message": "assert 404 == 200\n +  where 404 = <Response [404 Not Found]>.status_code",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b246ba270>\n\n    @pytest.mark.issue(\"DEV-11\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_version_endpoint_exposes_build_and_features(client):\n        \"\"\"The UI can compare its build with the backend's to detect a half-finished deploy.\"\"\"\n        r = client.get(\"/api/version\")\n>       assert r.status_code == 200\nE       assert 404 == 200\nE        +  where 404 = <Response [404 Not Found]>.status_code\n\ntests/test_devops_runtime.py:133: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_index_cache_reloads_when_files_change",
+   "name": "test_index_cache_reloads_when_files_change",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "failed",
+   "duration_s": 0.0,
+   "issues": [
+    "DEV-09"
+   ],
+   "journey": "Deploy & health checks",
+   "kind": "api",
+   "description": "Another pod ingested or synced the repo: this pod must serve the new index, not its stale copy.",
+   "message": "ModuleNotFoundError: No module named 'rag.index_cache'",
+   "details": "tmp_path = PosixPath('/tmp/pytest-of-root/pytest-15/test_index_cache_reloads_when_0')\n\n    @pytest.mark.issue(\"DEV-09\")\n    @pytest.mark.journey(\"Deploy & health checks\")\n    def test_index_cache_reloads_when_files_change(tmp_path):\n        \"\"\"Another pod ingested or synced the repo: this pod must serve the new index, not its stale copy.\"\"\"\n>       from rag.index_cache import SignatureCache\nE       ModuleNotFoundError: No module named 'rag.index_cache'\n\ntests/test_devops_runtime.py:143: ModuleNotFoundError"
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_syncing_the_same_push_twice_counts_it_once",
+   "name": "test_syncing_the_same_push_twice_counts_it_once",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "failed",
+   "duration_s": 0.013,
+   "issues": [
+    "DEV-17"
+   ],
+   "journey": "Live GitHub updates",
+   "kind": "api",
+   "description": "Two tabs clicking 'Refresh & Sync' for the same push must add the commit once.",
+   "message": "AssertionError: {'slug': 'me__app', 'github': 'me/app', 'counts': {'commit': 4}, 'total': 4, ...}\nassert 4 == 3",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b246f3a10>\nmake_repo = <function make_repo.<locals>._make at 0x7f7b24643880>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7b14573cb0>\nfake_github = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb6f90>\n\n    @pytest.mark.issue(\"DEV-17\")\n    @pytest.mark.journey(\"Live GitHub updates\")\n    def test_syncing_the_same_push_twice_counts_it_once(client, make_repo, monkeypatch, fake_github):\n        \"\"\"Two tabs clicking 'Refresh & Sync' for the same push must add the commit once.\"\"\"\n        slug = make_repo(\"me__app\", n_commits=2)\n        import api.sync_manager as sm\n    \n        def stub_index(_slug):\n            return types.SimpleNamespace(stats={\"github\": \"me/app\"}, docs={},\n                                         collection=types.SimpleNamespace(add=lambda **k: None))\n        stub_index.cache_clear = lambda: None\n        monkeypatch.setattr(sm, \"get_index\", stub_index)\n        pending = {\"has_updates\": True, \"slug\": slug, \"commit\": {\"sha\": \"abcdef1234\", \"message\": \"Fix login\",\n                                                                 \"author\": \"Dev\", \"date\": \"2026-11-01T10:00:00Z\"}}\n        fake_github.handler = lambda url, h: FakeResponse(404, {\"message\": \"no\"})\n        for _ in range(2):  # second tab still shows the banner\n            sm.PENDING_UPDATES[slug] = json.loads(json.dumps(pending))\n            assert client.post(f\"/api/repos/{slug}/sync\").status_code == 200\n        stats = json.loads((INDEX_DIR / slug / \"stats.json\").read_text())\n        docs = (INDEX_DIR / slug / \"docs.jsonl\").read_text().splitlines()\n>       assert stats[\"counts\"][\"commit\"] == 3, stats\nE       AssertionError: {'slug': 'me__app', 'github': 'me/app', 'counts': {'commit': 4}, 'total': 4, ...}\nE       assert 4 == 3\n\ntests/test_devops_runtime.py:178: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_ci_and_production_requirements_do_not_drift",
+   "name": "test_ci_and_production_requirements_do_not_drift",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "passed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-12"
+   ],
+   "journey": "CI pipeline & dependencies",
+   "kind": "api",
+   "description": "What CI tests must match what the production image installs.",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_ci_requirements_cover_what_tests_import",
+   "name": "test_ci_requirements_cover_what_tests_import",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "failed",
+   "duration_s": 0.0,
+   "issues": [
+    "DEV-12"
+   ],
+   "journey": "CI pipeline & dependencies",
+   "kind": "api",
+   "description": "A fresh CI runner can import everything the tested modules need.",
+   "message": "AssertionError: ['numpy missing from requirements-ci.txt']\nassert not [{'level': 'error', 'kind': 'missing', 'title': 'numpy missing from requirements-ci.txt', 'detail': 'CI-tested code imports `numpy`; a fresh CI runner fails with ModuleNotFoundError.', ...}]",
+   "details": "@pytest.mark.issue(\"DEV-12\")\n    @pytest.mark.journey(\"CI pipeline & dependencies\")\n    def test_ci_requirements_cover_what_tests_import():\n        \"\"\"A fresh CI runner can import everything the tested modules need.\"\"\"\n        from devops import dependency_doctor as dd\n        missing = dd.check_missing(dd.parse_requirements(dd.BACKEND / \"requirements-ci.txt\"))\n>       assert not missing, [m[\"title\"] for m in missing]\nE       AssertionError: ['numpy missing from requirements-ci.txt']\nE       assert not [{'level': 'error', 'kind': 'missing', 'title': 'numpy missing from requirements-ci.txt', 'detail': 'CI-tested code imports `numpy`; a fresh CI runner fails with ModuleNotFoundError.', ...}]\n\ntests/test_devops_runtime.py:202: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_runtime.py::test_one_python_version_across_dockerfile_and_ci",
+   "name": "test_one_python_version_across_dockerfile_and_ci",
+   "file": "tests/test_devops_runtime.py",
+   "outcome": "passed",
+   "duration_s": 0.001,
+   "issues": [
+    "DEV-12"
+   ],
+   "journey": "CI pipeline & dependencies",
+   "kind": "api",
+   "description": "Dockerfile and every workflow use the same Python version.",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_devops_security.py::test_delete_cannot_escape_data_directory[%2E%2E]",
+   "name": "test_delete_cannot_escape_data_directory[%2E%2E]",
+   "file": "tests/test_devops_security.py",
+   "outcome": "failed",
+   "duration_s": 0.01,
+   "issues": [
+    "DEV-01"
+   ],
+   "journey": "Delete a repository",
+   "kind": "api",
+   "description": "A crafted repo id in DELETE /api/repos/{id} must never delete data outside that repository.",
+   "message": "AssertionError: crafted id accepted: 200 {\"status\":\"deleted\"}\nassert 200 in (400, 404)\n +  where 200 = <Response [200 OK]>.status_code",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b246f0ad0>\nmake_repo = <function make_repo.<locals>._make at 0x7f7b1c3ad260>\nevil = '%2E%2E'\n\n    @pytest.mark.issue(\"DEV-01\")\n    @pytest.mark.journey(\"Delete a repository\")\n    @pytest.mark.parametrize(\"evil\", [\"%2E%2E\", \"..%2F..\", \"%2E%2E%2Findex\", \"me__app%2F..%2F..\"])\n    def test_delete_cannot_escape_data_directory(client, make_repo, evil):\n        \"\"\"A crafted repo id in DELETE /api/repos/{id} must never delete data outside that repository.\"\"\"\n        make_repo(\"me__app\")\n        make_repo(\"other__repo\")\n        r = client.delete(f\"/api/repos/{evil}\")\n>       assert r.status_code in (400, 404), f\"crafted id accepted: {r.status_code} {r.text}\"\nE       AssertionError: crafted id accepted: 200 {\"status\":\"deleted\"}\nE       assert 200 in (400, 404)\nE        +  where 200 = <Response [200 OK]>.status_code\n\ntests/test_devops_security.py:19: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_security.py::test_delete_cannot_escape_data_directory[..%2F..]",
+   "name": "test_delete_cannot_escape_data_directory[..%2F..]",
+   "file": "tests/test_devops_security.py",
+   "outcome": "passed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-01"
+   ],
+   "journey": "Delete a repository",
+   "kind": "api",
+   "description": "A crafted repo id in DELETE /api/repos/{id} must never delete data outside that repository.",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_devops_security.py::test_delete_cannot_escape_data_directory[%2E%2E%2Findex]",
+   "name": "test_delete_cannot_escape_data_directory[%2E%2E%2Findex]",
+   "file": "tests/test_devops_security.py",
+   "outcome": "passed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-01"
+   ],
+   "journey": "Delete a repository",
+   "kind": "api",
+   "description": "A crafted repo id in DELETE /api/repos/{id} must never delete data outside that repository.",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_devops_security.py::test_delete_cannot_escape_data_directory[me__app%2F..%2F..]",
+   "name": "test_delete_cannot_escape_data_directory[me__app%2F..%2F..]",
+   "file": "tests/test_devops_security.py",
+   "outcome": "passed",
+   "duration_s": 0.005,
+   "issues": [
+    "DEV-01"
+   ],
+   "journey": "Delete a repository",
+   "kind": "api",
+   "description": "A crafted repo id in DELETE /api/repos/{id} must never delete data outside that repository.",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_devops_security.py::test_delete_unknown_repo_is_404_and_known_repo_is_removed",
+   "name": "test_delete_unknown_repo_is_404_and_known_repo_is_removed",
+   "file": "tests/test_devops_security.py",
+   "outcome": "failed",
+   "duration_s": 0.007,
+   "issues": [
+    "DEV-01"
+   ],
+   "journey": "Delete a repository",
+   "kind": "api",
+   "description": "Deleting a repo that does not exist says so; deleting a real one removes only that repo.",
+   "message": "AssertionError: assert 200 == 404\n +  where 200 = <Response [200 OK]>.status_code\n +    where <Response [200 OK]> = delete('/api/repos/nobody__nothing')\n +      where delete = <starlette.testclient.TestClient object at 0x7f7b245d4e50>.delete",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b245d4e50>\nmake_repo = <function make_repo.<locals>._make at 0x7f7b1c3af7e0>\n\n    @pytest.mark.issue(\"DEV-01\")\n    @pytest.mark.journey(\"Delete a repository\")\n    def test_delete_unknown_repo_is_404_and_known_repo_is_removed(client, make_repo):\n        \"\"\"Deleting a repo that does not exist says so; deleting a real one removes only that repo.\"\"\"\n        make_repo(\"me__app\")\n        make_repo(\"keep__me\")\n>       assert client.delete(\"/api/repos/nobody__nothing\").status_code == 404\nE       AssertionError: assert 200 == 404\nE        +  where 200 = <Response [200 OK]>.status_code\nE        +    where <Response [200 OK]> = delete('/api/repos/nobody__nothing')\nE        +      where delete = <starlette.testclient.TestClient object at 0x7f7b245d4e50>.delete\n\ntests/test_devops_security.py:30: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_security.py::test_other_repo_endpoints_reject_crafted_ids",
+   "name": "test_other_repo_endpoints_reject_crafted_ids",
+   "file": "tests/test_devops_security.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-01"
+   ],
+   "journey": "Delete a repository",
+   "kind": "api",
+   "description": "Every endpoint that takes a repo id in the path validates it (sync, updates, samples).",
+   "message": "AssertionError: /api/repos/%2E%2E/sync -> 200\nassert 200 == 400\n +  where 200 = <Response [200 OK]>.status_code",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b24666270>\nfake_github = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb6f90>\n\n    @pytest.mark.issue(\"DEV-01\")\n    @pytest.mark.journey(\"Delete a repository\")\n    def test_other_repo_endpoints_reject_crafted_ids(client, fake_github):\n        \"\"\"Every endpoint that takes a repo id in the path validates it (sync, updates, samples).\"\"\"\n        for method, path in [(\"post\", \"/api/repos/%2E%2E/sync\"), (\"get\", \"/api/repos/%2E%2E/check-updates\"),\n                             (\"get\", \"/api/repos/%2E%2E/sample-chunks\")]:\n            r = getattr(client, method)(path)\n>           assert r.status_code == 400, f\"{path} -> {r.status_code}\"\nE           AssertionError: /api/repos/%2E%2E/sync -> 200\nE           assert 200 == 400\nE            +  where 200 = <Response [200 OK]>.status_code\n\ntests/test_devops_security.py:43: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_security.py::test_unsigned_webhook_is_rejected",
+   "name": "test_unsigned_webhook_is_rejected",
+   "file": "tests/test_devops_security.py",
+   "outcome": "failed",
+   "duration_s": 0.005,
+   "issues": [
+    "DEV-04"
+   ],
+   "journey": "Live GitHub updates",
+   "kind": "api",
+   "description": "A forged push event without GitHub's signature must not create an update banner.",
+   "message": "assert 200 == 401\n +  where 200 = <Response [200 OK]>.status_code",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b246f11d0>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7b1432aba0>\nfake_github = <tests.conftest.fake_github.<locals>.Recorder object at 0x7f7b24fb74d0>\n\n    @pytest.mark.issue(\"DEV-04\")\n    @pytest.mark.journey(\"Live GitHub updates\")\n    def test_unsigned_webhook_is_rejected(client, monkeypatch, fake_github):\n        \"\"\"A forged push event without GitHub's signature must not create an update banner.\"\"\"\n        from api import sync_manager\n        sync_manager.PENDING_UPDATES.clear()\n        monkeypatch.setenv(\"GITHUB_WEBHOOK_SECRET\", \"s3cret\")\n        r = client.post(\"/api/webhook/github\", json=PUSH, headers={\"X-GitHub-Event\": \"push\"})\n>       assert r.status_code == 401\nE       assert 200 == 401\nE        +  where 200 = <Response [200 OK]>.status_code\n\ntests/test_devops_security.py:62: AssertionError"
+  },
+  {
+   "id": "tests/test_devops_security.py::test_signed_webhook_is_accepted",
+   "name": "test_signed_webhook_is_accepted",
+   "file": "tests/test_devops_security.py",
+   "outcome": "passed",
+   "duration_s": 0.008,
+   "issues": [
+    "DEV-04"
+   ],
+   "journey": "Live GitHub updates",
+   "kind": "api",
+   "description": "A correctly signed push from GitHub still produces the live update banner.",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_devops_security.py::test_webhook_disabled_without_secret",
+   "name": "test_webhook_disabled_without_secret",
+   "file": "tests/test_devops_security.py",
+   "outcome": "failed",
+   "duration_s": 0.004,
+   "issues": [
+    "DEV-04"
+   ],
+   "journey": "Live GitHub updates",
+   "kind": "api",
+   "description": "With no secret configured the webhook refuses everything instead of trusting everyone.",
+   "message": "assert 200 == 503\n +  where 200 = <Response [200 OK]>.status_code",
+   "details": "client = <starlette.testclient.TestClient object at 0x7f7b246f1a90>\nmonkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7f7affdb2900>\n\n    @pytest.mark.issue(\"DEV-04\")\n    @pytest.mark.journey(\"Live GitHub updates\")\n    def test_webhook_disabled_without_secret(client, monkeypatch):\n        \"\"\"With no secret configured the webhook refuses everything instead of trusting everyone.\"\"\"\n        monkeypatch.delenv(\"GITHUB_WEBHOOK_SECRET\", raising=False)\n        r = client.post(\"/api/webhook/github\", json=PUSH, headers={\"X-GitHub-Event\": \"push\"})\n>       assert r.status_code == 503\nE       assert 200 == 503\nE        +  where 200 = <Response [200 OK]>.status_code\n\ntests/test_devops_security.py:89: AssertionError"
+  },
+  {
+   "id": "tests/test_frameworks.py::test_engines_registered",
+   "name": "test_engines_registered",
+   "file": "tests/test_frameworks.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_frameworks.py::test_unknown_engine_rejected",
+   "name": "test_unknown_engine_rejected",
+   "file": "tests/test_frameworks.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_frameworks.py::test_full_history_uses_readmind_retrieval_and_valid_citations[langchain]",
+   "name": "test_full_history_uses_readmind_retrieval_and_valid_citations[langchain]",
+   "file": "tests/test_frameworks.py",
+   "outcome": "passed",
+   "duration_s": 0.009,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_frameworks.py::test_full_history_uses_readmind_retrieval_and_valid_citations[llamaindex]",
+   "name": "test_full_history_uses_readmind_retrieval_and_valid_citations[llamaindex]",
+   "file": "tests/test_frameworks.py",
+   "outcome": "passed",
+   "duration_s": 0.123,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_frameworks.py::test_code_only_restricts_types[langchain]",
+   "name": "test_code_only_restricts_types[langchain]",
+   "file": "tests/test_frameworks.py",
+   "outcome": "passed",
+   "duration_s": 0.007,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_frameworks.py::test_code_only_restricts_types[llamaindex]",
+   "name": "test_code_only_restricts_types[llamaindex]",
+   "file": "tests/test_frameworks.py",
+   "outcome": "passed",
+   "duration_s": 0.002,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_frameworks.py::test_ablation_disables_graph_expansion[langchain]",
+   "name": "test_ablation_disables_graph_expansion[langchain]",
+   "file": "tests/test_frameworks.py",
+   "outcome": "passed",
+   "duration_s": 0.005,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_frameworks.py::test_ablation_disables_graph_expansion[llamaindex]",
+   "name": "test_ablation_disables_graph_expansion[llamaindex]",
+   "file": "tests/test_frameworks.py",
+   "outcome": "passed",
+   "duration_s": 0.002,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_frameworks.py::test_llm_only_skips_retrieval[langchain]",
+   "name": "test_llm_only_skips_retrieval[langchain]",
+   "file": "tests/test_frameworks.py",
+   "outcome": "passed",
+   "duration_s": 0.004,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_frameworks.py::test_llm_only_skips_retrieval[llamaindex]",
+   "name": "test_llm_only_skips_retrieval[llamaindex]",
+   "file": "tests/test_frameworks.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_frameworks.py::test_langchain_prompt_matches_native_format",
+   "name": "test_langchain_prompt_matches_native_format",
+   "file": "tests/test_frameworks.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_guardrails.py::test_clean_question_passes",
+   "name": "test_clean_question_passes",
+   "file": "tests/test_guardrails.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_guardrails.py::test_prompt_injection_flagged",
+   "name": "test_prompt_injection_flagged",
+   "file": "tests/test_guardrails.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_guardrails.py::test_full_history_with_valid_citations_is_low_risk",
+   "name": "test_full_history_with_valid_citations_is_low_risk",
+   "file": "tests/test_guardrails.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_guardrails.py::test_run_guardrails_llm_only_is_baseline",
+   "name": "test_run_guardrails_llm_only_is_baseline",
+   "file": "tests/test_guardrails.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_linking.py::test_parse_refs_keywords_and_other_repos",
+   "name": "test_parse_refs_keywords_and_other_repos",
+   "file": "tests/test_linking.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_linking.py::test_graph_links_code_to_issue_through_commit",
+   "name": "test_graph_links_code_to_issue_through_commit",
+   "file": "tests/test_linking.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_metrics.py::test_tokenize_splits_identifiers",
+   "name": "test_tokenize_splits_identifiers",
+   "file": "tests/test_metrics.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_metrics.py::test_retrieval_metrics",
+   "name": "test_retrieval_metrics",
+   "file": "tests/test_metrics.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_sourcegraph_client.py::test_repo_name_from_slug",
+   "name": "test_repo_name_from_slug",
+   "file": "tests/test_sourcegraph_client.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_sourcegraph_client.py::test_build_query_scopes_repo_and_mode",
+   "name": "test_build_query_scopes_repo_and_mode",
+   "file": "tests/test_sourcegraph_client.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_sourcegraph_client.py::test_code_evidence_links",
+   "name": "test_code_evidence_links",
+   "file": "tests/test_sourcegraph_client.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_sourcegraph_client.py::test_commit_evidence_links_use_full_sha",
+   "name": "test_commit_evidence_links_use_full_sha",
+   "file": "tests/test_sourcegraph_client.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  },
+  {
+   "id": "tests/test_sourcegraph_client.py::test_normalize_file_match",
+   "name": "test_normalize_file_match",
+   "file": "tests/test_sourcegraph_client.py",
+   "outcome": "passed",
+   "duration_s": 0.0,
+   "issues": [],
+   "journey": null,
+   "kind": "api",
+   "description": "",
+   "message": "",
+   "details": ""
+  }
+ ]
+}

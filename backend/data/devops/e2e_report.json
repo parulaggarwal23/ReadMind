@@ -1,0 +1,1814 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/home/claude/p2/frontend/node_modules/.bin/playwright",
+      "test"
+    ],
+    "configFile": "/home/claude/p2/frontend/playwright.config.js",
+    "rootDir": "/home/claude/p2/frontend/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "git_sha": "final",
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/home/claude/p2/backend/data/devops/e2e-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "git_sha": "final",
+          "actualWorkers": 1
+        },
+        "id": "desktop",
+        "name": "desktop",
+        "testDir": "/home/claude/p2/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      },
+      {
+        "outputDir": "/home/claude/p2/backend/data/devops/e2e-artifacts",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "git_sha": "final",
+          "actualWorkers": 1
+        },
+        "id": "mobile",
+        "name": "mobile",
+        "testDir": "/home/claude/p2/frontend/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 45000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/home/claude/p2/backend/data/devops/e2e_report.json"
+        }
+      ],
+      [
+        "junit",
+        {
+          "outputFile": "/home/claude/p2/backend/data/devops/e2e_junit.xml"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "/home/claude/p2/backend/data/devops/e2e-html",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.63.0",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "journeys.spec.js",
+      "file": "journeys.spec.js",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "Open ReadMind",
+          "file": "journeys.spec.js",
+          "line": 12,
+          "column": 6,
+          "specs": [
+            {
+              "title": "backend offline: user sees a clear banner that retries, not a broken page",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Open ReadMind",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 13,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-08",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 13,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User opens ReadMind while the backend is restarting.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 13,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 663,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:22:52.659Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Open ReadMind",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 13,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-08",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 13,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User opens ReadMind while the backend is restarting.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 13,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-ce7cedda4b44cffd733f",
+              "file": "journeys.spec.js",
+              "line": 13,
+              "column": 3
+            },
+            {
+              "title": "server deployed with an invalid API key: warned before asking",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Open ReadMind",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 24,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-08",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 24,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User opens ReadMind on a deployment whose GEMINI_API_KEY is wrong.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 24,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 607,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:22:53.437Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Open ReadMind",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 24,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-08",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 24,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User opens ReadMind on a deployment whose GEMINI_API_KEY is wrong.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 24,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-8cec7ecd0de13f95f415",
+              "file": "journeys.spec.js",
+              "line": 24,
+              "column": 3
+            },
+            {
+              "title": "half-finished deploy: older backend is detected and explained",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Open ReadMind",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 33,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-11",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 33,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User loads the new UI while the backend still runs the previous release.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 33,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 511,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:22:54.066Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Open ReadMind",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 33,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-11",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 33,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User loads the new UI while the backend still runs the previous release.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 33,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-696eed9b981324fd9372",
+              "file": "journeys.spec.js",
+              "line": 33,
+              "column": 3
+            },
+            {
+              "title": "fresh deployment with no repositories: user can add the first one",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Open ReadMind",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 42,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-14",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 42,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "New team deploys ReadMind with an empty data volume.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 42,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 490,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:22:54.595Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Open ReadMind",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 42,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-14",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 42,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "New team deploys ReadMind with an empty data volume.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 42,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-4705fea3399ea4c71e75",
+              "file": "journeys.spec.js",
+              "line": 42,
+              "column": 3
+            },
+            {
+              "title": "one broken answer does not blank the whole app",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Open ReadMind",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 51,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-13",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 51,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User gets a malformed answer (e.g. during a rolling deploy).",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 51,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 571,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:22:55.097Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Open ReadMind",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 51,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-13",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 51,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User gets a malformed answer (e.g. during a rolling deploy).",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 51,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-56726231c1b581b6a7fe",
+              "file": "journeys.spec.js",
+              "line": 51,
+              "column": 3
+            },
+            {
+              "title": "layout works on a phone @mobile",
+              "ok": true,
+              "tags": [
+                "mobile"
+              ],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Open ReadMind",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 63,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User opens ReadMind on a phone.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 63,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "mobile",
+                  "projectName": "mobile",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 833,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:23:18.052Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Open ReadMind",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 63,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User opens ReadMind on a phone.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 63,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-94364b51f4959c2538ea",
+              "file": "journeys.spec.js",
+              "line": 63,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Ask a question",
+          "file": "journeys.spec.js",
+          "line": 74,
+          "column": 6,
+          "specs": [
+            {
+              "title": "happy path: answer with verified citations",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Ask a question",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 75,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User asks why the code is the way it is.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 75,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 774,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:22:55.678Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Ask a question",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 75,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User asks why the code is the way it is.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 75,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-01c282481a04a9c82faf",
+              "file": "journeys.spec.js",
+              "line": 75,
+              "column": 3
+            },
+            {
+              "title": "LLM quota exhausted: one clear message, no raw provider error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Ask a question",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 83,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-06",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 83,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User asks a question after the Gemini free-tier quota is used up.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 83,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 787,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:22:56.463Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Ask a question",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 83,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-06",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 83,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User asks a question after the Gemini free-tier quota is used up.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 83,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-0532d252bcdd48fe429e",
+              "file": "journeys.spec.js",
+              "line": 83,
+              "column": 3
+            },
+            {
+              "title": "proxy timeout (HTML 504 page) is shown as a readable error",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Ask a question",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 96,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-15",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 96,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "nginx times out while the user waits for an answer.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 96,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 813,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:22:57.264Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Ask a question",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 96,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-15",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 96,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "nginx times out while the user waits for an answer.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 96,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-447f40d21b6eb149c120",
+              "file": "journeys.spec.js",
+              "line": 96,
+              "column": 3
+            },
+            {
+              "title": "vector store down: user is told the index is unavailable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Ask a question",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 107,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-09",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 107,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User asks while the ChromaDB volume is unavailable.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 107,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 753,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:22:58.090Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Ask a question",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 107,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-09",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 107,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User asks while the ChromaDB volume is unavailable.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 107,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-c54d6922b581f00d3741",
+              "file": "journeys.spec.js",
+              "line": 107,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Choose a model",
+          "file": "journeys.spec.js",
+          "line": 117,
+          "column": 6,
+          "specs": [
+            {
+              "title": "the picked model really answers",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Choose a model",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 118,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-05",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 118,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User switches the model in the top bar and asks again.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 118,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 890,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:22:58.856Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Choose a model",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 118,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-05",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 118,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User switches the model in the top bar and asks again.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 118,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-a6f837074030df1539b0",
+              "file": "journeys.spec.js",
+              "line": 118,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Compare conditions",
+          "file": "journeys.spec.js",
+          "line": 130,
+          "column": 6,
+          "specs": [
+            {
+              "title": "quota error stops the comparison instead of burning more quota",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Compare conditions",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 131,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-06",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 131,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User compares the three conditions with no quota left.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 131,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 805,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:22:59.758Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Compare conditions",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 131,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-06",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 131,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User compares the three conditions with no quota left.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 131,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-af3c8fa3a81ee952b8f8",
+              "file": "journeys.spec.js",
+              "line": 131,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Add a repository",
+          "file": "journeys.spec.js",
+          "line": 147,
+          "column": 6,
+          "specs": [
+            {
+              "title": "long ingestion shows live progress instead of a 504",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Add a repository",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 167,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-02",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 167,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User adds a large repository (ingestion takes ~20 min).",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 167,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4989,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:23:00.574Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Add a repository",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 167,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-02",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 167,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User adds a large repository (ingestion takes ~20 min).",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 167,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-e510ba05c75e46c8ee94",
+              "file": "journeys.spec.js",
+              "line": 167,
+              "column": 3
+            },
+            {
+              "title": "clicking again while ingesting follows the running job",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Add a repository",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 184,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-02",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 184,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User clicks 'Verify & Add' again because nothing seems to happen.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 184,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2171,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:23:05.574Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Add a repository",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 184,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-02",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 184,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User clicks 'Verify & Add' again because nothing seems to happen.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 184,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-e34b10c107ad4248feba",
+              "file": "journeys.spec.js",
+              "line": 184,
+              "column": 3
+            },
+            {
+              "title": "GitHub rate limit is reported, not 'valid'",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Add a repository",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 199,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-03",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 199,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User verifies a repo while the server's GitHub quota is exhausted.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 199,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 716,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:23:07.757Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Add a repository",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 199,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-03",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 199,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User verifies a repo while the server's GitHub quota is exhausted.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 199,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-ca2d03f6b72cf7e0cf84",
+              "file": "journeys.spec.js",
+              "line": 199,
+              "column": 3
+            },
+            {
+              "title": "gateway error during verify is readable",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Add a repository",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 212,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-15",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 212,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "The backend restarts while the user verifies a repo.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 212,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2095,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:23:08.489Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Add a repository",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 212,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-15",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 212,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "The backend restarts while the user verifies a repo.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 212,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-5e2271df5305015f08a5",
+              "file": "journeys.spec.js",
+              "line": 212,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Live GitHub updates",
+          "file": "journeys.spec.js",
+          "line": 230,
+          "column": 6,
+          "specs": [
+            {
+              "title": "update polling is gentle: at most once a minute, and not while the tab is hidden",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "Live GitHub updates",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 231,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "issue",
+                      "description": "DEV-07",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 231,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "User leaves ReadMind open in a background tab.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 231,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 759,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:23:10.598Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "Live GitHub updates",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 231,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "issue",
+                          "description": "DEV-07",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 231,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "User leaves ReadMind open in a background tab.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 231,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-896d826d9972c672d267",
+              "file": "journeys.spec.js",
+              "line": 231,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "DevOps Health tab",
+          "file": "journeys.spec.js",
+          "line": 255,
+          "column": 6,
+          "specs": [
+            {
+              "title": "Fault Lab switch changes what the Ask tab shows",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "DevOps Health",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 256,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "Developer injects an LLM outage from the UI and watches the user experience.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 256,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4960,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:23:11.367Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "DevOps Health",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 256,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "Developer injects an LLM outage from the UI and watches the user experience.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 256,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-4a8e14c55fefdbdd4899",
+              "file": "journeys.spec.js",
+              "line": 256,
+              "column": 3
+            },
+            {
+              "title": "every catalogued issue is listed with its tests",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 45000,
+                  "annotations": [
+                    {
+                      "type": "journey",
+                      "description": "DevOps Health",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 268,
+                        "column": 3
+                      }
+                    },
+                    {
+                      "type": "user",
+                      "description": "Developer reviews which user-facing issues are covered.",
+                      "location": {
+                        "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                        "line": 268,
+                        "column": 3
+                      }
+                    }
+                  ],
+                  "expectedStatus": "passed",
+                  "projectId": "desktop",
+                  "projectName": "desktop",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1130,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-11-24T07:23:16.336Z",
+                      "annotations": [
+                        {
+                          "type": "journey",
+                          "description": "DevOps Health",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 268,
+                            "column": 3
+                          }
+                        },
+                        {
+                          "type": "user",
+                          "description": "Developer reviews which user-facing issues are covered.",
+                          "location": {
+                            "file": "/home/claude/p2/frontend/e2e/journeys.spec.js",
+                            "line": 268,
+                            "column": 3
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "be27603e9a4df7bd9652-6365bef807887e93b8a0",
+              "file": "journeys.spec.js",
+              "line": 268,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-24T07:22:45.362Z",
+    "duration": 33730.839,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

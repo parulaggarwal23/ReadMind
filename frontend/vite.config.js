@@ -8,4 +8,9 @@ export default defineConfig({
     port: 5173,
     proxy: { "/api": { target: process.env.VITE_BACKEND || "http://localhost:8000", changeOrigin: true } },
   },
+  // `vite preview` serves the production build; the e2e tests run against it
+  preview: {
+    port: 4173,
+    proxy: { "/api": { target: process.env.VITE_BACKEND || "http://localhost:8000", changeOrigin: true } },
+  },
 });
